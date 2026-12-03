@@ -1,4 +1,12 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent as ReactKeyboardEvent } from "react"
+import {
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  type CSSProperties,
+  type KeyboardEvent as ReactKeyboardEvent,
+} from "react"
 import { createPortal } from "react-dom"
 import { useInvestigatorNotebook } from "../../components/InvestigatorNotebook/InvestigatorNotebookContext"
 import { useAudioManager } from "../../audio/AudioManagerContext"
@@ -58,11 +66,12 @@ type EvidencePickerProps = {
 function getUkrainianDocumentCount(count: number) {
   const mod10 = count % 10
   const mod100 = count % 100
-  const word = mod10 === 1 && mod100 !== 11
-    ? "документ"
-    : mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)
-      ? "документи"
-      : "документів"
+  const word =
+    mod10 === 1 && mod100 !== 11
+      ? "документ"
+      : mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)
+        ? "документи"
+        : "документів"
   return count + " " + word
 }
 
@@ -89,16 +98,30 @@ function EvidencePicker({
   const isDocument = variant === "document"
 
   const kinds = useMemo(
-    () => ["Усі", ...Array.from(new Set(options.map((option) => option.kind).filter((kind): kind is string => Boolean(kind))))],
+    () => [
+      "Усі",
+      ...Array.from(
+        new Set(
+          options
+            .map((option) => option.kind)
+            .filter((kind): kind is string => Boolean(kind)),
+        ),
+      ),
+    ],
     [options],
   )
 
   const visibleOptions = useMemo(() => {
     const normalizedSearch = search.trim().toLocaleLowerCase("uk-UA")
     return options.filter((option) => {
-      const matchesKind = !isDocument || activeKind === "Усі" || option.kind === activeKind
-      const matchesSearch = !isDocument || !normalizedSearch ||
-        (option.label + " " + (option.kind || "")).toLocaleLowerCase("uk-UA").includes(normalizedSearch)
+      const matchesKind =
+        !isDocument || activeKind === "Усі" || option.kind === activeKind
+      const matchesSearch =
+        !isDocument ||
+        !normalizedSearch ||
+        (option.label + " " + (option.kind || ""))
+          .toLocaleLowerCase("uk-UA")
+          .includes(normalizedSearch)
       return matchesKind && matchesSearch
     })
   }, [activeKind, isDocument, options, search])
@@ -116,12 +139,17 @@ function EvidencePicker({
   function moveActive(nextIndex: number) {
     if (!visibleOptions.length) return
     hasNavigatedRef.current = true
-    const boundedIndex = Math.max(0, Math.min(visibleOptions.length - 1, nextIndex))
+    const boundedIndex = Math.max(
+      0,
+      Math.min(visibleOptions.length - 1, nextIndex),
+    )
     setActiveIndex(boundedIndex)
     const activeOption = visibleOptions[boundedIndex]
     if (activeOption) {
       window.requestAnimationFrame(() => {
-        document.getElementById(id + "-option-" + activeOption.id)?.scrollIntoView({ block: "nearest" })
+        document
+          .getElementById(id + "-option-" + activeOption.id)
+          ?.scrollIntoView({ block: "nearest" })
       })
     }
   }
@@ -132,16 +160,30 @@ function EvidencePicker({
 
     const viewportPadding = 16
     const desiredHeight = Math.min(520, window.innerHeight * 0.6)
-    const spaceBelow = Math.max(0, window.innerHeight - rect.bottom - viewportPadding - 8)
+    const spaceBelow = Math.max(
+      0,
+      window.innerHeight - rect.bottom - viewportPadding - 8,
+    )
     const spaceAbove = Math.max(0, rect.top - viewportPadding - 8)
-    const openAbove = spaceBelow < Math.min(desiredHeight, 300) && spaceAbove > spaceBelow
-    const availableHeight = Math.max(0, Math.min(desiredHeight, openAbove ? spaceAbove : spaceBelow))
-    const panelWidth = Math.min(rect.width, window.innerWidth - viewportPadding * 2)
-    const panelLeft = Math.max(viewportPadding, Math.min(rect.left, window.innerWidth - panelWidth - viewportPadding))
+    const openAbove =
+      spaceBelow < Math.min(desiredHeight, 300) && spaceAbove > spaceBelow
+    const availableHeight = Math.max(
+      0,
+      Math.min(desiredHeight, openAbove ? spaceAbove : spaceBelow),
+    )
+    const panelWidth = Math.min(
+      rect.width,
+      window.innerWidth - viewportPadding * 2,
+    )
+    const panelLeft = Math.max(
+      viewportPadding,
+      Math.min(rect.left, window.innerWidth - panelWidth - viewportPadding),
+    )
 
     return {
       position: "fixed",
-      top: (openAbove ? rect.top - availableHeight - 8 : rect.bottom + 8) + "px",
+      top:
+        (openAbove ? rect.top - availableHeight - 8 : rect.bottom + 8) + "px",
       left: panelLeft + "px",
       width: panelWidth + "px",
       height: availableHeight + "px",
@@ -152,7 +194,9 @@ function EvidencePicker({
   function openPicker() {
     if (disabled) return
     hasNavigatedRef.current = false
-    const selectedIndex = visibleOptions.findIndex((option) => option.id === value)
+    const selectedIndex = visibleOptions.findIndex(
+      (option) => option.id === value,
+    )
     setActiveIndex(selectedIndex >= 0 ? selectedIndex : 0)
     if (!window.matchMedia("(max-width: 720px)").matches) {
       setPanelStyle(getDesktopPanelStyle())
@@ -180,7 +224,8 @@ function EvidencePicker({
     if (event.key === "Enter" || event.key === " ") {
       event.preventDefault()
       if (!isOpen) openPicker()
-      else if (visibleOptions[activeIndex]) chooseOption(visibleOptions[activeIndex])
+      else if (visibleOptions[activeIndex])
+        chooseOption(visibleOptions[activeIndex])
     }
     if (event.key === "Escape" && isOpen) {
       event.preventDefault()
@@ -207,16 +252,24 @@ function EvidencePicker({
     if (event.key === "Enter") {
       const target = event.target
       const isSearch = target instanceof HTMLInputElement
-      const isFilter = target instanceof HTMLButtonElement && target.classList.contains("witness-picker__filter")
+      const isFilter =
+        target instanceof HTMLButtonElement &&
+        target.classList.contains("witness-picker__filter")
       const isClose = target === closeRef.current
       if (!isSearch && !isFilter && (!isClose || hasNavigatedRef.current)) {
         event.preventDefault()
-        if (visibleOptions[activeIndex]) chooseOption(visibleOptions[activeIndex])
+        if (visibleOptions[activeIndex])
+          chooseOption(visibleOptions[activeIndex])
         return
       }
     }
-    if (event.key === "Tab" && window.matchMedia("(max-width: 720px)").matches) {
-      const focusable = panelRef.current?.querySelectorAll<HTMLElement>('[data-picker-focusable="true"]')
+    if (
+      event.key === "Tab" &&
+      window.matchMedia("(max-width: 720px)").matches
+    ) {
+      const focusable = panelRef.current?.querySelectorAll<HTMLElement>(
+        '[data-picker-focusable="true"]',
+      )
       if (!focusable?.length) return
       const first = focusable[0]
       const last = focusable[focusable.length - 1]
@@ -282,121 +335,170 @@ function EvidencePicker({
     const activeOption = visibleOptions[activeIndex]
     if (activeOption) {
       window.requestAnimationFrame(() => {
-        document.getElementById(id + "-option-" + activeOption.id)?.scrollIntoView({ block: "nearest" })
+        document
+          .getElementById(id + "-option-" + activeOption.id)
+          ?.scrollIntoView({ block: "nearest" })
       })
     }
   }, [activeIndex, id, isOpen, visibleOptions])
 
   const activeOption = visibleOptions[activeIndex]
-  const panel = isOpen ? createPortal(
-    <>
-      <button
-        type="button"
-        className="witness-picker__scrim"
-        aria-label="Закрити список"
-        onClick={() => closePicker(true)}
-      />
-      <div
-        ref={panelRef}
-        className={"witness-picker__panel" + (isDocument ? " witness-picker__panel--documents" : " witness-picker__panel--quotes")}
-        style={panelStyle}
-        onKeyDown={handlePanelKeyDown}
-      >
-        <div className="witness-picker__handle" aria-hidden="true" />
-        <div className="witness-picker__panel-heading">
-          <div>
-            <span>МАТЕРІАЛИ СПРАВИ</span>
-            <strong>{label}</strong>
-          </div>
+  const panel = isOpen
+    ? createPortal(
+        <>
           <button
-            ref={closeRef}
             type="button"
-            data-picker-focusable="true"
-            className="witness-picker__close"
+            className="witness-picker__scrim"
+            aria-label="Закрити список"
             onClick={() => closePicker(true)}
+          />
+          <div
+            ref={panelRef}
+            className={
+              "witness-picker__panel" +
+              (isDocument
+                ? " witness-picker__panel--documents"
+                : " witness-picker__panel--quotes")
+            }
+            style={panelStyle}
+            onKeyDown={handlePanelKeyDown}
           >
-            Закрити
-          </button>
-        </div>
+            <div className="witness-picker__handle" aria-hidden="true" />
+            <div className="witness-picker__panel-heading">
+              <div>
+                <span>МАТЕРІАЛИ СПРАВИ</span>
+                <strong>{label}</strong>
+              </div>
+              <button
+                ref={closeRef}
+                type="button"
+                data-picker-focusable="true"
+                className="witness-picker__close"
+                onClick={() => closePicker(true)}
+              >
+                Закрити
+              </button>
+            </div>
 
-        {isDocument && (
-          <div className="witness-picker__tools">
-            <input
-              type="search"
-              className="witness-picker__search"
-              value={search}
-              placeholder="Пошук за назвою або типом…"
-              aria-label="Пошук документів"
-              data-picker-focusable="true"
-              onChange={(event) => {
-                setSearch(event.target.value)
-                setActiveIndex(0)
-                hasNavigatedRef.current = false
-              }}
-            />
-            <div className="witness-picker__filters" aria-label="Фільтр за типом документа">
-              {kinds.map((kind) => (
-                <button
-                  key={kind}
-                  type="button"
+            {isDocument && (
+              <div className="witness-picker__tools">
+                <input
+                  type="search"
+                  className="witness-picker__search"
+                  value={search}
+                  placeholder="Пошук за назвою або типом…"
+                  aria-label="Пошук документів"
                   data-picker-focusable="true"
-                  aria-pressed={activeKind === kind}
-                  className={"witness-picker__filter" + (activeKind === kind ? " is-active" : "")}
-                  onClick={() => {
-                    setActiveKind(kind)
+                  onChange={(event) => {
+                    setSearch(event.target.value)
                     setActiveIndex(0)
                     hasNavigatedRef.current = false
                   }}
+                />
+                <div
+                  className="witness-picker__filters"
+                  aria-label="Фільтр за типом документа"
                 >
-                  {kind}
-                </button>
-              ))}
-            </div>
-            <span className="witness-picker__count">{getUkrainianDocumentCount(visibleOptions.length)}</span>
-          </div>
-        )}
-
-        <div
-          className="witness-picker__options"
-          id={id + "-listbox"}
-          role="listbox"
-          aria-label={label}
-          aria-activedescendant={activeOption ? id + "-option-" + activeOption.id : undefined}
-        >
-          {visibleOptions.length ? visibleOptions.map((option, index) => (
-            <div
-              key={option.id}
-              id={id + "-option-" + option.id}
-              role="option"
-              aria-selected={value === option.id}
-              aria-label={option.label}
-              className={"witness-picker__option" + (value === option.id ? " is-selected" : "") + (activeIndex === index ? " is-active" : "") + (isDocument ? " witness-picker__option--document" : " witness-picker__option--quote")}
-              onMouseEnter={() => setActiveIndex(index)}
-              onClick={() => chooseOption(option)}
-            >
-              {isDocument && (
-                <div className="witness-picker__option-meta">
-                  {option.kind && <span className="witness-picker__kind">{option.kind}</span>}
-                  {option.date && <time>{option.date}</time>}
+                  {kinds.map((kind) => (
+                    <button
+                      key={kind}
+                      type="button"
+                      data-picker-focusable="true"
+                      aria-pressed={activeKind === kind}
+                      className={
+                        "witness-picker__filter" +
+                        (activeKind === kind ? " is-active" : "")
+                      }
+                      onClick={() => {
+                        setActiveKind(kind)
+                        setActiveIndex(0)
+                        hasNavigatedRef.current = false
+                      }}
+                    >
+                      {kind}
+                    </button>
+                  ))}
                 </div>
+                <span className="witness-picker__count">
+                  {getUkrainianDocumentCount(visibleOptions.length)}
+                </span>
+              </div>
+            )}
+
+            <div
+              className="witness-picker__options"
+              id={id + "-listbox"}
+              role="listbox"
+              aria-label={label}
+              aria-activedescendant={
+                activeOption ? id + "-option-" + activeOption.id : undefined
+              }
+            >
+              {visibleOptions.length ? (
+                visibleOptions.map((option, index) => (
+                  <div
+                    key={option.id}
+                    id={id + "-option-" + option.id}
+                    role="option"
+                    aria-selected={value === option.id}
+                    aria-label={option.label}
+                    className={
+                      "witness-picker__option" +
+                      (value === option.id ? " is-selected" : "") +
+                      (activeIndex === index ? " is-active" : "") +
+                      (isDocument
+                        ? " witness-picker__option--document"
+                        : " witness-picker__option--quote")
+                    }
+                    onMouseEnter={() => setActiveIndex(index)}
+                    onClick={() => chooseOption(option)}
+                  >
+                    {isDocument && (
+                      <div className="witness-picker__option-meta">
+                        {option.kind && (
+                          <span className="witness-picker__kind">
+                            {option.kind}
+                          </span>
+                        )}
+                        {option.date && <time>{option.date}</time>}
+                      </div>
+                    )}
+                    <span className="witness-picker__option-text">
+                      {isDocument
+                        ? option.label
+                        : option.label.replace(/^[«"“]+|[»"”]+$/g, "")}
+                    </span>
+                    {value === option.id && (
+                      <span
+                        className="witness-picker__check"
+                        aria-hidden="true"
+                      >
+                        ✓
+                      </span>
+                    )}
+                  </div>
+                ))
+              ) : (
+                <p className="witness-picker__empty">Нічого не знайдено</p>
               )}
-              <span className="witness-picker__option-text">
-                {isDocument ? option.label : option.label.replace(/^[«"“]+|[»"”]+$/g, "")}
-              </span>
-              {value === option.id && <span className="witness-picker__check" aria-hidden="true">✓</span>}
             </div>
-          )) : (
-            <p className="witness-picker__empty">Нічого не знайдено</p>
-          )}
-        </div>
-      </div>
-    </>,
-    document.body,
-  ) : null
+          </div>
+        </>,
+        document.body,
+      )
+    : null
 
   return (
-    <div className={"witness-picker" + (isOpen ? " is-open" : "") + (disabled ? " is-disabled" : "")}>
-      <span className="witness-picker__label" id={id + "-label"}>{label}</span>
+    <div
+      className={
+        "witness-picker" +
+        (isOpen ? " is-open" : "") +
+        (disabled ? " is-disabled" : "")
+      }
+    >
+      <span className="witness-picker__label" id={id + "-label"}>
+        {label}
+      </span>
       <button
         ref={triggerRef}
         type="button"
@@ -406,15 +508,23 @@ function EvidencePicker({
         aria-haspopup="listbox"
         aria-expanded={isOpen}
         aria-controls={id + "-listbox"}
-        aria-activedescendant={isOpen && activeOption ? id + "-option-" + activeOption.id : undefined}
+        aria-activedescendant={
+          isOpen && activeOption ? id + "-option-" + activeOption.id : undefined
+        }
         disabled={disabled}
-        onClick={() => isOpen ? closePicker(false) : openPicker()}
+        onClick={() => (isOpen ? closePicker(false) : openPicker())}
         onKeyDown={handleTriggerKeyDown}
       >
-        <span className={selected ? "witness-picker__value" : "witness-picker__placeholder"}>
+        <span
+          className={
+            selected ? "witness-picker__value" : "witness-picker__placeholder"
+          }
+        >
           {selected?.label ?? placeholder}
         </span>
-        <span className="witness-picker__chevron" aria-hidden="true">⌄</span>
+        <span className="witness-picker__chevron" aria-hidden="true">
+          ⌄
+        </span>
       </button>
       {panel}
     </div>
@@ -434,7 +544,9 @@ function shuffle<T>(values: readonly T[]) {
 
 function moveCorrectItemFromFirst(order: string[], correctId: string) {
   if (order[0] !== correctId) return order
-  const swapIndex = order.findIndex((id, index) => index > 0 && id !== correctId)
+  const swapIndex = order.findIndex(
+    (id, index) => index > 0 && id !== correctId,
+  )
   if (swapIndex === -1) return order
 
   const result = [...order]
@@ -448,8 +560,14 @@ function createInitialState(): CrossCheckState {
     step: "intro",
     introPlayed: false,
     witnessOrder: shuffle(config.witnesses),
-    quoteOrder: moveCorrectItemFromFirst(shuffle(config.quotes.map((quote) => quote.id)), caseKey.correctQuoteId),
-    documentOrder: moveCorrectItemFromFirst(shuffle(config.documents.map((document) => document.id)), caseKey.correctDocumentId),
+    quoteOrder: moveCorrectItemFromFirst(
+      shuffle(config.quotes.map((quote) => quote.id)),
+      caseKey.correctQuoteId,
+    ),
+    documentOrder: moveCorrectItemFromFirst(
+      shuffle(config.documents.map((document) => document.id)),
+      caseKey.correctDocumentId,
+    ),
     selectedWitness: "",
     selectedQuoteId: "",
     selectedDocumentId: "",
@@ -475,12 +593,24 @@ function readState(): CrossCheckState {
     const saved = JSON.parse(raw) as Partial<CrossCheckState>
     const fallback = createInitialState()
     const currentWitnesses = new Set<string>(config.witnesses)
-    const currentDocumentIds = new Set<string>(config.documents.map((document) => document.id))
+    const currentDocumentIds = new Set<string>(
+      config.documents.map((document) => document.id),
+    )
     const savedWitnessOrder = Array.isArray(saved.witnessOrder)
-      ? [...new Set(saved.witnessOrder.filter((witness) => currentWitnesses.has(witness)))]
+      ? [
+          ...new Set(
+            saved.witnessOrder.filter((witness) =>
+              currentWitnesses.has(witness),
+            ),
+          ),
+        ]
       : []
     const savedDocumentOrder = Array.isArray(saved.documentOrder)
-      ? [...new Set(saved.documentOrder.filter((id) => currentDocumentIds.has(id)))]
+      ? [
+          ...new Set(
+            saved.documentOrder.filter((id) => currentDocumentIds.has(id)),
+          ),
+        ]
       : []
 
     return {
@@ -489,17 +619,25 @@ function readState(): CrossCheckState {
       isOpen: true,
       witnessOrder: [
         ...savedWitnessOrder,
-        ...fallback.witnessOrder.filter((witness) => !savedWitnessOrder.includes(witness)),
+        ...fallback.witnessOrder.filter(
+          (witness) => !savedWitnessOrder.includes(witness),
+        ),
       ],
       quoteOrder: Array.isArray(saved.quoteOrder)
         ? moveCorrectItemFromFirst(saved.quoteOrder, caseKey.correctQuoteId)
         : fallback.quoteOrder,
       documentOrder: [
         ...savedDocumentOrder,
-        ...fallback.documentOrder.filter((id) => !savedDocumentOrder.includes(id)),
+        ...fallback.documentOrder.filter(
+          (id) => !savedDocumentOrder.includes(id),
+        ),
       ],
-      failureOrderA: Array.isArray(saved.failureOrderA) ? saved.failureOrderA : fallback.failureOrderA,
-      failureOrderB: Array.isArray(saved.failureOrderB) ? saved.failureOrderB : fallback.failureOrderB,
+      failureOrderA: Array.isArray(saved.failureOrderA)
+        ? saved.failureOrderA
+        : fallback.failureOrderA,
+      failureOrderB: Array.isArray(saved.failureOrderB)
+        ? saved.failureOrderB
+        : fallback.failureOrderB,
     }
   } catch {
     return createInitialState()
@@ -519,13 +657,12 @@ function getHintLevel(failedAttempts: number, hintsUsed: number) {
 }
 
 function getPoolItem(pool: "A" | "B", id: string) {
-  return (pool === "A" ? config.failureAudioA : config.failureAudioB).find((item) => item.id === id)
+  return (pool === "A" ? config.failureAudioA : config.failureAudioB).find(
+    (item) => item.id === id,
+  )
 }
 
-function nextPoolItem(
-  state: CrossCheckState,
-  pool: "A" | "B",
-) {
+function nextPoolItem(state: CrossCheckState, pool: "A" | "B") {
   const order = pool === "A" ? state.failureOrderA : state.failureOrderB
   const index = pool === "A" ? state.failureIndexA : state.failureIndexB
   const source = pool === "A" ? config.failureAudioA : config.failureAudioB
@@ -619,9 +756,10 @@ export default function WitnessCrossCheck({ onBack, onSuccess }: Props) {
     next: Partial<CrossCheckState>,
   ) {
     const poolItem = nextPoolItem(state, pool)
-    const nextFailureState = pool === "A"
-      ? { failureOrderA: poolItem.order, failureIndexA: poolItem.index }
-      : { failureOrderB: poolItem.order, failureIndexB: poolItem.index }
+    const nextFailureState =
+      pool === "A"
+        ? { failureOrderA: poolItem.order, failureIndexA: poolItem.index }
+        : { failureOrderB: poolItem.order, failureIndexB: poolItem.index }
 
     patch({
       ...next,
@@ -669,7 +807,10 @@ export default function WitnessCrossCheck({ onBack, onSuccess }: Props) {
   async function requestHint() {
     if (isAudioPlaying || state.maxHintLevel >= 3) return
 
-    const level = Math.min(3, Math.max(1, state.failedAttempts + state.hintsUsed + 1))
+    const level = Math.min(
+      3,
+      Math.max(1, state.failedAttempts + state.hintsUsed + 1),
+    )
     const hintsUsed = state.hintsUsed + 1
 
     patch({
@@ -682,10 +823,15 @@ export default function WitnessCrossCheck({ onBack, onSuccess }: Props) {
   }
 
   async function submitEvidence() {
-    if (isAudioPlaying || !state.selectedQuoteId || !state.selectedDocumentId) return
+    if (isAudioPlaying || !state.selectedQuoteId || !state.selectedDocumentId)
+      return
 
-    const quote = config.quotes.find((item) => item.id === state.selectedQuoteId)
-    const document = config.documents.find((item) => item.id === state.selectedDocumentId)
+    const quote = config.quotes.find(
+      (item) => item.id === state.selectedQuoteId,
+    )
+    const document = config.documents.find(
+      (item) => item.id === state.selectedDocumentId,
+    )
     if (!quote || !document) return
 
     const isCorrectQuote = quote.id === caseKey.correctQuoteId
@@ -769,11 +915,16 @@ export default function WitnessCrossCheck({ onBack, onSuccess }: Props) {
   }
 
   return (
-    <main className="witness-cross-check" aria-label="Перехресна перевірка показань">
+    <main
+      className="witness-cross-check"
+      aria-label="Перехресна перевірка показань"
+    >
       <div className="witness-cross-check__backdrop" aria-hidden="true" />
       <div className="witness-cross-check__window">
         <header className="witness-cross-check__topline">
-          <span><i /> ОКРЕМЕ ДОРУЧЕННЯ</span>
+          <span>
+            <i /> ОКРЕМЕ ДОРУЧЕННЯ
+          </span>
           <span>ЕТАП 04 · ПЕРЕХРЕСНА ПЕРЕВІРКА</span>
         </header>
 
@@ -783,7 +934,6 @@ export default function WitnessCrossCheck({ onBack, onSuccess }: Props) {
               <span>ПОМИЧНИК АНДРІЙ</span>
               <h1>Перехресна перевірка показань</h1>
             </div>
-            <button type="button" onClick={closeWindow} disabled={isAudioPlaying}>×</button>
           </div>
 
           {state.step === "intro" && (
@@ -805,10 +955,17 @@ export default function WitnessCrossCheck({ onBack, onSuccess }: Props) {
           {state.step === "suspect" && (
             <section className="witness-cross-check__step">
               <span className="witness-cross-check__step-label">КРОК 2</span>
-              <h2>Хто з допитаних, на вашу думку, говорить неправду або щось замовчує?</h2>
+              <h2>
+                Хто з допитаних, на вашу думку, говорить неправду або щось
+                замовчує?
+              </h2>
               <div className="witness-cross-check__options">
                 {state.witnessOrder.map((witness) => (
-                  <button key={witness} type="button" onClick={() => chooseWitness(witness)}>
+                  <button
+                    key={witness}
+                    type="button"
+                    onClick={() => chooseWitness(witness)}
+                  >
                     {witness}
                   </button>
                 ))}
@@ -821,7 +978,9 @@ export default function WitnessCrossCheck({ onBack, onSuccess }: Props) {
               <div className="witness-cross-check__feedback-main">
                 <img src="/assistant-mark.png" alt="" aria-hidden="true" />
                 <div className="witness-cross-check__feedback-copy">
-                  <span className="witness-cross-check__feedback-label">АНДРІЙ · АНАЛІЗУЄ</span>
+                  <span className="witness-cross-check__feedback-label">
+                    АНДРІЙ · АНАЛІЗУЄ
+                  </span>
                   <p>{state.feedback}</p>
                 </div>
               </div>
@@ -829,7 +988,9 @@ export default function WitnessCrossCheck({ onBack, onSuccess }: Props) {
               <div className="witness-cross-check__hint-area">
                 <div className="witness-cross-check__hint-header">
                   <div>
-                    <span className="witness-cross-check__hint-kicker">ПІДКАЗКИ</span>
+                    <span className="witness-cross-check__hint-kicker">
+                      ПІДКАЗКИ
+                    </span>
                     <strong>Розкрито {state.maxHintLevel} з 3 рівнів</strong>
                   </div>
                   {state.maxHintLevel < 3 ? (
@@ -842,17 +1003,27 @@ export default function WitnessCrossCheck({ onBack, onSuccess }: Props) {
                       <span>+</span> Попросити підказку
                     </button>
                   ) : (
-                    <span className="witness-cross-check__hint-complete">Усі рівні відкрито</span>
+                    <span className="witness-cross-check__hint-complete">
+                      Усі рівні відкрито
+                    </span>
                   )}
                 </div>
 
                 <div className="witness-cross-check__hint-list">
-                  {Array.from({ length: state.maxHintLevel }, (_, index) => index + 1).map((level) => (
+                  {Array.from(
+                    { length: state.maxHintLevel },
+                    (_, index) => index + 1,
+                  ).map((level) => (
                     <article
                       key={level}
-                      className={"witness-cross-check__hint-card" + (level === state.currentHint ? " is-current" : "")}
+                      className={
+                        "witness-cross-check__hint-card" +
+                        (level === state.currentHint ? " is-current" : "")
+                      }
                     >
-                      <span className="witness-cross-check__hint-number">{level}</span>
+                      <span className="witness-cross-check__hint-number">
+                        {level}
+                      </span>
                       <div>
                         <span>ПІДКАЗКА {level}</span>
                         <p>{config.hints[level as 1 | 2 | 3]}</p>
@@ -866,7 +1037,14 @@ export default function WitnessCrossCheck({ onBack, onSuccess }: Props) {
                 type="button"
                 className="witness-cross-check__primary witness-cross-check__retry"
                 disabled={isAudioPlaying}
-                onClick={() => patch({ step: "suspect", selectedWitness: "", currentHint: 0, feedback: "" })}
+                onClick={() =>
+                  patch({
+                    step: "suspect",
+                    selectedWitness: "",
+                    currentHint: 0,
+                    feedback: "",
+                  })
+                }
               >
                 Спробувати ще раз
               </button>
@@ -876,7 +1054,9 @@ export default function WitnessCrossCheck({ onBack, onSuccess }: Props) {
           {state.step === "evidence" && (
             <section className="witness-cross-check__step">
               <span className="witness-cross-check__step-label">КРОК 3</span>
-              <h2>Оберіть цитату зі свідчень і документ, який її спростовує.</h2>
+              <h2>
+                Оберіть цитату зі свідчень і документ, який її спростовує.
+              </h2>
 
               <div className="witness-cross-check__evidence">
                 <EvidencePicker
@@ -890,7 +1070,9 @@ export default function WitnessCrossCheck({ onBack, onSuccess }: Props) {
                     const quote = config.quotes.find((item) => item.id === id)
                     return quote ? [{ id: quote.id, label: quote.text }] : []
                   })}
-                  onChange={(selectedQuoteId) => patch({ selectedQuoteId, feedback: "" })}
+                  onChange={(selectedQuoteId) =>
+                    patch({ selectedQuoteId, feedback: "" })
+                  }
                 />
 
                 <EvidencePicker
@@ -901,23 +1083,44 @@ export default function WitnessCrossCheck({ onBack, onSuccess }: Props) {
                   disabled={isAudioPlaying}
                   variant="document"
                   options={state.documentOrder.flatMap((id) => {
-                    const document = config.documents.find((item) => item.id === id)
-                    return document ? [{ id: document.id, label: document.title, kind: document.kind, date: document.date }] : []
+                    const document = config.documents.find(
+                      (item) => item.id === id,
+                    )
+                    return document
+                      ? [
+                          {
+                            id: document.id,
+                            label: document.title,
+                            kind: document.kind,
+                            date: document.date,
+                          },
+                        ]
+                      : []
                   })}
-                  onChange={(selectedDocumentId) => patch({ selectedDocumentId, feedback: "" })}
+                  onChange={(selectedDocumentId) =>
+                    patch({ selectedDocumentId, feedback: "" })
+                  }
                 />
 
                 <button
                   type="button"
                   className="witness-cross-check__primary"
-                  disabled={isAudioPlaying || !state.selectedQuoteId || !state.selectedDocumentId}
+                  disabled={
+                    isAudioPlaying ||
+                    !state.selectedQuoteId ||
+                    !state.selectedDocumentId
+                  }
                   onClick={() => void submitEvidence()}
                 >
                   Перевірити пару
                 </button>
               </div>
 
-              {state.feedback && <p className="witness-cross-check__feedback-text">{state.feedback}</p>}
+              {state.feedback && (
+                <p className="witness-cross-check__feedback-text">
+                  {state.feedback}
+                </p>
+              )}
             </section>
           )}
 
@@ -944,11 +1147,11 @@ export default function WitnessCrossCheck({ onBack, onSuccess }: Props) {
           {state.step !== "success" && (
             <footer className="witness-cross-check__footer">
               <div>
-                <small>Невдалих спроб: {state.failedAttempts} · Підказок: {state.hintsUsed}</small>
+                <small>
+                  Невдалих спроб: {state.failedAttempts} · Підказок:{" "}
+                  {state.hintsUsed}
+                </small>
               </div>
-              <button type="button" className="witness-cross-check__close-link" onClick={closeWindow} disabled={isAudioPlaying}>
-                Повернутися до зауважень
-              </button>
             </footer>
           )}
         </div>
