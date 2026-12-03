@@ -683,7 +683,7 @@ function nextPoolItem(state: CrossCheckState, pool: "A" | "B") {
   }
 }
 
-export default function WitnessCrossCheck({ onBack, onSuccess }: Props) {
+export default function WitnessCrossCheck({ onSuccess }: Props) {
   const { upsertContradiction } = useInvestigatorNotebook()
   const { playVoice, stopVoice } = useAudioManager()
   const [state, setState] = useState<CrossCheckState>(() => readState())
