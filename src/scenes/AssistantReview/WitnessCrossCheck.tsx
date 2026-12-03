@@ -896,12 +896,12 @@ export default function WitnessCrossCheck({ onBack, onSuccess }: Props) {
     })
   }
 
-  function closeWindow() {
-    stopVoice()
-    setIsAudioPlaying(false)
-    patch({ isOpen: false })
-    onBack()
-  }
+  // function closeWindow() {
+  //   stopVoice()
+  //   setIsAudioPlaying(false)
+  //   patch({ isOpen: false })
+  //   onBack()
+  // }
 
   function continueToStepTwo() {
     stopVoice()
