@@ -135,105 +135,104 @@ export default function StageFiveEnvelope() {
                   </div>
                   <button type="button" aria-label="Закрити вікно" onClick={() => setIsSuspectWindowOpen(false)}>×</button>
                 </div>
-                        <section className="stage-five-envelope__workflow" aria-labelledby="stage-five-next-title">
-          <div className="stage-five-envelope__workflow-heading">
-            <span className="stage-five-envelope__next-label">СЛІДЧЕ РІШЕННЯ · КРОК 01</span>
-            <h2 id="stage-five-next-title">Визначте підозрюваного № 1</h2>
-            <p>Оберіть фігуранта, чия причетність наразі має найбільше фактичних підстав.</p>
-          </div>
-
-          {requestStep === "analysis" && (
-            <>
-              <div className="witness-cross-check__options stage-five-envelope__suspect-options" role="group" aria-label="Вибір пріоритетного підозрюваного">
-                <button type="button" className={selectedSuspect === "svitlychnyi" ? "is-selected" : ""}
-                  onClick={() => setSelectedSuspect("svitlychnyi")} aria-pressed={selectedSuspect === "svitlychnyi"}>
-                  <span className="stage-five-envelope__choice-mark">{selectedSuspect === "svitlychnyi" ? "✓" : "01"}</span>
-                  <span><strong>Вадим Світличний</strong><small>Мотив ревнощів · збіг розміру взуття</small></span>
-                </button>
-                <button type="button" className={selectedSuspect === "other" ? "is-selected" : ""}
-                  onClick={() => setSelectedSuspect("other")} aria-pressed={selectedSuspect === "other"}>
-                  <span className="stage-five-envelope__choice-mark">{selectedSuspect === "other" ? "✓" : "02"}</span>
-                  <span><strong>Інший фігурант</strong><small>Потрібно повернутися до матеріалів і уточнити версію</small></span>
-                </button>
-              </div>
-
-              {selectedSuspect === "other" && (
-                <div className="stage-five-envelope__feedback">
-                  Цю версію можна залишити в роботі. Для переходу до наступного кроку зафіксуйте, кого саме з фігурантів і на підставі яких матеріалів ви визначаєте пріоритетним.
-                </div>
-              )}
-
-              {selectedSuspect === "svitlychnyi" && (
-                <div className="stage-five-envelope__grounds">
-                  <div className="stage-five-envelope__grounds-heading">
-                    <span>ПІДСТАВИ РОБОЧОЇ ВЕРСІЇ</span>
-                    <p>Позначте обставини, на яких ґрунтується ваш вибір.</p>
+                <section className="stage-five-envelope__workflow" aria-labelledby="stage-five-next-title">
+                  <div className="stage-five-envelope__workflow-heading">
+                    <span className="stage-five-envelope__next-label">СЛІДЧЕ РІШЕННЯ · КРОК 01</span>
+                    <h2 id="stage-five-next-title">Визначте підозрюваного № 1</h2>
+                    <p>Оберіть фігуранта, чия причетність наразі має найбільше фактичних підстав.</p>
                   </div>
-                  <label className="stage-five-envelope__ground">
-                    <input type="checkbox" checked={selectedGrounds.includes("motive")}
-                      onChange={(event) => setSelectedGrounds((current) => event.target.checked ? [...current, "motive"] : current.filter((item) => item !== "motive"))} />
-                    <span><strong>Мотив</strong><small>Світличний сам підтвердив ревнощі та конфлікти через стосунки дружини з Ковальчуком.</small></span>
-                  </label>
-                  <label className="stage-five-envelope__ground">
-                    <input type="checkbox" checked={selectedGrounds.includes("shoe")}
-                      onChange={(event) => setSelectedGrounds((current) => event.target.checked ? [...current, "shoe"] : current.filter((item) => item !== "shoe"))} />
-                    <span><strong>Збіг розміру взуття</strong><small>Розмір взуття Світличного — 44, іноді 45; він збігається з розміром сліду, зафіксованого на місці події.</small></span>
-                  </label>
-                  <p className="stage-five-envelope__caution">Ці обставини обґрунтовують пріоритет перевірки версії, але самі по собі не доводять причетність Світличного до злочину.</p>
-                  <button type="button" className="stage-five-envelope__action"
-                    disabled={selectedGrounds.length !== 2}
-                    onClick={() => setRequestStep("request")}>
-                    Сформувати клопотання про обшук <span>→</span>
-                  </button>
-                </div>
-              )}
-            </>
-          )}
 
-          {requestStep === "request" && (
-            <div className="stage-five-envelope__request">
-              <div className="stage-five-envelope__request-topline"><span>ПРОЄКТ ПРОЦЕСУАЛЬНОГО ДОКУМЕНТА</span><span>СПРАВА № 12026170010000456</span></div>
-              <h3>Клопотання про дозвіл на обшук житла</h3>
-              <p><strong>Об’єкт:</strong> квартира Вадима Світличного.</p>
-              <p><strong>Обґрунтування:</strong> наявні відомості про мотив особистого конфлікту з потерпілим, підтверджений показаннями самого Світличного, а також збіг розміру його взуття з розміром сліду, зафіксованого на місці події.</p>
-              <p><strong>Мета обшуку:</strong> відшукати та вилучити предмети одягу і взуття, які можуть бути зіставлені зі слідами з місця події, а також інші речі чи предмети, що можуть мати значення для перевірки причетності Світличного.</p>
-              <p className="stage-five-envelope__request-note">Клопотання передбачає перевірку робочої версії. Воно не означає, що причетність особи вже встановлена.</p>
-              <div className="stage-five-envelope__request-actions">
-                <button type="button" className="stage-five-envelope__back-action" onClick={() => setRequestStep("analysis")}>← Повернутися</button>
-                <button type="button" className="stage-five-envelope__action"
-                  onClick={() => {
-                    if (!existingSearchRequest) {
-                      addNote({
-                        title: searchRequestTitle,
-                        details: "Об’єкт: квартира Вадима Світличного. Підстави: підтверджений ним мотив особистого конфлікту з Ковальчуком та збіг розміру взуття (44–45) зі слідом на місці події. Мета: відшукати одяг і взуття для порівняння зі слідами, а також інші предмети, що можуть мати доказове значення.",
-                        status: "pending",
-                        source: "Етап 05 · робоча версія щодо Вадима Світличного",
-                      })
-                    }
-                    setRequestStep("submitted")
-                  }}>
-                  Подати клопотання <span>→</span>
-                </button>
-              </div>
-            </div>
-          )}
+                  {requestStep === "analysis" && (
+                    <>
+                      <div className="witness-cross-check__options stage-five-envelope__suspect-options" role="group" aria-label="Вибір пріоритетного підозрюваного">
+                        <button type="button" className={selectedSuspect === "svitlychnyi" ? "is-selected" : ""}
+                          onClick={() => setSelectedSuspect("svitlychnyi")} aria-pressed={selectedSuspect === "svitlychnyi"}>
+                          <span className="stage-five-envelope__choice-mark">{selectedSuspect === "svitlychnyi" ? "✓" : "01"}</span>
+                          <span><strong>Вадим Світличний</strong><small>Мотив ревнощів · збіг розміру взуття</small></span>
+                        </button>
+                        <button type="button" className={selectedSuspect === "other" ? "is-selected" : ""}
+                          onClick={() => setSelectedSuspect("other")} aria-pressed={selectedSuspect === "other"}>
+                          <span className="stage-five-envelope__choice-mark">{selectedSuspect === "other" ? "✓" : "02"}</span>
+                          <span><strong>Інший фігурант</strong><small>Потрібно повернутися до матеріалів і уточнити версію</small></span>
+                        </button>
+                      </div>
 
-          {requestStep === "submitted" && (
-            <div className="stage-five-envelope__submitted" role="status">
-              <span className="stage-five-envelope__submitted-mark">✓</span>
-              <div>
-                <span>КЛОПОТАННЯ ПОДАНО</span>
-                <h3>Запит на обшук квартири Світличного зафіксовано</h3>
-                <p>У плані слідства з’явився запис зі статусом «Очікує». Дозвіл на обшук ще не отримано — очікуємо на розгляд клопотання.</p>
-              </div>
-            </div>
-          )}
-        </
+                      {selectedSuspect === "other" && (
+                        <div className="stage-five-envelope__feedback">
+                          Цю версію можна залишити в роботі. Для переходу до наступного кроку зафіксуйте, кого саме з фігурантів і на підставі яких матеріалів ви визначаєте пріоритетним.
+                        </div>
+                      )}
+
+                      {selectedSuspect === "svitlychnyi" && (
+                        <div className="stage-five-envelope__grounds">
+                          <div className="stage-five-envelope__grounds-heading">
+                            <span>ПІДСТАВИ РОБОЧОЇ ВЕРСІЇ</span>
+                            <p>Позначте обставини, на яких ґрунтується ваш вибір.</p>
+                          </div>
+                          <label className="stage-five-envelope__ground">
+                            <input type="checkbox" checked={selectedGrounds.includes("motive")}
+                              onChange={(event) => setSelectedGrounds((current) => event.target.checked ? [...current, "motive"] : current.filter((item) => item !== "motive"))} />
+                            <span><strong>Мотив</strong><small>Світличний сам підтвердив ревнощі та конфлікти через стосунки дружини з Ковальчуком.</small></span>
+                          </label>
+                          <label className="stage-five-envelope__ground">
+                            <input type="checkbox" checked={selectedGrounds.includes("shoe")}
+                              onChange={(event) => setSelectedGrounds((current) => event.target.checked ? [...current, "shoe"] : current.filter((item) => item !== "shoe"))} />
+                            <span><strong>Збіг розміру взуття</strong><small>Розмір взуття Світличного — 44, іноді 45; він збігається з розміром сліду, зафіксованого на місці події.</small></span>
+                          </label>
+                          <p className="stage-five-envelope__caution">Ці обставини обґрунтовують пріоритет перевірки версії, але самі по собі не доводять причетність Світличного до злочину.</p>
+                          <button type="button" className="stage-five-envelope__action"
+                            disabled={selectedGrounds.length !== 2}
+                            onClick={() => setRequestStep("request")}>
+                            Сформувати клопотання про обшук <span>→</span>
+                          </button>
+                        </div>
+                      )}
+                    </>
+                  )}
+
+                  {requestStep === "request" && (
+                    <div className="stage-five-envelope__request">
+                      <div className="stage-five-envelope__request-topline"><span>ПРОЄКТ ПРОЦЕСУАЛЬНОГО ДОКУМЕНТА</span><span>СПРАВА № 12026170010000456</span></div>
+                      <h3>Клопотання про дозвіл на обшук житла</h3>
+                      <p><strong>Об’єкт:</strong> квартира Вадима Світличного.</p>
+                      <p><strong>Обґрунтування:</strong> наявні відомості про мотив особистого конфлікту з потерпілим, підтверджений показаннями самого Світличного, а також збіг розміру його взуття з розміром сліду, зафіксованого на місці події.</p>
+                      <p><strong>Мета обшуку:</strong> відшукати та вилучити предмети одягу і взуття, які можуть бути зіставлені зі слідами з місця події, а також інші речі чи предмети, що можуть мати значення для перевірки причетності Світличного.</p>
+                      <p className="stage-five-envelope__request-note">Клопотання передбачає перевірку робочої версії. Воно не означає, що причетність особи вже встановлена.</p>
+                      <div className="stage-five-envelope__request-actions">
+                        <button type="button" className="stage-five-envelope__back-action" onClick={() => setRequestStep("analysis")}>← Повернутися</button>
+                        <button type="button" className="stage-five-envelope__action"
+                          onClick={() => {
+                            if (!existingSearchRequest) {
+                              addNote({
+                                title: searchRequestTitle,
+                                details: "Об’єкт: квартира Вадима Світличного. Підстави: підтверджений ним мотив особистого конфлікту з Ковальчуком та збіг розміру взуття (44–45) зі слідом на місці події. Мета: відшукати одяг і взуття для порівняння зі слідами, а також інші предмети, що можуть мати доказове значення.",
+                                status: "pending",
+                                source: "Етап 05 · робоча версія щодо Вадима Світличного",
+                              })
+                            }
+                            setRequestStep("submitted")
+                          }}>
+                          Подати клопотання <span>→</span>
+                        </button>
+                      </div>
+                    </div>
+                  )}
+
+                  {requestStep === "submitted" && (
+                    <div className="stage-five-envelope__submitted" role="status">
+                      <span className="stage-five-envelope__submitted-mark">✓</span>
+                      <div>
+                        <span>КЛОПОТАННЯ ПОДАНО</span>
+                        <h3>Запит на обшук квартири Світличного зафіксовано</h3>
+                        <p>У плані слідства з’явився запис зі статусом «Очікує». Дозвіл на обшук ще не отримано — очікуємо на розгляд клопотання.</p>
+                      </div>
+                    </div>
+                  )}
+                </section>
               </div>
             </section>
           </div>
         )}
-
 
         <div className="stage-five-envelope__footer">
           <span><i /> МАТЕРІАЛИ СПРАВИ · ЕТАП 05</span>
