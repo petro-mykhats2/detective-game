@@ -306,7 +306,8 @@
     transform: none;
   }
 }
-\n
+
+
 .stage-five-envelope__workflow {
   margin-top: 24px;
   padding: clamp(22px, 4vw, 34px);
