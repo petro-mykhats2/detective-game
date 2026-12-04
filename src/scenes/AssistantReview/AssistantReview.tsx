@@ -53,7 +53,8 @@ type Vehicle = (typeof vehicles)[number]
 
 type AssistantReviewProps = {
   onBack: () => void
-  onStage5Start: () => void
+  onOpenCrossCheck: () => void
+  onOpenStageFive: () => void
 }
 
 function readReviewState(): ReviewState | null {
@@ -190,20 +191,13 @@ function getReviewStatusLabel(status: ReviewEvaluation["status"]) {
   return status === "approved" ? "погоджено" : "відхилено"
 }
 
-export default function AssistantReview({ onBack, onStage5Start }: AssistantReviewProps) {
+export default function AssistantReview({ onBack, onOpenCrossCheck, onOpenStageFive }: AssistantReviewProps) {
   const { notes, updateNote } = useInvestigatorNotebook()
   const processedRef = useRef(false)
   const [reviewState, setReviewState] = useState<ReviewState | null>(() => readReviewState())
-  const [isTransitioning, setIsTransitioning] = useState(false)
-  const transitionRef = useRef(false)
 
   useEffect(() => {
     const saved = readReviewState()
-
-    if (saved?.stageFiveUnlocked) {
-      onStage5Start()
-      return
-    }
 
     if (processedRef.current) return
 
@@ -249,23 +243,7 @@ export default function AssistantReview({ onBack, onStage5Start }: AssistantRevi
 
     saveReviewState(nextState)
     setReviewState(nextState)
-  }, [notes, onBack, onStage5Start, updateNote])
-
-  function handleStageFiveStart() {
-    if (!reviewState?.summary.completed || transitionRef.current) return
-
-    transitionRef.current = true
-    setIsTransitioning(true)
-
-    const nextState = {
-      ...reviewState,
-      stageFiveUnlocked: true,
-    }
-    saveReviewState(nextState)
-    setReviewState(nextState)
-    onStage5Start()
-  }
-
+  }, [notes, onBack, updateNote])
   if (!reviewState) {
     return (
       <main className="assistant-review assistant-review--loading" aria-label="Помічник">
@@ -362,14 +340,21 @@ export default function AssistantReview({ onBack, onStage5Start }: AssistantRevi
           <p>{reviewState.summary.text}</p>
 
           <div className="assistant-review__actions">
-            {reviewState.summary.completed ? (
+            {reviewState.stageFiveUnlocked ? (
               <button
                 type="button"
                 className="assistant-review__next"
-                onClick={handleStageFiveStart}
-                disabled={isTransitioning}
+                onClick={onOpenStageFive}
               >
-                {isTransitioning ? "Перехід…" : "Перейти до 5 конверту →"}
+                Перейти до 5 конверту →
+              </button>
+            ) : reviewState.summary.completed ? (
+              <button
+                type="button"
+                className="assistant-review__next"
+                onClick={onOpenCrossCheck}
+              >
+                Перейти до перехресної перевірки показань →
               </button>
             ) : (
               <button type="button" className="stage-one-secondary" onClick={onBack}>

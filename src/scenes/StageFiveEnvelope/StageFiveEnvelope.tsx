@@ -1,7 +1,16 @@
 import { useEffect, useRef } from "react"
+import { useInvestigatorNotebook } from "../../components/InvestigatorNotebook/InvestigatorNotebookContext"
 import "./StageFiveEnvelope.css"
 
 const SCROLL_STORAGE_KEY = "detective-stage-five-scroll-v1"
+
+const RECEIVED_MATERIAL_TITLES = [
+  "Аналіз радіоелектронної обстановки (Cell ID 4598)",
+  "Вилучення документів КП «Міськводоканал»",
+  "Допит Вадима Світличного",
+  "Витребування відео з банкомату «ДністроБанк»",
+  "Повторний допит Олени Ковальчук",
+]
 
 const MATERIALS = [
   {
@@ -26,6 +35,24 @@ const MATERIALS = [
 
 export default function StageFiveEnvelope() {
   const scrollRef = useRef<HTMLElement>(null)
+  const { notes, updateNote } = useInvestigatorNotebook()
+
+  useEffect(() => {
+    notes.forEach((note) => {
+      if (note.status === "pending" && RECEIVED_MATERIAL_TITLES.includes(note.title)) {
+        updateNote(note.id, { status: "received" })
+        return
+      }
+
+      const ownerAndTitle = `${note.ownerName ?? ""} ${note.title}`.toLocaleLowerCase("uk-UA")
+      const isTargetVehicleInterrogation = note.action === "interrogate" &&
+        ["макаренко", "малишев", "бурий"].some((surname) => ownerAndTitle.includes(surname))
+
+      if (isTargetVehicleInterrogation && note.status === "approved") {
+        updateNote(note.id, { status: "pending" })
+      }
+    })
+  }, [notes, updateNote])
 
   useEffect(() => {
     const container = scrollRef.current
