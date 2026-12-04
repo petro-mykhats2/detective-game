@@ -41,6 +41,15 @@ export default function StageFiveEnvelope() {
     notes.forEach((note) => {
       if (note.status === "pending" && RECEIVED_MATERIAL_TITLES.includes(note.title)) {
         updateNote(note.id, { status: "received" })
+        return
+      }
+
+      const ownerAndTitle = `${note.ownerName ?? ""} ${note.title}`.toLocaleLowerCase("uk-UA")
+      const isTargetVehicleInterrogation = note.action === "interrogate" &&
+        ["макаренко", "малишев", "бурий"].some((surname) => ownerAndTitle.includes(surname))
+
+      if (isTargetVehicleInterrogation && note.status === "approved") {
+        updateNote(note.id, { status: "pending" })
       }
     })
   }, [notes, updateNote])
