@@ -17,6 +17,7 @@ export default function StageFiveEnvelope() {
   const { notes, updateNote, addNote } = useInvestigatorNotebook()
   const [selectedSuspect, setSelectedSuspect] = useState<"svitlychnyi" | "other" | null>(null)
   const [selectedGrounds, setSelectedGrounds] = useState<string[]>([])
+  const [isSuspectWindowOpen, setIsSuspectWindowOpen] = useState(false)
   const [requestStep, setRequestStep] = useState<"analysis" | "request" | "submitted">("analysis")
   const searchRequestTitle = "Клопотання про обшук квартири Вадима Світличного"
   const existingSearchRequest = notes.some((note) => note.title === searchRequestTitle)
@@ -103,7 +104,38 @@ export default function StageFiveEnvelope() {
           </div>
         </section>
 
-        <section className="stage-five-envelope__workflow" aria-labelledby="stage-five-next-title">
+        <button
+          type="button"
+          className="stage-five-envelope__open-decision"
+          onClick={() => setIsSuspectWindowOpen(true)}
+        >
+          <span>
+            <small>НАСТУПНЕ СЛІДЧЕ РІШЕННЯ</small>
+            <strong>Визначити підозрюваного</strong>
+            <em>Перейти до аналізу матеріалів і вибору пріоритетного фігуранта</em>
+          </span>
+          <b aria-hidden="true">→</b>
+        </button>
+
+        {isSuspectWindowOpen && (
+          <div className="stage-five-decision" role="presentation" onMouseDown={(event) => {
+            if (event.target === event.currentTarget) setIsSuspectWindowOpen(false)
+          }}>
+            <div className="stage-five-decision__backdrop" aria-hidden="true" />
+            <section className="stage-five-decision__window" role="dialog" aria-modal="true" aria-labelledby="stage-five-decision-title">
+              <header className="stage-five-decision__topline">
+                <span><i /> ОКРЕМЕ СЛІДЧЕ РІШЕННЯ</span>
+                <span>ЕТАП 05 · ВИБІР ПІДОЗРЮВАНОГО</span>
+              </header>
+              <div className="stage-five-decision__content">
+                <div className="stage-five-decision__heading">
+                  <div>
+                    <span>СПРАВА № 12026170010000456</span>
+                    <h1 id="stage-five-decision-title">Хто підозрюваний № 1?</h1>
+                  </div>
+                  <button type="button" aria-label="Закрити вікно" onClick={() => setIsSuspectWindowOpen(false)}>×</button>
+                </div>
+                        <section className="stage-five-envelope__workflow" aria-labelledby="stage-five-next-title">
           <div className="stage-five-envelope__workflow-heading">
             <span className="stage-five-envelope__next-label">СЛІДЧЕ РІШЕННЯ · КРОК 01</span>
             <h2 id="stage-five-next-title">Визначте підозрюваного № 1</h2>
@@ -112,7 +144,7 @@ export default function StageFiveEnvelope() {
 
           {requestStep === "analysis" && (
             <>
-              <div className="stage-five-envelope__suspect-options" role="group" aria-label="Вибір пріоритетного підозрюваного">
+              <div className="witness-cross-check__options stage-five-envelope__suspect-options" role="group" aria-label="Вибір пріоритетного підозрюваного">
                 <button type="button" className={selectedSuspect === "svitlychnyi" ? "is-selected" : ""}
                   onClick={() => setSelectedSuspect("svitlychnyi")} aria-pressed={selectedSuspect === "svitlychnyi"}>
                   <span className="stage-five-envelope__choice-mark">{selectedSuspect === "svitlychnyi" ? "✓" : "01"}</span>
@@ -196,7 +228,12 @@ export default function StageFiveEnvelope() {
               </div>
             </div>
           )}
-        </section>
+        </
+              </div>
+            </section>
+          </div>
+        )}
+
 
         <div className="stage-five-envelope__footer">
           <span><i /> МАТЕРІАЛИ СПРАВИ · ЕТАП 05</span>
