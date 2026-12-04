@@ -17,6 +17,7 @@ const STATUS_META: Record<NotebookStatus, { label: string; tone: string }> = {
   "awaiting-conditions": { label: "Чекає на виконання умов", tone: "conditions" },
   pending: { label: "Очікує", tone: "pending" },
   approved: { label: "Погоджено", tone: "approved" },
+  received: { label: "Отримано", tone: "received" },
 }
 
 const FILTERS: Array<{ value: "all" | NotebookStatus; label: string }> = [
@@ -24,6 +25,7 @@ const FILTERS: Array<{ value: "all" | NotebookStatus; label: string }> = [
   { value: "in-progress", label: "В процесі" },
   { value: "pending", label: "Очікують" },
   { value: "approved", label: "Погоджено" },
+  { value: "received", label: "Отримано" },
   { value: "awaiting-conclusion", label: "Висновки" },
   { value: "completed", label: "Опрацьовано" },
   { value: "decision-made", label: "Рішення" },
