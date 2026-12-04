@@ -42,6 +42,7 @@ type Screen =
   | "stage-five-envelope"
 
 const BACKGROUND_IMAGE = "/background.jpeg"
+const STAGE_FIVE_BACKGROUND_IMAGE = "/background-2.jpeg"
 const MUSIC_FILE = "/investigation-theme.mp3"
 const INTRO_VOICE_FILE = "/audio/intro-01.mp3.mp3"
 
@@ -158,6 +159,9 @@ export default function App() {
   useEffect(() => {
     const image = new Image()
     image.src = BACKGROUND_IMAGE
+
+    const stageFiveImage = new Image()
+    stageFiveImage.src = STAGE_FIVE_BACKGROUND_IMAGE
   }, [])
 
   useEffect(() => {
@@ -353,7 +357,7 @@ export default function App() {
       <main className={`experience is-ready experience--${screen}`}>
       <div
         className="experience__background"
-        style={{ backgroundImage: `url("${BACKGROUND_IMAGE}")` }}
+        style={{ backgroundImage: `url("${screen === "stage-five-envelope" ? STAGE_FIVE_BACKGROUND_IMAGE : BACKGROUND_IMAGE}")` }}
         aria-hidden="true"
       />
       <div className="experience__shade" aria-hidden="true" />
