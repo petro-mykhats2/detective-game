@@ -20,6 +20,7 @@ export default function StageFiveEnvelope() {
   const { notes, updateNote, addNote } = useInvestigatorNotebook()
   const [selectedSuspect, setSelectedSuspect] = useState<"svitlychnyi" | "other" | null>(null)
   const [selectedGrounds, setSelectedGrounds] = useState<string[]>([])
+  const [selectedPerson, setSelectedPerson] = useState<string | null>(null)
   const [isSuspectWindowOpen, setIsSuspectWindowOpen] = useState(false)
   const [requestStep, setRequestStep] = useState<"analysis" | "request" | "submitted">("analysis")
   const searchRequestTitle = "Клопотання про обшук квартири Вадима Світличного"
@@ -147,55 +148,71 @@ export default function StageFiveEnvelope() {
 
                   {requestStep === "analysis" && (
                     <>
-                      <div className="witness-cross-check__options stage-five-envelope__suspect-options" role="group" aria-label="Список усіх фігурантів">
-                        {SUSPECT_NAMES.map((name) => {
-                          const isSvitlychnyi = name === "Вадим Світличний"
-                          const isSelected = isSvitlychnyi
-                            ? selectedSuspect === "svitlychnyi"
-                            : selectedSuspect === "other"
-                          return (
-                            <button
-                              key={name}
-                              type="button"
-                              className={isSelected ? "is-selected" : ""}
-                              onClick={() => setSelectedSuspect(isSvitlychnyi ? "svitlychnyi" : "other")}
-                              aria-pressed={isSelected}
-                            >
-                              {name}
-                            </button>
-                          )
-                        })}
-                      </div>
-
-                      {selectedSuspect === "other" && (
-                        <div className="stage-five-envelope__feedback">
-                          Цю версію можна залишити в роботі. Для переходу до наступного кроку зафіксуйте, кого саме з фігурантів і на підставі яких матеріалів ви визначаєте пріоритетним.
+                      {!selectedPerson && (
+                        <div className="stage-five-envelope__person-picker">
+                          <div className="witness-cross-check__options stage-five-envelope__suspect-options" role="group" aria-label="Список усіх фігурантів">
+                            {SUSPECT_NAMES.map((name) => (
+                              <button key={name} type="button" onClick={() => {
+                                setSelectedPerson(name)
+                                setSelectedSuspect(name === "Вадим Світличний" ? "svitlychnyi" : "other")
+                                setSelectedGrounds([])
+                              }}>
+                                <span>{name}</span><b aria-hidden="true">→</b>
+                              </button>
+                            ))}
+                          </div>
                         </div>
                       )}
 
-                      {selectedSuspect === "svitlychnyi" && (
-                        <div className="stage-five-envelope__grounds">
-                          <div className="stage-five-envelope__grounds-heading">
-                            <span>ПІДСТАВИ РОБОЧОЇ ВЕРСІЇ</span>
-                            <p>Позначте обставини, на яких ґрунтується ваш вибір.</p>
+                      {selectedPerson && selectedSuspect === "other" && (
+                        <section className="stage-five-envelope__person-detail" aria-live="polite">
+                          <div className="stage-five-envelope__person-detail-kicker">ПОПЕРЕДНЯ ОЦІНКА МАТЕРІАЛІВ</div>
+                          <h3>{selectedPerson}</h3>
+                          <div className="stage-five-envelope__assessment-mark">НЕДОСТАТНЬО ПІДСТАВ</div>
+                          <p><strong>На цьому етапі немає достатньої сукупності відомостей,</strong> які б дозволяли визначити цю особу пріоритетним підозрюваним у справі.</p>
+                          <p>Наявні матеріали поки що не встановлюють переконливого зв’язку цієї особи зі злочином. Це не означає, що її причетність остаточно виключена. Версію можна повернути до розгляду, якщо з’являться нові докази або будуть виявлені суттєві суперечності в показаннях.</p>
+                          <p className="stage-five-envelope__person-detail-note">Слідчий висновок має спиратися на конкретні факти, а не на припущення чи сам факт перебування особи серед фігурантів.</p>
+                          <button type="button" className="stage-five-envelope__back-action" onClick={() => setSelectedPerson(null)}>← Повернутися до списку фігурантів</button>
+                        </section>
+                      )}
+
+                      {selectedPerson === "Вадим Світличний" && selectedSuspect === "svitlychnyi" && (
+                        <section className="stage-five-envelope__person-detail" aria-live="polite">
+                          <div className="stage-five-envelope__person-detail-kicker">ПРІОРИТЕТНИЙ НАПРЯМОК ПЕРЕВІРКИ</div>
+                          <h3>Вадим Світличний</h3>
+                          <p>У матеріалах справи є кілька обставин, які дають підстави перевірити версію щодо Світличного першочергово. Його показання підтверджують особистий конфлікт із Ковальчуком через спілкування того з його дружиною. Також є збіг розміру взуття зі слідом на місці події.</p>
+                          <p>Окремої уваги потребують його пояснення щодо вечора 6 липня: незалежного підтвердження перебування в парку наразі немає. Це не доводить причетності до злочину, але залишає важливі питання для перевірки.</p>
+                          <div className="stage-five-envelope__grounds">
+                            <div className="stage-five-envelope__grounds-heading">
+                              <span>ОБСТАВИНИ НА ПІДТВЕРДЖЕННЯ РОБОЧОЇ ВЕРСІЇ</span>
+                              <p>Оберіть усі обставини, які, на вашу думку, обґрунтовують подальші слідчі дії.</p>
+                            </div>
+                            {[
+                              { id: "shoe", title: "Збіг розміру взуття", description: "Розмір взуття Світличного — 44, іноді 45; це відповідає розміру сліду, зафіксованого на місці події." },
+                              { id: "motive", title: "Мотив особистого конфлікту", description: "Світличний визнав ревнощі та конфлікти з дружиною через її спілкування з Ковальчуком." },
+                              { id: "alibi", title: "Відсутність підтвердженого алібі", description: "Його перебування вдома або в іншому місці у важливий для слідства період незалежно не підтверджене." },
+                              { id: "park", title: "Непідтверджена прогулянка в парку", description: "Світличний повідомив, що вийшов гуляти близько 22:30, однак свідків, які підтвердили б це, немає." },
+                              { id: "phone", title: "Телефон залишився вдома", description: "За його словами, телефон був на зарядці вдома, тому телефонні дані не підтверджують його місцеперебування під час прогулянки." },
+                              { id: "absence", title: "Тривала відсутність", description: "Дружина зазначила, що Світличний був відсутній тривалий час після виходу з дому." },
+                              { id: "behavior", title: "Зміна поведінки після події", description: "Після 7 липня він став замкнутим і майже не спілкувався з дружиною. Сам по собі цей факт неоднозначний, але може враховуватися в загальному контексті." },
+                            ].map((ground) => (
+                              <label className="stage-five-envelope__ground" key={ground.id}>
+                                <input type="checkbox" checked={selectedGrounds.includes(ground.id)}
+                                  onChange={(event) => setSelectedGrounds((current) => event.target.checked ? [...current, ground.id] : current.filter((item) => item !== ground.id))} />
+                                <span><strong>{ground.title}</strong><small>{ground.description}</small></span>
+                              </label>
+                            ))}
+                            <p className="stage-five-envelope__caution">Важливо: жодна з цих обставин окремо не доводить вини. Це підстави для перевірки робочої версії; їхню вагу потрібно оцінювати в сукупності.</p>
+                            <div className="stage-five-envelope__selection-count">Обрано обставин: <strong>{selectedGrounds.length} із 7</strong></div>
+                            <button type="button" className="stage-five-envelope__action"
+                              disabled={selectedGrounds.length < 2 || (!selectedGrounds.includes("shoe") && !selectedGrounds.includes("alibi"))}
+                              onClick={() => setRequestStep("request")}>
+                              Сформувати клопотання про обшук <span>→</span>
+                            </button>
+                            <p className="stage-five-envelope__validation-hint">Для переходу оберіть щонайменше дві обставини, серед яких має бути збіг розміру взуття або відсутність підтвердженого алібі.</p>
                           </div>
-                          <label className="stage-five-envelope__ground">
-                            <input type="checkbox" checked={selectedGrounds.includes("motive")}
-                              onChange={(event) => setSelectedGrounds((current) => event.target.checked ? [...current, "motive"] : current.filter((item) => item !== "motive"))} />
-                            <span><strong>Мотив</strong><small>Світличний сам підтвердив ревнощі та конфлікти через стосунки дружини з Ковальчуком.</small></span>
-                          </label>
-                          <label className="stage-five-envelope__ground">
-                            <input type="checkbox" checked={selectedGrounds.includes("shoe")}
-                              onChange={(event) => setSelectedGrounds((current) => event.target.checked ? [...current, "shoe"] : current.filter((item) => item !== "shoe"))} />
-                            <span><strong>Збіг розміру взуття</strong><small>Розмір взуття Світличного — 44, іноді 45; він збігається з розміром сліду, зафіксованого на місці події.</small></span>
-                          </label>
-                          <p className="stage-five-envelope__caution">Ці обставини обґрунтовують пріоритет перевірки версії, але самі по собі не доводять причетність Світличного до злочину.</p>
-                          <button type="button" className="stage-five-envelope__action"
-                            disabled={selectedGrounds.length !== 2}
-                            onClick={() => setRequestStep("request")}>
-                            Сформувати клопотання про обшук <span>→</span>
-                          </button>
-                        </div>
+                          <button type="button" className="stage-five-envelope__back-action" onClick={() => { setSelectedPerson(null); setSelectedGrounds([]) }}>← Повернутися до списку фігурантів</button>
+                        </section>
                       )}
                     </>
                   )}
@@ -205,7 +222,7 @@ export default function StageFiveEnvelope() {
                       <div className="stage-five-envelope__request-topline"><span>ПРОЄКТ ПРОЦЕСУАЛЬНОГО ДОКУМЕНТА</span><span>СПРАВА № 12026170010000456</span></div>
                       <h3>Клопотання про дозвіл на обшук житла</h3>
                       <p><strong>Об’єкт:</strong> квартира Вадима Світличного.</p>
-                      <p><strong>Обґрунтування:</strong> наявні відомості про мотив особистого конфлікту з потерпілим, підтверджений показаннями самого Світличного, а також збіг розміру його взуття з розміром сліду, зафіксованого на місці події.</p>
+                      <p><strong>Обґрунтування:</strong> ${selectedGrounds.map((id) => ({ shoe: "збіг розміру взуття зі слідом", motive: "мотив особистого конфлікту", alibi: "відсутність підтвердженого алібі", park: "непідтверджена прогулянка в парку", phone: "телефон залишався вдома", absence: "тривала відсутність", behavior: "зміна поведінки після події" }[id])).join("; ")}.</p>
                       <p><strong>Мета обшуку:</strong> відшукати та вилучити предмети одягу і взуття, які можуть бути зіставлені зі слідами з місця події, а також інші речі чи предмети, що можуть мати значення для перевірки причетності Світличного.</p>
                       <p className="stage-five-envelope__request-note">Клопотання передбачає перевірку робочої версії. Воно не означає, що причетність особи вже встановлена.</p>
                       <div className="stage-five-envelope__request-actions">
