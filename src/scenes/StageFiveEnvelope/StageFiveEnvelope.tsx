@@ -7,6 +7,16 @@ const SCROLL_STORAGE_KEY = "detective-stage-five-scroll-v1"
 
 const SUSPECT_NAMES = ["Вадим Світличний", ...WITNESS_CROSS_CHECK_CONFIG.witnesses]
 
+const GROUND_LABELS: Record<string, string> = {
+  shoe: "збіг розміру взуття зі слідом",
+  motive: "мотив особистого конфлікту",
+  alibi: "відсутність підтвердженого алібі",
+  park: "непідтверджена прогулянка в парку",
+  phone: "телефон залишався вдома",
+  absence: "тривала відсутність",
+  behavior: "зміна поведінки після події",
+}
+
 const RECEIVED_MATERIAL_TITLES = [
   "Аналіз радіоелектронної обстановки (Cell ID 4598)",
   "Вилучення документів КП «Міськводоканал»",
@@ -222,7 +232,7 @@ export default function StageFiveEnvelope() {
                       <div className="stage-five-envelope__request-topline"><span>ПРОЄКТ ПРОЦЕСУАЛЬНОГО ДОКУМЕНТА</span><span>СПРАВА № 12026170010000456</span></div>
                       <h3>Клопотання про дозвіл на обшук житла</h3>
                       <p><strong>Об’єкт:</strong> квартира Вадима Світличного.</p>
-                      <p><strong>Обґрунтування:</strong> {selectedGrounds.map((id) => ({ shoe: "збіг розміру взуття зі слідом", motive: "мотив особистого конфлікту", alibi: "відсутність підтвердженого алібі", park: "непідтверджена прогулянка в парку", phone: "телефон залишався вдома", absence: "тривала відсутність", behavior: "зміна поведінки після події" }[id])).join("; ")}.</p>
+                      <p><strong>Обґрунтування:</strong> {selectedGrounds.map((id) => GROUND_LABELS[id]).join("; ")}.</p>
                       <p><strong>Мета обшуку:</strong> відшукати та вилучити предмети одягу і взуття, які можуть бути зіставлені зі слідами з місця події, а також інші речі чи предмети, що можуть мати значення для перевірки причетності Світличного.</p>
                       <p className="stage-five-envelope__request-note">Клопотання передбачає перевірку робочої версії. Воно не означає, що причетність особи вже встановлена.</p>
                       <div className="stage-five-envelope__request-actions">
@@ -232,7 +242,7 @@ export default function StageFiveEnvelope() {
                             if (!existingSearchRequest) {
                               addNote({
                                 title: searchRequestTitle,
-                                details: `Об’єкт: квартира Вадима Світличного. Обрані підстави: ${selectedGrounds.join(", ")}. Мета: відшукати одяг і взуття для порівняння зі слідами, а також інші предмети, що можуть мати доказове значення.`,
+                                details: `Об’єкт: квартира Вадима Світличного. Обрані підстави: ${selectedGrounds.map((id) => GROUND_LABELS[id]).join("; ")}. Мета: відшукати одяг і взуття для порівняння зі слідами, а також інші предмети, що можуть мати доказове значення.`,
                                 status: "pending",
                                 source: "Етап 05 · робоча версія щодо Вадима Світличного",
                               })
