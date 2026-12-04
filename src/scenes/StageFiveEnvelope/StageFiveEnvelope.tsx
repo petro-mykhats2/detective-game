@@ -82,6 +82,7 @@ export default function StageFiveEnvelope() {
             <div className="stage-five-envelope__identity">
               <span>НОВІ РЕЗУЛЬТАТИ</span>
               <small>НАДІЙШЛИ РЕЗУЛЬТАТИ СЛІДЧИХ ДІЙ</small>
+              <strong className="stage-five-envelope__open-envelope">Відкрийте конверт № 5</strong>
             </div>
 
             <div className="stage-five-envelope__assistant">
@@ -96,19 +97,6 @@ export default function StageFiveEnvelope() {
             </div>
           </div>
         </section>
-
-        <section className="stage-five-envelope__instruction" aria-label="Обов’язковий крок">
-            <div className="stage-five-envelope__instruction-mark" aria-hidden="true">!</div>
-            <div>
-              <span className="stage-five-envelope__instruction-label">ОБОВ’ЯЗКОВИЙ КРОК</span>
-              <h3>Відкрийте конверт № 5</h3>
-              <p>
-                Ознайомтеся з усіма документами в паперовому конверті. Після цього
-                поверніться до гри, щоб зіставити отримані відомості та визначити
-                пріоритетного підозрюваного.
-              </p>
-            </div>
-          </section>
 
         <section className="stage-five-envelope__next-task" aria-labelledby="stage-five-next-title">
           <div>
