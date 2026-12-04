@@ -509,3 +509,6 @@
   .investigator-notebook__contradictions-heading { margin-left: 8px; }
   .investigator-notebook__contradictions-empty { margin-left: 8px; }
 }
+
+.investigator-notebook__status--received { color: #527d91; }
+.investigator-notebook__status--received > span { background: #527d91; }
