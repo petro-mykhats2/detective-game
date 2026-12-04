@@ -10,6 +10,7 @@ export type NotebookStatus =
   | "awaiting-conditions"
   | "pending"
   | "approved"
+  | "received"
 
 export type InvestigationNote = {
   id: string
