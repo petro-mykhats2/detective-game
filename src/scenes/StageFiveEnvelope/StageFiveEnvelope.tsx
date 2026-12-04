@@ -12,24 +12,21 @@ const RECEIVED_MATERIAL_TITLES = [
   "Повторний допит Олени Ковальчук",
 ]
 
-const MATERIALS = [
+const MATERIAL_GROUPS = [
   {
     number: "01",
-    type: "ЕКСПЕРТИЗА",
-    title: "Експертиза № 1",
-    text: "Тестовий блок для майбутніх результатів експертизи. Тут згодом буде розміщено документ та коротке пояснення його значення для справи.",
+    title: "Фінансові та телефонні дані",
+    description: "Білінги, телефонні з’єднання та інші відомості, які допоможуть перевірити контакти й переміщення фігурантів.",
   },
   {
     number: "02",
-    type: "ДОПИТ",
-    title: "Протокол допиту",
-    text: "Тестовий блок для матеріалів допиту. Тут згодом з'явиться інформація про особу, яку вдалося викликати та допитати в межах наступного етапу.",
+    title: "Допити",
+    description: "Нові протоколи допитів та пояснення осіб, чиї свідчення важливо зіставити між собою.",
   },
   {
     number: "03",
-    type: "МАТЕРІАЛ СПРАВИ",
-    title: "Додаткові матеріали",
-    text: "Місце для наступних документів, висновків або інших матеріалів, які відкриють новий напрямок розслідування.",
+    title: "Результати обшуків",
+    description: "Матеріали обшуків, які потрібно оцінити в контексті вже відомих обставин справи.",
   },
 ]
 
@@ -93,60 +90,83 @@ export default function StageFiveEnvelope() {
       </header>
 
       <div className="stage-five-envelope__wrap">
-        <div className="stage-five-envelope__kicker">
-          <span>ДОСЬЄ № 001 · ПРОДОВЖЕННЯ</span>
-          <span>СТАТУС · ОПРАЦЮВАННЯ</span>
+        <div className="stage-five-envelope__case-number">
+          СПРАВА № 12026170010000456
         </div>
 
         <section className="stage-five-envelope__hero">
-          <div className="stage-five-envelope__stamp">05</div>
-          <div>
+          <div className="stage-five-envelope__stamp" aria-hidden="true">05</div>
+          <div className="stage-five-envelope__hero-content">
             <div className="stage-five-envelope__identity">
-              <span>КОНВЕРТ № 5</span>
-              <small>НОВІ МАТЕРІАЛИ РОЗСЛІДУВАННЯ</small>
+              <span>НОВІ РЕЗУЛЬТАТИ</span>
+              <small>НАДІЙШЛИ РЕЗУЛЬТАТИ СЛІДЧИХ ДІЙ</small>
             </div>
-            <h1>Матеріали, які змінюють напрямок справи</h1>
-            <p>
-              Капітане, ми отримали новий пакет матеріалів. У цьому конверті зібрані
-              результати подальшої роботи: експертизи, протоколи допитів та інші
-              документи, які можуть підтвердити або спростувати попередні версії.
-            </p>
-            <p>
-              Поки що це тестове оформлення. Коли ти додаси реальні документи,
-              кожен матеріал матиме власний зміст і значення для розслідування.
-              Уважно зіставляй нові дані з тим, що вже встановлено у справі.
-            </p>
+
+            <div className="stage-five-envelope__assistant">
+              <span className="stage-five-envelope__assistant-label">ПОМІЧНИК</span>
+              <p>
+                Капітане, ми розібрали матеріали п’ятого конверта. Там і результати
+                обшуків, і свіжі білінги, і нові протоколи допитів. Деякі речі
+                починають складатися в цікаву картину. Але тепер нам треба
+                визначитися з пріоритетом. За ким, на вашу думку, варто копати
+                в першу чергу?
+              </p>
+            </div>
           </div>
         </section>
 
-        <section className="stage-five-envelope__materials" aria-label="Матеріали п'ятого конверта">
+        <section
+          className="stage-five-envelope__materials"
+          aria-labelledby="stage-five-materials-title"
+        >
           <div className="stage-five-envelope__section-heading">
             <div>
-              <span>ДОКУМЕНТИ ТА МАТЕРІАЛИ</span>
-              <h2>Що надійшло у справі</h2>
+              <span>ВМІСТ КОНВЕРТА</span>
+              <h2 id="stage-five-materials-title">Матеріали п’ятого конверта</h2>
             </div>
-            <span className="stage-five-envelope__count">03 МАТЕРІАЛИ</span>
+            <span className="stage-five-envelope__count">03 ГРУПИ МАТЕРІАЛІВ</span>
           </div>
 
-          <div className="stage-five-envelope__grid">
-            {MATERIALS.map((material) => (
-              <article className="stage-five-envelope__material" key={material.number}>
-                <div className="stage-five-envelope__material-top">
-                  <span>{material.number}</span>
-                  <span>{material.type}</span>
+          <div className="stage-five-envelope__materials-list">
+            {MATERIAL_GROUPS.map((group) => (
+              <article className="stage-five-envelope__material" key={group.number}>
+                <span className="stage-five-envelope__material-number">{group.number}</span>
+                <div>
+                  <h3>{group.title}</h3>
+                  <p>{group.description}</p>
                 </div>
-                <h3>{material.title}</h3>
-                <p>{material.text}</p>
-                <button type="button" className="stage-five-envelope__open">
-                  Відкрити матеріал →
-                </button>
               </article>
             ))}
           </div>
+
+          <div className="stage-five-envelope__instruction">
+            <div className="stage-five-envelope__instruction-mark" aria-hidden="true">!</div>
+            <div>
+              <span className="stage-five-envelope__instruction-label">ОБОВ’ЯЗКОВИЙ КРОК</span>
+              <h3>Відкрийте конверт № 5</h3>
+              <p>
+                Ознайомтеся з усіма документами в паперовому конверті. Після цього
+                поверніться до гри, щоб зіставити отримані відомості та визначити
+                пріоритетного підозрюваного.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section className="stage-five-envelope__next-task" aria-labelledby="stage-five-next-title">
+          <div>
+            <span className="stage-five-envelope__next-label">НАСТУПНЕ ЗАВДАННЯ</span>
+            <h2 id="stage-five-next-title">Визначте підозрюваного № 1</h2>
+            <p>
+              Проаналізуйте отримані матеріали та сформуйте свою робочу версію.
+            </p>
+          </div>
+          <span className="stage-five-envelope__next-index">01 / 02</span>
         </section>
 
         <div className="stage-five-envelope__footer">
-          <span><i /> ПЕРЕХІД ЗАФІКСОВАНО · РОЗСЛІДУВАННЯ ПРОДОВЖУЄТЬСЯ</span>
+          <span><i /> МАТЕРІАЛИ СПРАВИ · ЕТАП 05</span>
+          <span>ПРАЦЮЙТЕ З ФАКТАМИ, А НЕ ПРИПУЩЕННЯМИ</span>
         </div>
       </div>
     </main>
