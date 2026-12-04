@@ -12,24 +12,6 @@ const RECEIVED_MATERIAL_TITLES = [
   "Повторний допит Олени Ковальчук",
 ]
 
-const MATERIAL_GROUPS = [
-  {
-    number: "01",
-    title: "Фінансові та телефонні дані",
-    description: "Білінги, телефонні з’єднання та інші відомості, які допоможуть перевірити контакти й переміщення фігурантів.",
-  },
-  {
-    number: "02",
-    title: "Допити",
-    description: "Нові протоколи допитів та пояснення осіб, чиї свідчення важливо зіставити між собою.",
-  },
-  {
-    number: "03",
-    title: "Результати обшуків",
-    description: "Матеріали обшуків, які потрібно оцінити в контексті вже відомих обставин справи.",
-  },
-]
-
 export default function StageFiveEnvelope() {
   const scrollRef = useRef<HTMLElement>(null)
   const { notes, updateNote } = useInvestigatorNotebook()
@@ -115,31 +97,7 @@ export default function StageFiveEnvelope() {
           </div>
         </section>
 
-        <section
-          className="stage-five-envelope__materials"
-          aria-labelledby="stage-five-materials-title"
-        >
-          <div className="stage-five-envelope__section-heading">
-            <div>
-              <span>ВМІСТ КОНВЕРТА</span>
-              <h2 id="stage-five-materials-title">Матеріали п’ятого конверта</h2>
-            </div>
-            <span className="stage-five-envelope__count">03 ГРУПИ МАТЕРІАЛІВ</span>
-          </div>
-
-          <div className="stage-five-envelope__materials-list">
-            {MATERIAL_GROUPS.map((group) => (
-              <article className="stage-five-envelope__material" key={group.number}>
-                <span className="stage-five-envelope__material-number">{group.number}</span>
-                <div>
-                  <h3>{group.title}</h3>
-                  <p>{group.description}</p>
-                </div>
-              </article>
-            ))}
-          </div>
-
-          <div className="stage-five-envelope__instruction">
+        <section className="stage-five-envelope__instruction" aria-label="Обов’язковий крок">
             <div className="stage-five-envelope__instruction-mark" aria-hidden="true">!</div>
             <div>
               <span className="stage-five-envelope__instruction-label">ОБОВ’ЯЗКОВИЙ КРОК</span>
@@ -150,8 +108,7 @@ export default function StageFiveEnvelope() {
                 пріоритетного підозрюваного.
               </p>
             </div>
-          </div>
-        </section>
+          </section>
 
         <section className="stage-five-envelope__next-task" aria-labelledby="stage-five-next-title">
           <div>
