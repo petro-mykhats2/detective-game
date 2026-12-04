@@ -81,25 +81,15 @@ function readNotes(): InvestigationNote[] {
     if (!stored) return []
     const parsed: unknown = JSON.parse(stored)
     if (!Array.isArray(parsed)) return []
-    return parsed
-      .filter((item): item is InvestigationNote => {
-        if (!item || typeof item !== "object") return false
-        const note = item as Record<string, unknown>
-        return typeof note.id === "string" &&
-          typeof note.title === "string" &&
-          typeof note.status === "string" &&
-          typeof note.createdAt === "string" &&
-          typeof note.updatedAt === "string"
-      })
-      .map((note) => {
-        const owner = (note.ownerName ?? note.title).toLocaleLowerCase("uk-UA")
-        const isVehicleOwnerInterrogation = note.action === "interrogate" &&
-          ["макаренко", "малишев", "бурий"].some((surname) => owner.includes(surname))
-
-        return isVehicleOwnerInterrogation && note.status === "approved"
-          ? { ...note, status: "pending" }
-          : note
-      })
+    return parsed.filter((item): item is InvestigationNote => {
+      if (!item || typeof item !== "object") return false
+      const note = item as Record<string, unknown>
+      return typeof note.id === "string" &&
+        typeof note.title === "string" &&
+        typeof note.status === "string" &&
+        typeof note.createdAt === "string" &&
+        typeof note.updatedAt === "string"
+    })
   } catch {
     return []
   }
