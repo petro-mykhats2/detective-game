@@ -14,7 +14,12 @@ const RECEIVED_MATERIAL_TITLES = [
 
 export default function StageFiveEnvelope() {
   const scrollRef = useRef<HTMLElement>(null)
-  const { notes, updateNote, addNote } = useInvestigatorNotebook()\n  const [selectedSuspect, setSelectedSuspect] = useState<"svitlychnyi" | "other" | null>(null)\n  const [selectedGrounds, setSelectedGrounds] = useState<string[]>([])\n  const [requestStep, setRequestStep] = useState<"analysis" | "request" | "submitted">("analysis")\n  const searchRequestTitle = "Клопотання про обшук квартири Вадима Світличного"\n  const existingSearchRequest = notes.some((note) => note.title === searchRequestTitle)
+  const { notes, updateNote, addNote } = useInvestigatorNotebook()
+  const [selectedSuspect, setSelectedSuspect] = useState<"svitlychnyi" | "other" | null>(null)
+  const [selectedGrounds, setSelectedGrounds] = useState<string[]>([])
+  const [requestStep, setRequestStep] = useState<"analysis" | "request" | "submitted">("analysis")
+  const searchRequestTitle = "Клопотання про обшук квартири Вадима Світличного"
+  const existingSearchRequest = notes.some((note) => note.title === searchRequestTitle)
 
   useEffect(() => {
     notes.forEach((note) => {
