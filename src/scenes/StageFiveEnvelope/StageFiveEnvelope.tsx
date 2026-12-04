@@ -1,8 +1,11 @@
 import { useEffect, useRef, useState } from "react"
 import { useInvestigatorNotebook } from "../../components/InvestigatorNotebook/InvestigatorNotebookContext"
+import { WITNESS_CROSS_CHECK_CONFIG } from "../../config/witnessCrossCheck"
 import "./StageFiveEnvelope.css"
 
 const SCROLL_STORAGE_KEY = "detective-stage-five-scroll-v1"
+
+const SUSPECT_NAMES = ["Вадим Світличний", ...WITNESS_CROSS_CHECK_CONFIG.witnesses]
 
 const RECEIVED_MATERIAL_TITLES = [
   "Аналіз радіоелектронної обстановки (Cell ID 4598)",
@@ -144,17 +147,24 @@ export default function StageFiveEnvelope() {
 
                   {requestStep === "analysis" && (
                     <>
-                      <div className="witness-cross-check__options stage-five-envelope__suspect-options" role="group" aria-label="Вибір пріоритетного підозрюваного">
-                        <button type="button" className={selectedSuspect === "svitlychnyi" ? "is-selected" : ""}
-                          onClick={() => setSelectedSuspect("svitlychnyi")} aria-pressed={selectedSuspect === "svitlychnyi"}>
-                          <span className="stage-five-envelope__choice-mark">{selectedSuspect === "svitlychnyi" ? "✓" : "01"}</span>
-                          <span><strong>Вадим Світличний</strong><small>Мотив ревнощів · збіг розміру взуття</small></span>
-                        </button>
-                        <button type="button" className={selectedSuspect === "other" ? "is-selected" : ""}
-                          onClick={() => setSelectedSuspect("other")} aria-pressed={selectedSuspect === "other"}>
-                          <span className="stage-five-envelope__choice-mark">{selectedSuspect === "other" ? "✓" : "02"}</span>
-                          <span><strong>Інший фігурант</strong><small>Потрібно повернутися до матеріалів і уточнити версію</small></span>
-                        </button>
+                      <div className="witness-cross-check__options stage-five-envelope__suspect-options" role="group" aria-label="Список усіх фігурантів">
+                        {SUSPECT_NAMES.map((name) => {
+                          const isSvitlychnyi = name === "Вадим Світличний"
+                          const isSelected = isSvitlychnyi
+                            ? selectedSuspect === "svitlychnyi"
+                            : selectedSuspect === "other"
+                          return (
+                            <button
+                              key={name}
+                              type="button"
+                              className={isSelected ? "is-selected" : ""}
+                              onClick={() => setSelectedSuspect(isSvitlychnyi ? "svitlychnyi" : "other")}
+                              aria-pressed={isSelected}
+                            >
+                              {name}
+                            </button>
+                          )
+                        })}
                       </div>
 
                       {selectedSuspect === "other" && (
