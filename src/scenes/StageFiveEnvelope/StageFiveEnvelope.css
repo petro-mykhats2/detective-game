@@ -267,11 +267,6 @@
     line-height: 1.75;
   }
 
-  .stage-five-envelope__material {
-    grid-template-columns: 27px minmax(0, 1fr);
-    gap: 10px;
-    padding: 15px 13px;
-  }
 
   .stage-five-envelope__instruction {
     grid-template-columns: 1fr;
@@ -294,8 +289,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .stage-five-envelope,
-  .stage-five-envelope__hero,
-  .stage-five-envelope__materials {
+  .stage-five-envelope__hero {
     animation: none !important;
     opacity: 1;
     filter: none;
