@@ -517,3 +517,207 @@
   .stage-five-envelope__request-actions { align-items: stretch; flex-direction: column-reverse; }
   .stage-five-envelope__request-actions button { width: 100%; }
 }
+
+
+.stage-five-envelope__open-decision {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px;
+  width: 100%;
+  margin-top: 24px;
+  padding: 22px clamp(20px, 4vw, 32px);
+  border: 1px solid rgba(213, 198, 165, .3);
+  border-radius: 8px;
+  background: linear-gradient(110deg, rgba(35, 40, 38, .94), rgba(17, 21, 20, .94));
+  color: #eee9dc;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 180ms ease, background 180ms ease, transform 180ms ease;
+}
+.stage-five-envelope__open-decision:hover {
+  border-color: rgba(213, 198, 165, .66);
+  background: linear-gradient(110deg, rgba(47, 51, 46, .98), rgba(22, 27, 25, .98));
+  transform: translateY(-2px);
+}
+.stage-five-envelope__open-decision span {
+  display: grid;
+  gap: 7px;
+}
+.stage-five-envelope__open-decision small {
+  color: rgba(213, 198, 165, .62);
+  font: 9px "DM Mono", monospace;
+  letter-spacing: .15em;
+}
+.stage-five-envelope__open-decision strong {
+  color: #eee9dc;
+  font-size: clamp(19px, 2.8vw, 25px);
+  font-weight: 500;
+}
+.stage-five-envelope__open-decision em {
+  color: rgba(238, 233, 220, .62);
+  font-size: 13px;
+  font-style: normal;
+  line-height: 1.5;
+}
+.stage-five-envelope__open-decision b {
+  color: #d5c6a5;
+  font-size: 27px;
+  font-weight: 400;
+  transition: transform 180ms ease;
+}
+.stage-five-envelope__open-decision:hover b { transform: translateX(4px); }
+
+.stage-five-decision {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  overflow: auto;
+  background: rgba(10, 12, 13, .76);
+  animation: stage-five-decision-fade-in 420ms ease both;
+}
+.stage-five-decision__backdrop {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 35%, rgba(255,255,255,.07), transparent 48%), rgba(7,9,10,.55);
+  pointer-events: none;
+}
+.stage-five-decision__window {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: min(820px, 100%);
+  max-height: min(860px, calc(100dvh - 48px));
+  overflow: hidden;
+  border: 1px solid rgba(213, 198, 165, .25);
+  background: rgba(22, 25, 25, .98);
+  box-shadow: 0 28px 90px rgba(0,0,0,.5);
+  animation: stage-five-decision-rise-in 500ms 80ms ease both;
+}
+.stage-five-decision__topline {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 10px 16px;
+  border-bottom: 1px solid rgba(213, 198, 165, .14);
+  color: rgba(213, 198, 165, .62);
+  font: 9px "DM Mono", monospace;
+  letter-spacing: .15em;
+}
+.stage-five-decision__topline i {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.stage-five-decision__content {
+  overflow-y: auto;
+  padding: 28px clamp(20px, 5vw, 48px) 26px;
+}
+.stage-five-decision__heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 22px;
+}
+.stage-five-decision__heading > div > span {
+  color: rgba(213, 198, 165, .55);
+  font: 9px "DM Mono", monospace;
+  letter-spacing: .16em;
+}
+.stage-five-decision__heading h1 {
+  margin: 7px 0 0;
+  color: #eee9dc;
+  font-size: clamp(24px, 4vw, 38px);
+  line-height: 1.05;
+  font-weight: 500;
+}
+.stage-five-decision__heading > button {
+  flex: 0 0 auto;
+  width: 34px;
+  height: 34px;
+  border: 1px solid rgba(213, 198, 165, .22);
+  background: transparent;
+  color: rgba(238, 233, 220, .68);
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+}
+.stage-five-decision__heading > button:hover {
+  color: #eee9dc;
+  border-color: rgba(213, 198, 165, .5);
+}
+.stage-five-decision .stage-five-envelope__workflow {
+  margin-top: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.stage-five-decision .stage-five-envelope__workflow-heading { margin-bottom: 20px; }
+.stage-five-decision .stage-five-envelope__suspect-options button {
+  min-height: 54px;
+  padding: 13px 15px;
+  border: 1px solid rgba(213, 198, 165, .16);
+  border-radius: 0;
+  background: rgba(255,255,255,.025);
+  color: rgba(238,233,220,.82);
+  transition: border-color 180ms ease, background 180ms ease, transform 180ms ease;
+}
+.stage-five-decision .stage-five-envelope__suspect-options button:hover {
+  border-color: rgba(213,198,165,.45);
+  background: rgba(255,255,255,.05);
+  transform: translateX(2px);
+}
+.stage-five-decision .stage-five-envelope__suspect-options button.is-selected {
+  border-color: rgba(213,198,165,.65);
+  background: rgba(213,198,165,.09);
+}
+.stage-five-decision .stage-five-envelope__choice-mark {
+  border-radius: 50%;
+  border-color: rgba(213,198,165,.32);
+  color: #d5c6a5;
+}
+.stage-five-decision .stage-five-envelope__suspect-options strong { color: #eee9dc; }
+.stage-five-decision .stage-five-envelope__suspect-options small { color: rgba(238,233,220,.55); }
+.stage-five-decision .stage-five-envelope__grounds {
+  border-top-color: rgba(213,198,165,.18);
+}
+.stage-five-decision .stage-five-envelope__ground {
+  border-color: rgba(213,198,165,.16);
+  border-radius: 0;
+  background: rgba(255,255,255,.025);
+}
+.stage-five-decision .stage-five-envelope__ground strong { color: #eee9dc; }
+.stage-five-decision .stage-five-envelope__ground small { color: rgba(238,233,220,.6); }
+.stage-five-decision .stage-five-envelope__request {
+  border-color: rgba(213,198,165,.25);
+  border-radius: 0;
+  background: rgba(255,255,255,.025);
+}
+@keyframes stage-five-decision-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes stage-five-decision-rise-in {
+  from { opacity: 0; transform: translateY(18px) scale(.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@media (max-width: 600px) {
+  .stage-five-decision { padding: 10px; }
+  .stage-five-decision__window { max-height: calc(100dvh - 20px); }
+  .stage-five-decision__topline { gap: 8px; font-size: 7px; }
+  .stage-five-decision__content { padding: 22px 17px; }
+  .stage-five-envelope__open-decision { padding: 19px 17px; }
+  .stage-five-envelope__open-decision em { font-size: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stage-five-decision,
+  .stage-five-decision__window { animation: none; }
+}
