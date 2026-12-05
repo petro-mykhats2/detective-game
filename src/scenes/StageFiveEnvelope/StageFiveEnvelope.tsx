@@ -391,7 +391,7 @@ export default function StageFiveEnvelope() {
               )}
 
               {identificationStep === "vehicleTask" && (
-                <div className="atm-identification__content atm-identification__content--vehicle-task">
+                <div className="atm-identification__content atm-identification__content--next atm-identification__content--vehicle-task">
                   <div className="atm-identification__assistant">
                     <img src="/assistant-mark.png" alt="" />
                     <div>
