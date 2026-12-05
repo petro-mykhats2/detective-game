@@ -945,3 +945,109 @@
 @media (prefers-reduced-motion: reduce) {
   .atm-identification__content--next { animation: none; }
 }
+
+
+/* Vehicle investigation choices */
+.vehicle-task__prompt {
+  display: grid;
+  gap: 7px;
+  margin: 24px 0 14px;
+  padding: 16px 18px;
+  border-left: 2px solid rgba(195,154,93,.72);
+  background: rgba(195,154,93,.07);
+}
+.vehicle-task__prompt > span,
+.vehicle-task__feedback > span {
+  color: rgba(213,198,165,.68);
+  font: 9px "DM Mono", monospace;
+  letter-spacing: .14em;
+}
+.vehicle-task__prompt strong {
+  color: #eee9dc;
+  font-size: 16px;
+  font-weight: 500;
+}
+.vehicle-task__prompt small {
+  color: rgba(238,233,220,.58);
+  font-size: 12px;
+  line-height: 1.5;
+}
+.vehicle-task__options {
+  display: grid;
+  gap: 9px;
+  margin: 16px 0 22px;
+}
+.vehicle-task__option {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+  padding: 14px 15px;
+  border: 1px solid rgba(213,198,165,.18);
+  border-radius: 3px;
+  background: rgba(255,255,255,.025);
+  color: rgba(238,233,220,.78);
+  text-align: left;
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.55;
+  cursor: pointer;
+  transition: border-color 180ms ease, background 180ms ease, transform 180ms ease;
+}
+.vehicle-task__option:hover {
+  border-color: rgba(213,198,165,.48);
+  background: rgba(255,255,255,.05);
+  transform: translateX(2px);
+}
+.vehicle-task__option.is-selected {
+  border-color: rgba(195,154,93,.78);
+  background: rgba(195,154,93,.1);
+  color: #f0e8d9;
+}
+.vehicle-task__radio {
+  display: grid;
+  place-items: center;
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
+  margin-top: 1px;
+  border: 1px solid rgba(213,198,165,.42);
+  border-radius: 50%;
+  color: #d5c6a5;
+  font-size: 10px;
+}
+.vehicle-task__option.is-selected .vehicle-task__radio {
+  border-color: #d5c6a5;
+}
+.vehicle-task__feedback {
+  margin-top: 20px;
+  padding: 19px;
+  border: 1px solid rgba(213,198,165,.28);
+  background: rgba(255,255,255,.035);
+  animation: atm-identification-rise 320ms ease both;
+}
+.vehicle-task__feedback p {
+  margin: 10px 0 0;
+  color: rgba(238,233,220,.82);
+  font-size: 13px;
+  line-height: 1.75;
+}
+.vehicle-task__feedback-status {
+  display: inline-block;
+  margin-top: 14px;
+  color: #91c2a5;
+  font: 9px "DM Mono", monospace;
+  letter-spacing: .1em;
+}
+.vehicle-task__feedback .atm-identification__actions {
+  margin-top: 18px;
+}
+.vehicle-task__option:focus-visible,
+.vehicle-task__feedback button:focus-visible {
+  outline: 2px solid #d5c6a5;
+  outline-offset: 3px;
+}
+@media (max-width: 600px) {
+  .vehicle-task__option { padding: 13px 12px; font-size: 12px; }
+  .vehicle-task__feedback { padding: 15px; }
+}
