@@ -1051,3 +1051,15 @@
   .vehicle-task__option { padding: 13px 12px; font-size: 12px; }
   .vehicle-task__feedback { padding: 15px; }
 }
+
+
+/* Two-action vehicle investigation plan */
+.vehicle-task__option:disabled {
+  opacity: .48;
+  cursor: not-allowed;
+  transform: none;
+}
+.vehicle-task__option:disabled:hover {
+  border-color: rgba(213,198,165,.18);
+  background: rgba(255,255,255,.025);
+}
