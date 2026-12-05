@@ -33,7 +33,7 @@ export default function StageFiveEnvelope() {
   const [selectedPerson, setSelectedPerson] = useState<string | null>(null)
   const [isSuspectWindowOpen, setIsSuspectWindowOpen] = useState(false)
   const [requestStep, setRequestStep] = useState<"analysis" | "request" | "submitted">("analysis")
-  const [identificationStep, setIdentificationStep] = useState<"closed" | "assistant" | "carousel" | "result">("closed")
+  const [identificationStep, setIdentificationStep] = useState<"closed" | "assistant" | "carousel" | "result" | "vehicleAssistant">("closed")
   const [activeCameraCandidate, setActiveCameraCandidate] = useState(0)
   const [identifiedCandidate, setIdentifiedCandidate] = useState<string | null>(null)
   const touchStartX = useRef<number | null>(null)
@@ -370,6 +370,24 @@ export default function StageFiveEnvelope() {
                 </div>
               )}
 
+              {identificationStep === "vehicleAssistant" && (
+                <div className="atm-identification__content atm-identification__content--next">
+                  <div className="atm-identification__assistant">
+                    <img src="/assistant-mark.png" alt="" />
+                    <div>
+                      <span>НАПАРНИК · АНДРІЙ</span>
+                      <h1 id="atm-identification-title">Є ще один важливий матеріал для перевірки</h1>
+                    </div>
+                  </div>
+                  <p>Капітане, з особою на записі банкомата ми визначилися з попереднім висновком. Але в матеріалах справи є ще один фрагмент відеоспостереження, який не варто залишати без уваги.</p>
+                  <p>На іншій камері зафіксовано автомобіль. Пропоную перейти до нового завдання: уважно дослідити фото з камери спостереження, розглянути помітні особливості транспортного засобу та спробувати встановити, кому він може належати.</p>
+                  <div className="atm-identification__note"><strong>Наступне завдання:</strong> аналіз фотографії автомобіля з камери спостереження. Деталі та механіку перевірки розробимо в наступному кроці.</div>
+                  <div className="atm-identification__actions">
+                    <button type="button" className="stage-five-envelope__back-action" onClick={() => setIdentificationStep("closed")}>Закрити</button>
+                  </div>
+                </div>
+              )}
+
               {identificationStep === "result" && identifiedCandidate && (
                 <div className="atm-identification__content">
                   <div className="atm-identification__heading">
@@ -402,7 +420,7 @@ export default function StageFiveEnvelope() {
                   </div>
                   <div className="atm-identification__actions">
                     <button type="button" className="stage-five-envelope__back-action" onClick={() => setIdentificationStep("carousel")}>← Повернутися до фото</button>
-                    <button type="button" className="stage-five-envelope__action" onClick={() => setIdentificationStep("closed")}>Завершити <span>✓</span></button>
+                    <button type="button" className="stage-five-envelope__action" onClick={() => setIdentificationStep("vehicleAssistant")}>Завершити <span>✓</span></button>
                   </div>
                 </div>
               )}
