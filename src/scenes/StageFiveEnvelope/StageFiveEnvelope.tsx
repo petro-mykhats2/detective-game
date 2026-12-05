@@ -33,6 +33,14 @@ export default function StageFiveEnvelope() {
   const [selectedPerson, setSelectedPerson] = useState<string | null>(null)
   const [isSuspectWindowOpen, setIsSuspectWindowOpen] = useState(false)
   const [requestStep, setRequestStep] = useState<"analysis" | "request" | "submitted">("analysis")
+  const [identificationStep, setIdentificationStep] = useState<"closed" | "assistant" | "carousel" | "result">("closed")
+  const [activeCameraCandidate, setActiveCameraCandidate] = useState(0)
+  const [identifiedCandidate, setIdentifiedCandidate] = useState<string | null>(null)
+  const cameraCandidates = [
+    { id: "victim", name: "Ковальчук І. В.", role: "Потерпілий" },
+    ...SUSPECT_NAMES.filter((name) => name !== "Нікого" && !name.startsWith("Ковальчук Олена")).map((name, index) => ({ id: `person-${index}`, name, role: "Фігурант справи" })),
+    { id: "unknown", name: "Невстановлена особа", role: "Поза переліком фігурантів" },
+  ]
   const searchRequestTitle = "Клопотання про обшук квартири Вадима Світличного"
   const existingSearchRequest = notes.some((note) => note.title === searchRequestTitle)
 
@@ -262,11 +270,141 @@ export default function StageFiveEnvelope() {
                         <span>КЛОПОТАННЯ ПОДАНО</span>
                         <h3>Запит на обшук квартири Світличного зафіксовано</h3>
                         <p>У плані слідства з’явився запис зі статусом «Очікує». Дозвіл на обшук ще не отримано — очікуємо на розгляд клопотання.</p>
+                        <button type="button" className="stage-five-envelope__action stage-five-envelope__identify-start"
+                          onClick={() => setIdentificationStep("assistant")}>
+                          Перейти до наступного завдання <span>→</span>
+                        </button>
                       </div>
                     </div>
                   )}
                 </section>
               </div>
+            </section>
+          </div>
+        )}
+
+
+        {identificationStep !== "closed" && (
+          <div className="atm-identification" role="presentation" onMouseDown={(event) => {
+            if (event.target === event.currentTarget) setIdentificationStep("closed")
+          }}>
+            <div className="atm-identification__backdrop" aria-hidden="true" />
+            <section className="atm-identification__window" role="dialog" aria-modal="true"
+              aria-labelledby="atm-identification-title">
+              <header className="atm-identification__topline">
+                <span><i /> НОВЕ СЛІДЧЕ ЗАВДАННЯ</span>
+                <span>ІДЕНТИФІКАЦІЯ ЗА ВІДЕОЗАПИСОМ</span>
+              </header>
+
+              {identificationStep === "assistant" && (
+                <div className="atm-identification__content">
+                  <div className="atm-identification__assistant">
+                    <img src="/assistant-mark.png" alt="" />
+                    <div>
+                      <span>НАПАРНИК · АНДРІЙ</span>
+                      <h1 id="atm-identification-title">Є ще один напрямок, який варто перевірити</h1>
+                    </div>
+                  </div>
+                  <p>Капітане, ми отримали кадри з камер біля банкомата. На них видно людину, яка здійснювала внесення готівки. Пропоную уважно зіставити її зовнішність із фотографіями, які вже є в матеріалах справи.</p>
+                  <p>Переглядайте фотографії фігурантів по черзі та звертайте увагу на риси обличчя, зачіску, статуру й інші помітні ознаки. Не поспішайте з висновком — якість кадрів може бути обмеженою.</p>
+                  <p>Є й інша можливість: цієї людини може не бути серед тих, кого ми вже встановили. Якщо жодне фото не здаватиметься переконливим збігом, доведеться розширити пошук — звернутися до доступних глобальних інформаційних баз і перевірити відкриті джерела, зокрема соціальні мережі.</p>
+                  <div className="atm-identification__note"><strong>Завдання:</strong> встановити, чи є особа на записі серед відомих нам учасників справи.</div>
+                  <div className="atm-identification__actions">
+                    <button type="button" className="stage-five-envelope__back-action" onClick={() => setIdentificationStep("closed")}>Повернутися</button>
+                    <button type="button" className="stage-five-envelope__action" onClick={() => setIdentificationStep("carousel")}>Перейти до порівняння <span>→</span></button>
+                  </div>
+                </div>
+              )}
+
+              {identificationStep === "carousel" && (
+                <div className="atm-identification__content">
+                  <div className="atm-identification__heading">
+                    <div>
+                      <span>МАТЕРІАЛИ ВІДЕОСПОСТЕРЕЖЕННЯ</span>
+                      <h1 id="atm-identification-title">Зіставте зовнішність</h1>
+                      <p>Перегляньте кадр із банкомата, а потім гортайте фотографії учасників. Імена до вибору не показуємо, щоб не підказувати відповідь.</p>
+                    </div>
+                    <button type="button" aria-label="Закрити" onClick={() => setIdentificationStep("closed")}>×</button>
+                  </div>
+                  <div className="atm-identification__comparison">
+                    <div className="atm-identification__camera">
+                      <div className="atm-identification__section-label">КАМЕРА · БАНКОМАТ № 01</div>
+                      <div className="atm-identification__placeholder atm-identification__placeholder--camera">
+                        <span className="atm-identification__rec"><i /> REC</span>
+                        <span className="atm-identification__placeholder-icon">▧</span>
+                        <strong>МІСЦЕ ДЛЯ КАДРУ З КАМЕРИ</strong>
+                        <small>ДОДАЙТЕ ФОТО У ЦЕЙ БЛОК</small>
+                      </div>
+                      <p>Особа, яка здійснювала внесення готівки</p>
+                    </div>
+                    <div className="atm-identification__candidate">
+                      <div className="atm-identification__section-label">ФОТО ДЛЯ ПОРІВНЯННЯ</div>
+                      <div className="atm-identification__placeholder atm-identification__placeholder--portrait" key={cameraCandidates[activeCameraCandidate].id}>
+                        <span className="atm-identification__portrait-silhouette" aria-hidden="true"><i /><b /></span>
+                        <span className="atm-identification__portrait-caption">ФОТОГРАФІЮ УЧАСНИКА ДОДАТИМЕМО</span>
+                      </div>
+                      <div className="atm-identification__counter">{String(activeCameraCandidate + 1).padStart(2, "0")} / {String(cameraCandidates.length).padStart(2, "0")}</div>
+                      <div className="atm-identification__carousel-controls">
+                        <button type="button" aria-label="Попереднє фото" onClick={() => setActiveCameraCandidate((current) => (current - 1 + cameraCandidates.length) % cameraCandidates.length)}>←</button>
+                        <span>Гортайте фото учасників</span>
+                        <button type="button" aria-label="Наступне фото" onClick={() => setActiveCameraCandidate((current) => (current + 1) % cameraCandidates.length)}>→</button>
+                      </div>
+                      <button type="button" className="atm-identification__select"
+                        onClick={() => {
+                          setIdentifiedCandidate(cameraCandidates[activeCameraCandidate].id)
+                          setIdentificationStep("result")
+                        }}>
+                        Ця особа найбільше схожа <span>✓</span>
+                      </button>
+                      <p className="atm-identification__swipe-hint">На телефоні можна гортати фотографії свайпом або стрілками.</p>
+                    </div>
+                  </div>
+                  <div className="atm-identification__actions">
+                    <button type="button" className="stage-five-envelope__back-action" onClick={() => setIdentificationStep("assistant")}>← Інструкція</button>
+                    <button type="button" className="atm-identification__unknown" onClick={() => {
+                      setIdentifiedCandidate("unknown")
+                      setIdentificationStep("result")
+                    }}>Серед відомих осіб збігу немає</button>
+                  </div>
+                </div>
+              )}
+
+              {identificationStep === "result" && identifiedCandidate && (
+                <div className="atm-identification__content">
+                  <div className="atm-identification__heading">
+                    <div>
+                      <span>ПОПЕРЕДНІЙ РЕЗУЛЬТАТ ЗІСТАВЛЕННЯ</span>
+                      <h1 id="atm-identification-title">Висновок за обраним фото</h1>
+                    </div>
+                    <button type="button" aria-label="Закрити" onClick={() => setIdentificationStep("closed")}>×</button>
+                  </div>
+                  <div className="atm-identification__result">
+                    {identifiedCandidate === "victim" ? (
+                      <>
+                        <span className="atm-identification__result-mark">ЗБІГ ЗА СЮЖЕТОМ СПРАВИ</span>
+                        <h2>Ковальчук І. В.</h2>
+                        <p>Ви зіставили кадр із фотографією потерпілого. За матеріалами цієї справи саме Ковальчук здійснював внесення грошей через банкомат.</p>
+                      </>
+                    ) : identifiedCandidate === "unknown" ? (
+                      <>
+                        <span className="atm-identification__result-mark">ПОТРІБНА ДОДАТКОВА ПЕРЕВІРКА</span>
+                        <h2>Серед наявних фото збігу не встановлено</h2>
+                        <p>Це не означає, що особу неможливо встановити. Наступний крок — пошук у доступних інформаційних базах та відкритих джерелах.</p>
+                      </>
+                    ) : (
+                      <>
+                        <span className="atm-identification__result-mark">ПОТРІБНО ПЕРЕВІРИТИ ВИСНОВОК</span>
+                        <h2>{cameraCandidates.find((candidate) => candidate.id === identifiedCandidate)?.name}</h2>
+                        <p>Це ваш попередній вибір. Зіставте ще раз характерні ознаки та перевірте висновок за іншими матеріалами справи.</p>
+                      </>
+                    )}
+                  </div>
+                  <div className="atm-identification__actions">
+                    <button type="button" className="stage-five-envelope__back-action" onClick={() => setIdentificationStep("carousel")}>← Повернутися до фото</button>
+                    <button type="button" className="stage-five-envelope__action" onClick={() => setIdentificationStep("closed")}>Завершити <span>✓</span></button>
+                  </div>
+                </div>
+              )}
             </section>
           </div>
         )}
