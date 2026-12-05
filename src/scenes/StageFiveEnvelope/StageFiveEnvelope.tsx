@@ -39,7 +39,7 @@ export default function StageFiveEnvelope() {
   const touchStartX = useRef<number | null>(null)
   const cameraCandidates = [
     { id: "victim", name: "Ковальчук І. В.", role: "Потерпілий" },
-    ...SUSPECT_NAMES.filter((name) => name !== "Нікого" && !name.startsWith("Ковальчук Олена")).map((name, index) => ({ id: `person-${index}`, name, role: "Фігурант справи" })),
+    ...SUSPECT_NAMES.filter((name) => name !== "Нікого").map((name, index) => ({ id: `person-${index}`, name, role: "Фігурант справи" })),
     { id: "unknown", name: "Невстановлена особа", role: "Поза переліком фігурантів" },
   ]
   const searchRequestTitle = "Клопотання про обшук квартири Вадима Світличного"
