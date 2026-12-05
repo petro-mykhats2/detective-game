@@ -34,8 +34,8 @@ export default function StageFiveEnvelope() {
   const [isSuspectWindowOpen, setIsSuspectWindowOpen] = useState(false)
   const [requestStep, setRequestStep] = useState<"analysis" | "request" | "submitted">("analysis")
   const [identificationStep, setIdentificationStep] = useState<"closed" | "assistant" | "carousel" | "result" | "vehicleAssistant" | "vehicleTask">("closed")
-  const [selectedVehicleAction, setSelectedVehicleAction] = useState<string | null>(null)
-  const [vehicleActionFeedback, setVehicleActionFeedback] = useState(false)
+  const [selectedVehicleActions, setSelectedVehicleActions] = useState<string[]>([])
+  const [vehicleTaskResult, setVehicleTaskResult] = useState<"success" | "partial" | "wrong" | null>(null)
   const [activeCameraCandidate, setActiveCameraCandidate] = useState(0)
   const [identifiedCandidate, setIdentifiedCandidate] = useState<string | null>(null)
   const touchStartX = useRef<number | null>(null)
@@ -385,7 +385,7 @@ export default function StageFiveEnvelope() {
                   <p>На іншій камері зафіксовано автомобіль. Є сенс уважно розібратися, що саме нам може повідомити цей запис.</p>
                   <div className="atm-identification__actions">
                     <button type="button" className="stage-five-envelope__back-action" onClick={() => setIdentificationStep("closed")}>Закрити</button>
-                    <button type="button" className="stage-five-envelope__action" onClick={() => { setSelectedVehicleAction(null); setVehicleActionFeedback(false); setIdentificationStep("vehicleTask") }}>Перейти до завдання <span>→</span></button>
+                    <button type="button" className="stage-five-envelope__action" onClick={() => { setSelectedVehicleActions([]); setVehicleTaskResult(null); setIdentificationStep("vehicleTask") }}>Перейти до завдання <span>→</span></button>
                   </div>
                 </div>
               )}
@@ -406,71 +406,107 @@ export default function StageFiveEnvelope() {
                   <div className="vehicle-task__prompt">
                     <span>ВАШ НАСТУПНИЙ КРОК</span>
                     <strong>Які дії необхідно провести?</strong>
-                    <small>Оберіть одну дію. Після підтвердження напарник прокоментує ваше рішення.</small>
+                    <small>Оберіть рівно дві дії, які допоможуть встановити походження номерних знаків і простежити маршрут Toyota, не сполохавши водія.</small>
                   </div>
 
-                  <div className="vehicle-task__options" role="radiogroup" aria-label="Варіанти слідчих дій">
+                  <div className="vehicle-task__options" role="group" aria-label="Оберіть дві слідчі дії">
                     {[
                       { id: "yards", label: "Перевірити авторозбірки та гаражі в районі промзони" },
                       { id: "expertise", label: "Призначити трасологічну експертизу та звірити пошкодження з Passat Ковальчука" },
                       { id: "makarenko", label: "Повторно допитати Макаренка та перевірити його білінг" },
                       { id: "intercept", label: "Оголосити Toyota в негайний план-перехоплення по місту" },
                       { id: "cameras", label: "Перевірити камери АЗС та магазинів між Камерою № 1 і Камерою № 2" },
-                    ].map((action) => (
-                      <button
-                        key={action.id}
-                        type="button"
-                        role="radio"
-                        aria-checked={selectedVehicleAction === action.id}
-                        className={selectedVehicleAction === action.id ? "vehicle-task__option is-selected" : "vehicle-task__option"}
-                        onClick={() => { setSelectedVehicleAction(action.id); setVehicleActionFeedback(false) }}
-                      >
-                        <span className="vehicle-task__radio" aria-hidden="true">{selectedVehicleAction === action.id ? "●" : ""}</span>
-                        <span>{action.label}</span>
-                      </button>
-                    ))}
+                    ].map((action) => {
+                      const isSelected = selectedVehicleActions.includes(action.id)
+                      return (
+                        <button
+                          key={action.id}
+                          type="button"
+                          aria-pressed={isSelected}
+                          className={isSelected ? "vehicle-task__option is-selected" : "vehicle-task__option"}
+                          disabled={!isSelected && selectedVehicleActions.length === 2}
+                          onClick={() => {
+                            setSelectedVehicleActions((current) => current.includes(action.id)
+                              ? current.filter((item) => item !== action.id)
+                              : current.length < 2 ? [...current, action.id] : current)
+                          }}
+                        >
+                          <span className="vehicle-task__radio" aria-hidden="true">{isSelected ? "✓" : ""}</span>
+                          <span>{action.label}</span>
+                        </button>
+                      )
+                    })}
                   </div>
 
-                  {!vehicleActionFeedback ? (
+                  {!vehicleTaskResult ? (
                     <div className="atm-identification__actions">
                       <button type="button" className="stage-five-envelope__back-action" onClick={() => setIdentificationStep("vehicleAssistant")}>← Назад</button>
-                      <button type="button" className="stage-five-envelope__action" disabled={!selectedVehicleAction}
+                      <button
+                        type="button"
+                        className="stage-five-envelope__action"
+                        disabled={selectedVehicleActions.length !== 2}
                         onClick={() => {
-                          if (selectedVehicleAction === "yards") {
-                            const title = "Перевірка авторозбірок та гаражів у районі промзони"
-                            if (!notes.some((note) => note.title === title)) {
-                              addNote({
-                                title,
+                          const correctActions = ["yards", "cameras"]
+                          const correctCount = selectedVehicleActions.filter((action) => correctActions.includes(action)).length
+
+                          if (correctCount === 2) {
+                            const investigationNotes = [
+                              {
+                                title: "Перевірка авторозбірок та гаражів у районі промзони",
                                 details: "Перевірити авторозбірки, гаражі та бокси в районі промзони біля Камери № 1. З'ясувати, чи могли там опинитися номерні знаки AX 4772 BX, та встановити можливі місця перебування автомобіля Toyota.",
-                                status: "pending",
-                                source: "Етап 05 · автомобіль із Камери № 1",
-                              })
-                            }
+                              },
+                              {
+                                title: "Перевірка камер між Камерою № 1 і Камерою № 2",
+                                details: "Витребувати та переглянути записи камер АЗС, магазинів і придорожніх закладів на ділянці між Камерою № 1 та Камерою № 2. Встановити, куди Toyota попрямувала після виїзду з промзони.",
+                              },
+                            ]
+
+                            investigationNotes.forEach((note) => {
+                              if (!notes.some((existingNote) => existingNote.title === note.title)) {
+                                addNote({
+                                  ...note,
+                                  status: "pending",
+                                  source: "Етап 05 · автомобіль із Камери № 1",
+                                })
+                              }
+                            })
+                            setVehicleTaskResult("success")
+                          } else {
+                            setVehicleTaskResult(correctCount === 1 ? "partial" : "wrong")
                           }
-                          setVehicleActionFeedback(true)
-                        }}>
-                        Підтвердити дію <span>→</span>
+                        }}
+                      >
+                        Підтвердити план <span>→</span>
                       </button>
                     </div>
                   ) : (
-                    <div className="vehicle-task__feedback" role="status">
+                    <div className="vehicle-task__feedback" role="status" aria-live="polite">
                       <span>НАПАРНИК · АНДРІЙ</span>
-                      {selectedVehicleAction === "yards" && (
+                      {vehicleTaskResult === "success" ? (
                         <>
-                          <p>Слушна думка. Якщо Toyota виїжджала саме з промзони, наші оперативники мають обійти всі місцеві авторозбірки та бокси — можливо, Макаренко здав номери саме туди.</p>
-                          <strong className="vehicle-task__feedback-status">НАПРЯМОК ДОДАНО ДО ПЛАНУ СЛІДСТВА</strong>
+                          <p>Саме так, капітане. Оперативники вже виїхали відпрацьовувати авторозбірки та бокси в промзоні, а технічний відділ піднімає записи з АЗС і магазинів на ділянці між камерами. Чекаємо на результати.</p>
+                          <strong className="vehicle-task__feedback-status">ОБИДВА НАПРЯМКИ ДОДАНО ДО ПЛАНУ СЛІДСТВА</strong>
+                          <div className="atm-identification__actions">
+                            <button type="button" className="stage-five-envelope__action" onClick={() => setIdentificationStep("closed")}>
+                              Продовжити <span>→</span>
+                            </button>
+                          </div>
+                        </>
+                      ) : (
+                        <>
+                          <p>{vehicleTaskResult === "partial"
+                            ? "Капітане, один із цих напрямків справді може вивести нас на слід, але другий зараз не зовсім доречний. Перегляньте ще раз нашу розмову. Нам потрібно зрозуміти, звідки саме у промзоні взялися ці номери та куди машина рушила після Камери № 1. І все це потрібно зробити, не сполохавши водія. Перегляньте наш план дій."
+                            : "Ні, капітане. Такий план навряд чи допоможе нам просунутися. Ми ризикуємо витратити час або передчасно сполохати тих, кого шукаємо. Згадайте, що нас насторожило в маршруті Toyota. Треба тихо відпрацювати промзону та встановити, куди автомобіль попрямував після Камери № 1. Спробуйте сформувати інший план."}</p>
+                          <div className="atm-identification__actions">
+                            <button type="button" className="stage-five-envelope__action" onClick={() => {
+                              setVehicleTaskResult(null)
+                              setSelectedVehicleActions([])
+                            }}>
+                              Переглянути план і спробувати ще раз <span>↻</span>
+                            </button>
+                          </div>
                         </>
                       )}
-                      {selectedVehicleAction === "expertise" && <p>Саме так. Нам потрібно готувати постанову для експертів: якщо знайдемо цей позашляховик, порівняємо сліди фарби й деформацію з заднім бампером Ковальчука.</p>}
-                      {selectedVehicleAction === "makarenko" && <p>Можемо його ще раз смикнути, але без фактів про покупця він просто стоятиме на своєму — мовляв, продав перекупам без розписки, і все. Спершу треба знайти кінці в промзоні.</p>}
-                      {selectedVehicleAction === "intercept" && <p>Не варто сполохати їх завчасно. Якщо водій побачить орієнтування на ці номери, він просто скрутить бляхи в найближчому гаражі. Краще відпрацювати промзону тихо.</p>}
-                      {selectedVehicleAction === "cameras" && <p>Добрий хід. Запитаємо відео з камер АЗС та придорожніх кафе на тій ділянці — подивимося, куди вона звернула після перехрестя.</p>}
-                      <div className="atm-identification__actions">
-                        <button type="button" className="stage-five-envelope__action" onClick={() => { setVehicleActionFeedback(false); setSelectedVehicleAction(null) }}>
-                          Повернутися до вибору <span>↻</span>
-                        </button>
-                        <button type="button" className="stage-five-envelope__back-action" onClick={() => setIdentificationStep("closed")}>Закрити</button>
-                      </div>
                     </div>
                   )}
                 </div>
