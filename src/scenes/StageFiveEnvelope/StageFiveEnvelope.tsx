@@ -36,6 +36,7 @@ export default function StageFiveEnvelope() {
   const [identificationStep, setIdentificationStep] = useState<"closed" | "assistant" | "carousel" | "result">("closed")
   const [activeCameraCandidate, setActiveCameraCandidate] = useState(0)
   const [identifiedCandidate, setIdentifiedCandidate] = useState<string | null>(null)
+  const touchStartX = useRef<number | null>(null)
   const cameraCandidates = [
     { id: "victim", name: "Ковальчук І. В.", role: "Потерпілий" },
     ...SUSPECT_NAMES.filter((name) => name !== "Нікого" && !name.startsWith("Ковальчук Олена")).map((name, index) => ({ id: `person-${index}`, name, role: "Фігурант справи" })),
@@ -339,7 +340,7 @@ export default function StageFiveEnvelope() {
                     </div>
                     <div className="atm-identification__candidate">
                       <div className="atm-identification__section-label">ФОТО ДЛЯ ПОРІВНЯННЯ</div>
-                      <div className="atm-identification__placeholder atm-identification__placeholder--portrait" key={cameraCandidates[activeCameraCandidate].id}>
+                      <div className="atm-identification__placeholder atm-identification__placeholder--portrait" key={cameraCandidates[activeCameraCandidate].id} onTouchStart={(event) => { touchStartX.current = event.changedTouches[0]?.clientX ?? null }} onTouchEnd={(event) => { const endX = event.changedTouches[0]?.clientX; if (touchStartX.current !== null && endX !== undefined && Math.abs(endX - touchStartX.current) > 45) setActiveCameraCandidate((current) => (current + (endX < touchStartX.current! ? 1 : -1) + cameraCandidates.length) % cameraCandidates.length); touchStartX.current = null }}>
                         <span className="atm-identification__portrait-silhouette" aria-hidden="true"><i /><b /></span>
                         <span className="atm-identification__portrait-caption">ФОТОГРАФІЮ УЧАСНИКА ДОДАТИМЕМО</span>
                       </div>
