@@ -19,6 +19,7 @@ import { InvestigatorNotebookProvider } from "./components/InvestigatorNotebook/
 import { VehicleSearchProvider } from "./components/VehicleSearch/VehicleSearchContext"
 import VehicleSearchModal from "./components/VehicleSearch/VehicleSearchModal"
 import PhoneSearchPage from "./components/PhoneSearch/PhoneSearchPage"
+import { isPhoneSearchUnlocked } from "./components/PhoneSearch/openPhoneSearchWindow"
 import DetectiveMenu from "./components/DetectiveMenu/DetectiveMenu"
 import NotebookTestForm from "./components/InvestigatorNotebook/NotebookTestForm"
 import { AudioManagerProvider, type AudioManagerValue } from "./audio/AudioManagerContext"
@@ -133,7 +134,7 @@ function hasReviewState() {
 
 export default function App() {
   const [screen, setScreen] = useState<Screen>(() =>
-    new URLSearchParams(window.location.search).get("tool") === "phone-search"
+    new URLSearchParams(window.location.search).get("tool") === "phone-search" && isPhoneSearchUnlocked()
       ? "phone-search"
       : hasUnlockedStageFive() ? "stage-five-envelope" : shouldResumeWitnessCrossCheck() ? "witness-cross-check" : hasReviewState() ? "assistant-review" : "start",
   )
