@@ -1,13 +1,24 @@
 import { useEffect, useState } from "react"
 import { useInvestigatorNotebook } from "../InvestigatorNotebook/InvestigatorNotebookContext"
 import { useVehicleSearch } from "../VehicleSearch/VehicleSearchContext"
-import { openPhoneSearchWindow } from "../PhoneSearch/openPhoneSearchWindow"
+import { isPhoneSearchUnlocked, openPhoneSearchWindow, PHONE_SEARCH_UNLOCKED_EVENT } from "../PhoneSearch/openPhoneSearchWindow"
 import "./DetectiveMenu.css"
 
 export default function DetectiveMenu() {
   const [isOpen, setIsOpen] = useState(false)
+  const [phoneSearchUnlocked, setPhoneSearchUnlocked] = useState(isPhoneSearchUnlocked)
   const { openNotebook } = useInvestigatorNotebook()
   const { openVehicleSearch } = useVehicleSearch()
+
+  useEffect(() => {
+    const syncPhoneSearchAccess = () => setPhoneSearchUnlocked(isPhoneSearchUnlocked())
+    window.addEventListener(PHONE_SEARCH_UNLOCKED_EVENT, syncPhoneSearchAccess)
+    window.addEventListener("storage", syncPhoneSearchAccess)
+    return () => {
+      window.removeEventListener(PHONE_SEARCH_UNLOCKED_EVENT, syncPhoneSearchAccess)
+      window.removeEventListener("storage", syncPhoneSearchAccess)
+    }
+  }, [])
 
   useEffect(() => {
     if (!isOpen) return
@@ -137,23 +148,25 @@ export default function DetectiveMenu() {
                 <span className="detective-menu__item-arrow" aria-hidden="true">→</span>
               </button>
 
-              <button
-                type="button"
-                className="detective-menu__item"
-                onClick={openPhoneSearchFromMenu}
-              >
-                <span className="detective-menu__item-icon" aria-hidden="true">
-                  <svg viewBox="0 0 32 32">
-                    <path d="M10 4.8h12a2 2 0 0 1 2 2v18.4a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2V6.8a2 2 0 0 1 2-2Z" />
-                    <path d="M13 8h6M14 23.5h4" />
-                  </svg>
-                </span>
-                <span className="detective-menu__item-copy">
-                  <strong>Пошук за номером телефону</strong>
-                  <small>Перевірка абонентських записів і цифрових слідів</small>
-                </span>
-                <span className="detective-menu__item-arrow" aria-hidden="true">→</span>
-              </button>
+{phoneSearchUnlocked && (
+                <button
+                  type="button"
+                  className="detective-menu__item"
+                  onClick={openPhoneSearchFromMenu}
+                >
+                  <span className="detective-menu__item-icon" aria-hidden="true">
+                    <svg viewBox="0 0 32 32">
+                      <path d="M10 4.8h12a2 2 0 0 1 2 2v18.4a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2V6.8a2 2 0 0 1 2-2Z" />
+                      <path d="M13 8h6M14 23.5h4" />
+                    </svg>
+                  </span>
+                  <span className="detective-menu__item-copy">
+                    <strong>Пошук за номером телефону</strong>
+                    <small>Перевірка абонентських записів і цифрових слідів</small>
+                  </span>
+                  <span className="detective-menu__item-arrow" aria-hidden="true">→</span>
+                </button>
+              )}
             </nav>
 
             <footer className="detective-menu__footer">
