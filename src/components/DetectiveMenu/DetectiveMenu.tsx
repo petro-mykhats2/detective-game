@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react"
 import { useInvestigatorNotebook } from "../InvestigatorNotebook/InvestigatorNotebookContext"
 import { useVehicleSearch } from "../VehicleSearch/VehicleSearchContext"
+import { openPhoneSearchWindow } from "../PhoneSearch/openPhoneSearchWindow"
 import "./DetectiveMenu.css"
 
 export default function DetectiveMenu() {
@@ -36,6 +37,11 @@ export default function DetectiveMenu() {
   function openVehicleSearchFromMenu() {
     closeMenu()
     openVehicleSearch()
+  }
+
+  function openPhoneSearchFromMenu() {
+    closeMenu()
+    openPhoneSearchWindow()
   }
 
   return (
@@ -127,6 +133,24 @@ export default function DetectiveMenu() {
                 <span className="detective-menu__item-copy">
                   <strong>Пошук транспортного засобу</strong>
                   <small>Перевірка номерного знака та даних НАІС МВС</small>
+                </span>
+                <span className="detective-menu__item-arrow" aria-hidden="true">→</span>
+              </button>
+
+              <button
+                type="button"
+                className="detective-menu__item"
+                onClick={openPhoneSearchFromMenu}
+              >
+                <span className="detective-menu__item-icon" aria-hidden="true">
+                  <svg viewBox="0 0 32 32">
+                    <path d="M10 4.8h12a2 2 0 0 1 2 2v18.4a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2V6.8a2 2 0 0 1 2-2Z" />
+                    <path d="M13 8h6M14 23.5h4" />
+                  </svg>
+                </span>
+                <span className="detective-menu__item-copy">
+                  <strong>Пошук за номером телефону</strong>
+                  <small>Перевірка абонентських записів і цифрових слідів</small>
                 </span>
                 <span className="detective-menu__item-arrow" aria-hidden="true">→</span>
               </button>
