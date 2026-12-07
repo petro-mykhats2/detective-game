@@ -18,6 +18,7 @@ import InvestigatorNotebook from "./components/InvestigatorNotebook/Investigator
 import { InvestigatorNotebookProvider } from "./components/InvestigatorNotebook/InvestigatorNotebookContext"
 import { VehicleSearchProvider } from "./components/VehicleSearch/VehicleSearchContext"
 import VehicleSearchModal from "./components/VehicleSearch/VehicleSearchModal"
+import PhoneSearchPage from "./components/PhoneSearch/PhoneSearchPage"
 import DetectiveMenu from "./components/DetectiveMenu/DetectiveMenu"
 import NotebookTestForm from "./components/InvestigatorNotebook/NotebookTestForm"
 import { AudioManagerProvider, type AudioManagerValue } from "./audio/AudioManagerContext"
@@ -40,6 +41,7 @@ type Screen =
   | "assistant-review"
   | "witness-cross-check"
   | "stage-five-envelope"
+  | "phone-search"
 
 const BACKGROUND_IMAGE = "/background.jpeg"
 const STAGE_FIVE_BACKGROUND_IMAGE = "/background-2.jpeg"
@@ -75,6 +77,7 @@ const WITNESS_CONTRADICTIONS_STORAGE_KEY = "detective-witness-contradictions-v1"
 
 function resetGameProgressOnReload() {
   try {
+    if (new URLSearchParams(window.location.search).get("tool") === "phone-search") return
     const navigation = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined
     const isReload = navigation?.type === "reload"
 
@@ -130,7 +133,9 @@ function hasReviewState() {
 
 export default function App() {
   const [screen, setScreen] = useState<Screen>(() =>
-    hasUnlockedStageFive() ? "stage-five-envelope" : shouldResumeWitnessCrossCheck() ? "witness-cross-check" : hasReviewState() ? "assistant-review" : "start",
+    new URLSearchParams(window.location.search).get("tool") === "phone-search"
+      ? "phone-search"
+      : hasUnlockedStageFive() ? "stage-five-envelope" : shouldResumeWitnessCrossCheck() ? "witness-cross-check" : hasReviewState() ? "assistant-review" : "start",
   )
   const [openVehicleSearchOnStageFourQuestions, setOpenVehicleSearchOnStageFourQuestions] = useState(false)
 
@@ -366,6 +371,8 @@ export default function App() {
       <DetectiveMenu />
       <InvestigatorNotebook />
       <VehicleSearchModal />
+
+      {screen === "phone-search" && <PhoneSearchPage />}
 
       {screen === "start" && (
         <section className="intro" aria-label="Початок гри">
