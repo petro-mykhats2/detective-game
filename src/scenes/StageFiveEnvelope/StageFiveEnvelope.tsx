@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react"
 import { useInvestigatorNotebook } from "../../components/InvestigatorNotebook/InvestigatorNotebookContext"
-import { openPhoneSearchWindow } from "../../components/PhoneSearch/openPhoneSearchWindow"
+import { openPhoneSearchWindow, unlockPhoneSearch } from "../../components/PhoneSearch/openPhoneSearchWindow"
 import { WITNESS_CROSS_CHECK_CONFIG } from "../../config/witnessCrossCheck"
 import "./StageFiveEnvelope.css"
 
@@ -489,6 +489,7 @@ export default function StageFiveEnvelope() {
                           <strong className="vehicle-task__feedback-status">ОБИДВА НАПРЯМКИ ДОДАНО ДО ПЛАНУ СЛІДСТВА</strong>
                           <div className="atm-identification__actions">
                             <button type="button" className="stage-five-envelope__action" onClick={() => {
+                                unlockPhoneSearch()
                                 openPhoneSearchWindow()
                                 setIdentificationStep("closed")
                               }}>
