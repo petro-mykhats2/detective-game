@@ -14,7 +14,7 @@ type PhoneRecord = {
   sources: { type: string; name: string; description: string; url: string | null; dateAdded?: string }[]
 }
 
-const records = phoneRecords as PhoneRecord[]
+const records = phoneRecords.records as PhoneRecord[]
 
 function normalizePhone(value: string) {
   return value.replace(/\D/g, "")
