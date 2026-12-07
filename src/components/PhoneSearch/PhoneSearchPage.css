@@ -1,0 +1,147 @@
+.phone-search-page {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  overflow-x: hidden;
+  padding: clamp(24px, 4vw, 48px) clamp(16px, 4vw, 48px) 36px;
+  color: #e9e7e1;
+  animation: phone-search-page-in .75s cubic-bezier(.2,.75,.2,1) both;
+}
+.phone-search-page__scanline {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: .16;
+  background: repeating-linear-gradient(0deg, transparent 0 3px, rgba(255,255,255,.025) 4px);
+}
+.phone-search-page__topline,
+.phone-search-page__footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  color: #84909a;
+  font: 9px "DM Mono", monospace;
+  letter-spacing: .12em;
+}
+.phone-search-page__topline span:first-child { display:flex; align-items:center; gap:9px; }
+.phone-search-page__topline i {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: #80b79b; box-shadow: 0 0 9px rgba(128,183,155,.55);
+}
+.phone-search-page__wrap { width: min(980px, 100%); margin: clamp(34px, 6vh, 62px) auto 0; }
+.phone-search-page__heading { margin-bottom: 26px; animation: phone-search-content-in .85s .08s both; }
+.phone-search-page__eyebrow,
+.phone-record__eyebrow {
+  color: #c39a5d; font: 9px "DM Mono", monospace; letter-spacing: .15em;
+}
+.phone-search-page__heading h1 {
+  margin: 12px 0 9px; color: #f3eadc;
+  font-size: clamp(28px, 4vw, 42px); font-weight: 600; letter-spacing: -.045em;
+}
+.phone-search-page__heading p { margin:0; color:#aab1b6; font-size:13px; line-height:1.7; }
+.phone-search-panel {
+  padding: clamp(18px, 3vw, 28px); border:1px solid rgba(190,149,91,.34);
+  border-radius:6px; background:rgba(9,13,16,.82); box-shadow:0 18px 55px rgba(0,0,0,.2);
+  animation: phone-search-content-in .85s .16s both;
+}
+.phone-search-form label { display:block; margin-bottom:11px; color:#b9a17c; font:9px "DM Mono",monospace; letter-spacing:.13em; }
+.phone-search-form__controls {
+  display:grid; grid-template-columns:30px minmax(0,1fr) auto; align-items:center;
+  min-height:54px; border:1px solid rgba(190,149,91,.3); background:rgba(3,6,8,.7);
+}
+.phone-search-form__controls > span { padding-left:13px; color:#c39a5d; font-size:23px; }
+.phone-search-form input {
+  width:100%; min-width:0; padding:14px 10px; border:0; outline:0; background:transparent;
+  color:#f0ede7; font:16px "DM Mono",monospace;
+}
+.phone-search-form input::placeholder { color:#65717a; }
+.phone-search-form button {
+  align-self:stretch; margin:5px; padding:0 22px; border:1px solid rgba(195,154,93,.7);
+  border-radius:3px; background:linear-gradient(135deg,#a77e47,#75552e); color:#fff4e3;
+  font-size:11px; font-weight:700; cursor:pointer; transition:filter .2s, transform .2s;
+}
+.phone-search-form button:hover:not(:disabled) { filter:brightness(1.13); transform:translateY(-1px); }
+.phone-search-form button:disabled { opacity:.55; cursor:wait; }
+.phone-search-form__hint,.phone-search-form__error { margin:10px 0 0; font-size:10px; }
+.phone-search-form__hint { color:#77838c; }
+.phone-search-form__error { color:#e4a09a; }
+.phone-search-results { margin-top:22px; animation:phone-search-content-in .8s .2s both; }
+.phone-search-state {
+  min-height:190px; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:12px; padding:25px; border:1px dashed rgba(190,149,91,.24); border-radius:5px;
+  background:rgba(8,12,15,.55); text-align:center;
+}
+.phone-search-state > span { color:#c39a5d; font-size:30px; }
+.phone-search-state strong { color:#d8c6a9; font:10px "DM Mono",monospace; letter-spacing:.12em; }
+.phone-search-state p { margin:0; color:#84909a; font-size:11px; line-height:1.6; }
+.phone-search-state__scanner { width:34px; height:34px; border:1px solid rgba(195,154,93,.3); border-radius:50%; display:grid; place-items:center; }
+.phone-search-state__scanner i { width:17px; height:17px; border:2px solid transparent; border-top-color:#c39a5d; border-right-color:#c39a5d; border-radius:50%; animation:phone-search-spin .8s linear infinite; }
+.phone-search-state__track { width:min(240px,70%); height:2px; overflow:hidden; background:rgba(195,154,93,.16); }
+.phone-search-state__track i { display:block; width:35%; height:100%; background:#c39a5d; animation:phone-search-track 1s ease-in-out infinite alternate; }
+.phone-search-results__summary { display:flex; justify-content:space-between; gap:12px; margin:0 0 12px; color:#9aa4ab; font:9px "DM Mono",monospace; letter-spacing:.1em; }
+.phone-record {
+  margin-bottom:18px; padding:clamp(18px,3vw,28px); border:1px solid rgba(190,149,91,.3);
+  border-radius:6px; background:linear-gradient(145deg,rgba(24,29,33,.97),rgba(9,13,16,.97));
+  box-shadow:0 18px 55px rgba(0,0,0,.22); animation:phone-search-content-in .5s both;
+}
+.phone-record__header { display:flex; justify-content:space-between; align-items:flex-start; gap:18px; padding-bottom:18px; border-bottom:1px solid rgba(226,220,209,.1); }
+.phone-record__header h2 { margin:8px 0 0; color:#f3eadc; font:600 clamp(21px,3vw,28px) "DM Mono",monospace; letter-spacing:.02em; }
+.phone-record__status { display:flex; align-items:center; gap:7px; color:#8db69e; font:8px "DM Mono",monospace; letter-spacing:.08em; }
+.phone-record__status i { width:6px; height:6px; border-radius:50%; background:#80b79b; }
+.phone-record__status--unknown { color:#d6ad70; }
+.phone-record__status--unknown i { background:#c39a5d; }
+.phone-record__primary { display:grid; grid-template-columns:2fr 1fr 1fr; gap:14px; padding:18px 0; }
+.phone-record__primary div { display:grid; gap:6px; }
+.phone-record__primary span,.phone-record__section h3 { color:#8e9aa2; font:8px "DM Mono",monospace; letter-spacing:.12em; }
+.phone-record__primary strong { color:#e8e4dc; font-size:13px; font-weight:600; }
+.phone-record__section { margin-top:19px; padding-top:17px; border-top:1px solid rgba(226,220,209,.08); }
+.phone-record__section h3 { margin:0 0 12px; color:#c39a5d; }
+.phone-record__chips { display:flex; flex-wrap:wrap; gap:8px; }
+.phone-record__chips span { padding:7px 10px; border:1px solid rgba(190,149,91,.23); border-radius:3px; background:rgba(190,149,91,.07); color:#d9d2c7; font-size:11px; }
+.phone-record__caller-list { display:grid; gap:7px; }
+.phone-record__caller-list div { display:flex; justify-content:space-between; gap:14px; padding:9px 11px; background:rgba(255,255,255,.025); }
+.phone-record__caller-list span { color:#87929a; font-size:10px; }
+.phone-record__caller-list strong { color:#ddd6ca; font-size:11px; font-weight:500; text-align:right; }
+.phone-record__socials { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:9px; }
+.phone-social { display:flex; align-items:center; gap:11px; min-width:0; padding:11px; border:1px solid rgba(190,149,91,.17); border-radius:4px; background:rgba(4,8,11,.45); text-decoration:none; transition:border-color .2s,background .2s; }
+.phone-social:hover { border-color:rgba(195,154,93,.55); background:rgba(190,149,91,.07); }
+.phone-social__icon { display:grid; flex:0 0 32px; width:32px; height:32px; place-items:center; border:1px solid rgba(190,149,91,.38); border-radius:8px; color:#d8b77d; font:bold 19px Arial,sans-serif; }
+.phone-social__icon--facebook { border-radius:50%; font-size:23px; }
+.phone-social__icon--telegram { border-radius:50%; font-size:16px; }
+.phone-social__icon--linkedin { font-size:13px; }
+.phone-social > span:nth-child(2) { display:grid; min-width:0; gap:4px; }
+.phone-social strong { color:#e5e0d7; font-size:11px; }
+.phone-social small { overflow:hidden; color:#87929a; font-size:10px; text-overflow:ellipsis; }
+.phone-social em { margin-left:auto; color:#77858d; font-size:8px; font-style:normal; white-space:nowrap; }
+.phone-record__marketplace { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:9px; }
+.phone-ad { display:grid; gap:7px; padding:13px; border:1px solid rgba(190,149,91,.17); border-radius:4px; background:rgba(4,8,11,.45); text-decoration:none; }
+.phone-ad > span { color:#c39a5d; font:8px "DM Mono",monospace; letter-spacing:.08em; }
+.phone-ad strong { color:#e5e0d7; font-size:11px; font-weight:600; }
+.phone-ad small { color:#89959d; font-size:9px; }
+.phone-record__notes { display:grid; gap:9px; margin:0; padding-left:17px; color:#c3c6c5; font-size:11px; line-height:1.65; }
+.phone-record__sources { margin-top:19px; padding-top:14px; border-top:1px solid rgba(226,220,209,.08); color:#89949b; }
+.phone-record__sources summary { cursor:pointer; color:#9c8b70; font:8px "DM Mono",monospace; letter-spacing:.1em; }
+.phone-record__sources > div { padding:8px 0 0 12px; }
+.phone-record__sources p { margin:7px 0; font-size:10px; line-height:1.5; }
+.phone-record__sources strong { color:#c8c0b3; }
+.phone-search-page__footer { justify-content:center; margin-top:30px; padding-top:17px; border-top:1px solid rgba(226,220,209,.08); text-align:center; }
+@keyframes phone-search-page-in { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:translateY(0); } }
+@keyframes phone-search-content-in { from { opacity:0; transform:translateY(9px); } to { opacity:1; transform:translateY(0); } }
+@keyframes phone-search-spin { to { transform:rotate(360deg); } }
+@keyframes phone-search-track { from { transform:translateX(-20%); } to { transform:translateX(220%); } }
+@media (max-width:620px) {
+  .phone-search-page__topline { font-size:7px; }
+  .phone-search-form__controls { grid-template-columns:27px minmax(0,1fr); }
+  .phone-search-form__controls button { grid-column:1 / -1; min-height:42px; margin:0 5px 5px; }
+  .phone-record__header { flex-direction:column; }
+  .phone-record__primary { grid-template-columns:1fr 1fr; }
+  .phone-record__primary div:first-child { grid-column:1 / -1; }
+  .phone-search-results__summary { flex-direction:column; }
+  .phone-record__caller-list div { flex-direction:column; gap:4px; }
+  .phone-record__caller-list strong { text-align:left; }
+  .phone-social em { display:none; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .phone-search-page,.phone-search-page__heading,.phone-search-panel,.phone-search-results,.phone-record { animation:none; }
+  .phone-search-state__scanner i,.phone-search-state__track i { animation:none; }
+}
