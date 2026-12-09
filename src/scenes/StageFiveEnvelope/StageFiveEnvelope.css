@@ -880,14 +880,40 @@
   background: linear-gradient(145deg, rgba(255,255,255,.055), rgba(0,0,0,.22));
   color: rgba(238,233,220,.58); text-align: center;
 }
-.atm-identification__placeholder--camera { background-image: linear-gradient(rgba(7,10,12,.35),rgba(7,10,12,.55)), repeating-linear-gradient(0deg, transparent 0 3px, rgba(255,255,255,.025) 4px); }
+.atm-identification__placeholder--camera {
+  min-height: 280px;
+  padding: 14px;
+  background: #101516;
+}
+.atm-identification__camera-image {
+  display: block;
+  width: 100%;
+  height: clamp(280px, 42vh, 460px);
+  object-fit: contain;
+  object-position: center;
+}
 .atm-identification__rec { position: absolute; top: 13px; left: 14px; color: #d98b7e; font: 10px "DM Mono", monospace; }
 .atm-identification__rec i { display: inline-block; width: 6px; height: 6px; margin-right: 6px; border-radius: 50%; background: currentColor; }
 .atm-identification__placeholder-icon { margin-bottom: 13px; font-size: 42px; opacity: .55; }
 .atm-identification__placeholder strong { font: 10px "DM Mono", monospace; letter-spacing: .1em; }
 .atm-identification__placeholder small { margin-top: 8px; font: 8px "DM Mono", monospace; letter-spacing: .1em; opacity: .65; }
 .atm-identification__camera > p { margin: 12px 0 0; color: #b7c1bb; font-size: 12px; line-height: 1.6; }
-.atm-identification__placeholder--portrait { min-height: 280px; touch-action: pan-y; cursor: grab; animation: atm-portrait-in 240ms ease both; }
+.atm-identification__placeholder--portrait {
+  min-height: 320px;
+  padding: 10px;
+  aspect-ratio: 3 / 4;
+  touch-action: pan-y;
+  cursor: grab;
+  background: #101516;
+  animation: atm-portrait-in 240ms ease both;
+}
+.atm-identification__portrait-image {
+  display: block;
+  width: 100%;
+  height: clamp(300px, 48vh, 520px);
+  object-fit: contain;
+  object-position: center;
+}
 .atm-identification__portrait-silhouette { position: relative; display: block; width: 112px; height: 150px; opacity: .32; }
 .atm-identification__portrait-silhouette i { position: absolute; top: 4px; left: 35px; width: 44px; height: 52px; border-radius: 50%; background: #cfc8ba; }
 .atm-identification__portrait-silhouette b { position: absolute; bottom: 0; left: 9px; width: 94px; height: 83px; border-radius: 48px 48px 8px 8px; background: #cfc8ba; }
@@ -923,7 +949,9 @@
   .atm-identification__content { padding: 20px 16px; }
   .atm-identification__comparison { grid-template-columns: 1fr; gap: 20px; }
   .atm-identification__placeholder { min-height: 220px; }
-  .atm-identification__placeholder--portrait { min-height: 250px; }
+  .atm-identification__placeholder--portrait { min-height: 260px; }
+  .atm-identification__portrait-image { height: min(52vh, 440px); }
+  .atm-identification__camera-image { height: min(38vh, 340px); }
   .atm-identification__actions { align-items: stretch; flex-direction: column; }
   .atm-identification__actions button { width: 100%; }
   .atm-identification__assistant { align-items: flex-start; }
