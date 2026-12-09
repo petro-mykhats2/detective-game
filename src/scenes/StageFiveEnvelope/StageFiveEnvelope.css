@@ -1063,3 +1063,81 @@
   border-color: rgba(213,198,165,.18);
   background: rgba(255,255,255,.025);
 }
+
+
+/* Optional phone subscriber investigation choice */
+.phone-assistant__kicker {
+  display: inline-flex;
+  margin: 0 0 10px;
+  padding: 7px 10px;
+  border: 1px solid rgba(195,154,93,.35);
+  background: rgba(195,154,93,.07);
+  color: #d7b47e;
+  font: 9px "DM Mono", monospace;
+  letter-spacing: .13em;
+}
+.phone-assistant__actions {
+  display: grid;
+  gap: 12px;
+  margin-top: 28px;
+}
+.phone-assistant__choice {
+  display: grid;
+  gap: 8px;
+  padding: 16px;
+  border: 1px solid rgba(213,198,165,.2);
+  background: rgba(255,255,255,.025);
+}
+.phone-assistant__choice--primary {
+  border-color: rgba(195,154,93,.52);
+  background: linear-gradient(110deg, rgba(195,154,93,.11), rgba(255,255,255,.025));
+}
+.phone-assistant__choice > small {
+  color: rgba(238,233,220,.5);
+  font-size: 11px;
+  line-height: 1.55;
+}
+.phone-assistant__skip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 48px;
+  padding: 0 16px;
+  border: 1px solid rgba(213,198,165,.2);
+  background: rgba(255,255,255,.025);
+  color: rgba(238,233,220,.52);
+  text-align: left;
+  font: 11px "DM Mono", monospace;
+  letter-spacing: .035em;
+  cursor: not-allowed;
+  opacity: .72;
+}
+.phone-assistant__skip span { color: rgba(213,198,165,.48); font-size: 17px; }
+.phone-assistant__menu-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  margin-top: 20px;
+  padding: 15px 17px;
+  border-left: 2px solid rgba(195,154,93,.62);
+  background: rgba(195,154,93,.065);
+}
+.phone-assistant__menu-note > span {
+  flex: 0 0 auto;
+  color: #d7b47e;
+  font-size: 23px;
+  line-height: 1;
+}
+.phone-assistant__menu-note p {
+  margin: 0;
+  color: rgba(238,233,220,.62);
+  font-size: 11px;
+  line-height: 1.7;
+}
+.phone-assistant__menu-note strong { color: #e6d5b9; font-weight: 500; }
+@media (max-width: 600px) {
+  .phone-assistant__choice { padding: 13px; }
+  .phone-assistant__menu-note { padding: 13px; }
+}
