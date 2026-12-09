@@ -34,7 +34,7 @@ export default function StageFiveEnvelope() {
   const [selectedPerson, setSelectedPerson] = useState<string | null>(null)
   const [isSuspectWindowOpen, setIsSuspectWindowOpen] = useState(false)
   const [requestStep, setRequestStep] = useState<"analysis" | "request" | "submitted">("analysis")
-  const [identificationStep, setIdentificationStep] = useState<"closed" | "assistant" | "carousel" | "result" | "vehicleAssistant" | "vehicleTask">("closed")
+  const [identificationStep, setIdentificationStep] = useState<"closed" | "assistant" | "carousel" | "result" | "vehicleAssistant" | "vehicleTask" | "phoneAssistant">("closed")
   const [selectedVehicleActions, setSelectedVehicleActions] = useState<string[]>([])
   const [vehicleTaskResult, setVehicleTaskResult] = useState<"success" | "partial" | "wrong" | null>(null)
   const [activeCameraCandidate, setActiveCameraCandidate] = useState(0)
@@ -488,10 +488,7 @@ export default function StageFiveEnvelope() {
                           <p>Саме так, капітане. Оперативники вже виїхали відпрацьовувати авторозбірки та бокси в промзоні, а технічний відділ піднімає записи з АЗС і магазинів на ділянці між камерами. Чекаємо на результати.</p>
                           <strong className="vehicle-task__feedback-status">ОБИДВА НАПРЯМКИ ДОДАНО ДО ПЛАНУ СЛІДСТВА</strong>
                           <div className="atm-identification__actions">
-                            <button type="button" className="stage-five-envelope__action" onClick={() => {
-                                unlockPhoneSearch()
-                                openPhoneSearchWindow()
-                              }}>
+                            <button type="button" className="stage-five-envelope__action" onClick={() => setIdentificationStep("phoneAssistant")}>
                               Продовжити <span>→</span>
                             </button>
                           </div>
@@ -513,6 +510,28 @@ export default function StageFiveEnvelope() {
                       )}
                     </div>
                   )}
+                </div>
+              )}
+
+              {identificationStep === "phoneAssistant" && (
+                <div className="atm-identification__content atm-identification__content--next">
+                  <div className="atm-identification__assistant">
+                    <img src="/assistant-mark.png" alt="" />
+                    <div>
+                      <span>НАПАРНИК · АНДРІЙ</span>
+                      <h1 id="atm-identification-title">Тепер перевіримо абонентів у районі «Зеленого гаю»</h1>
+                    </div>
+                  </div>
+                  <p>Капітане, є ще один напрямок, який потрібно відпрацювати. Треба перевірити абонентські номери телефонів, які реєструвалися в зоні покриття базової станції біля «Зеленого гаю» у важливий для справи період.</p>
+                  <p>Почнімо з переліку номерів, зафіксованих цією базовою станцією. Далі зможемо зіставити отримані дані з іншими матеріалами справи та перевірити, чи є серед абонентів особи, які нас цікавлять.</p>
+                  <p className="atm-identification__note"><strong>Пам’ятайте:</strong> реєстрація телефону в зоні дії вишки сама по собі ще не доводить, що конкретна людина перебувала там. Це лише напрямок для подальшої перевірки.</p>
+                  <div className="atm-identification__actions">
+                    <button type="button" className="stage-five-envelope__back-action" onClick={() => setIdentificationStep("closed")}>Закрити</button>
+                    <button type="button" className="stage-five-envelope__action" onClick={() => {
+                      unlockPhoneSearch()
+                      openPhoneSearchWindow()
+                    }}>Перевірити абонентів <span>→</span></button>
+                  </div>
                 </div>
               )}
 
