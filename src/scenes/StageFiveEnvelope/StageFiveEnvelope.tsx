@@ -488,7 +488,10 @@ export default function StageFiveEnvelope() {
                           <p>Саме так, капітане. Оперативники вже виїхали відпрацьовувати авторозбірки та бокси в промзоні, а технічний відділ піднімає записи з АЗС і магазинів на ділянці між камерами. Чекаємо на результати.</p>
                           <strong className="vehicle-task__feedback-status">ОБИДВА НАПРЯМКИ ДОДАНО ДО ПЛАНУ СЛІДСТВА</strong>
                           <div className="atm-identification__actions">
-                            <button type="button" className="stage-five-envelope__action" onClick={() => setIdentificationStep("phoneAssistant")}>
+                            <button type="button" className="stage-five-envelope__action" onClick={() => {
+                              unlockPhoneSearch()
+                              setIdentificationStep("phoneAssistant")
+                            }}>
                               Продовжити <span>→</span>
                             </button>
                           </div>
@@ -519,18 +522,30 @@ export default function StageFiveEnvelope() {
                     <img src="/assistant-mark.png" alt="" />
                     <div>
                       <span>НАПАРНИК · АНДРІЙ</span>
-                      <h1 id="atm-identification-title">Тепер перевіримо абонентів у районі «Зеленого гаю»</h1>
+                      <div className="phone-assistant__kicker">ДОДАТКОВИЙ НАПРЯМОК РОЗСЛІДУВАННЯ</div>
+                  <h1 id="atm-identification-title">Перевірка абонентів у районі «Зеленого гаю»</h1>
                     </div>
                   </div>
-                  <p>Капітане, є ще один напрямок, який потрібно відпрацювати. Треба перевірити абонентські номери телефонів, які реєструвалися в зоні покриття базової станції біля «Зеленого гаю» у важливий для справи період.</p>
-                  <p>Почнімо з переліку номерів, зафіксованих цією базовою станцією. Далі зможемо зіставити отримані дані з іншими матеріалами справи та перевірити, чи є серед абонентів особи, які нас цікавлять.</p>
-                  <p className="atm-identification__note"><strong>Пам’ятайте:</strong> реєстрація телефону в зоні дії вишки сама по собі ще не доводить, що конкретна людина перебувала там. Це лише напрямок для подальшої перевірки.</p>
-                  <div className="atm-identification__actions">
-                    <button type="button" className="stage-five-envelope__back-action" onClick={() => setIdentificationStep("closed")}>Закрити</button>
-                    <button type="button" className="stage-five-envelope__action" onClick={() => {
-                      unlockPhoneSearch()
-                      openPhoneSearchWindow()
-                    }}>Перевірити абонентів <span>→</span></button>
+                  <p>Капітане, можемо додатково перевірити абонентські номери, які реєструвалися в зоні покриття базової станції біля «Зеленого гаю» у важливий для справи період.</p>
+                  <p>Це може допомогти виявити номери, які раніше не потрапили в поле нашої уваги, знайти нові зачіпки та зіставити їх з іншими матеріалами справи. Результати перевірки можуть стати корисними для подальших рішень.</p>
+                  <p className="atm-identification__note"><strong>Важливо:</strong> реєстрація телефону в зоні дії базової станції сама по собі не доводить, що його власник перебував на місці події.</p>
+                  <div className="phone-assistant__actions">
+                    <div className="phone-assistant__choice phone-assistant__choice--primary">
+                      <button type="button" className="stage-five-envelope__action" onClick={() => openPhoneSearchWindow()}>
+                        Перевірити абонентів <span>→</span>
+                      </button>
+                      <small>Дослідити номери та пошукати додаткові зачіпки.</small>
+                    </div>
+                    <div className="phone-assistant__choice">
+                      <button type="button" className="phone-assistant__skip" disabled>
+                        Перейти до наступного етапу <span>→</span>
+                      </button>
+                      <small>Продовжити розслідування без додаткової перевірки. Наступний етап буде доступний після його розробки.</small>
+                    </div>
+                  </div>
+                  <div className="phone-assistant__menu-note">
+                    <span aria-hidden="true">⌕</span>
+                    <p><strong>Пошук завжди під рукою.</strong> Ви можете відкрити його в будь-який момент через кнопку пошуку телефонів у меню гри — навіть після переходу до наступних матеріалів.</p>
                   </div>
                 </div>
               )}
