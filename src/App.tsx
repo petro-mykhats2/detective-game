@@ -19,7 +19,7 @@ import { InvestigatorNotebookProvider } from "./components/InvestigatorNotebook/
 import { VehicleSearchProvider } from "./components/VehicleSearch/VehicleSearchContext"
 import VehicleSearchModal from "./components/VehicleSearch/VehicleSearchModal"
 import PhoneSearchPage from "./components/PhoneSearch/PhoneSearchPage"
-import { isPhoneSearchUnlocked } from "./components/PhoneSearch/openPhoneSearchWindow"
+import { isPhoneSearchUnlocked, PHONE_SEARCH_OPEN_EVENT } from "./components/PhoneSearch/openPhoneSearchWindow"
 import DetectiveMenu from "./components/DetectiveMenu/DetectiveMenu"
 import NotebookTestForm from "./components/InvestigatorNotebook/NotebookTestForm"
 import { AudioManagerProvider, type AudioManagerValue } from "./audio/AudioManagerContext"
@@ -42,7 +42,6 @@ type Screen =
   | "assistant-review"
   | "witness-cross-check"
   | "stage-five-envelope"
-  | "phone-search"
 
 const BACKGROUND_IMAGE = "/background.jpeg"
 const STAGE_FIVE_BACKGROUND_IMAGE = "/background-2.jpeg"
@@ -78,7 +77,6 @@ const WITNESS_CONTRADICTIONS_STORAGE_KEY = "detective-witness-contradictions-v1"
 
 function resetGameProgressOnReload() {
   try {
-    if (new URLSearchParams(window.location.search).get("tool") === "phone-search") return
     const navigation = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined
     const isReload = navigation?.type === "reload"
 
@@ -134,11 +132,18 @@ function hasReviewState() {
 
 export default function App() {
   const [screen, setScreen] = useState<Screen>(() =>
-    new URLSearchParams(window.location.search).get("tool") === "phone-search" && isPhoneSearchUnlocked()
-      ? "phone-search"
-      : hasUnlockedStageFive() ? "stage-five-envelope" : shouldResumeWitnessCrossCheck() ? "witness-cross-check" : hasReviewState() ? "assistant-review" : "start",
+    hasUnlockedStageFive() ? "stage-five-envelope" : shouldResumeWitnessCrossCheck() ? "witness-cross-check" : hasReviewState() ? "assistant-review" : "start",
   )
+  const [isPhoneSearchOpen, setIsPhoneSearchOpen] = useState(false)
   const [openVehicleSearchOnStageFourQuestions, setOpenVehicleSearchOnStageFourQuestions] = useState(false)
+
+  useEffect(() => {
+    const openPhoneSearch = () => {
+      if (isPhoneSearchUnlocked()) setIsPhoneSearchOpen(true)
+    }
+    window.addEventListener(PHONE_SEARCH_OPEN_EVENT, openPhoneSearch)
+    return () => window.removeEventListener(PHONE_SEARCH_OPEN_EVENT, openPhoneSearch)
+  }, [])
 
   function returnToVehicleDatabase() {
     setOpenVehicleSearchOnStageFourQuestions(true)
@@ -373,7 +378,7 @@ export default function App() {
       <InvestigatorNotebook />
       <VehicleSearchModal />
 
-      {screen === "phone-search" && <PhoneSearchPage />}
+      {isPhoneSearchOpen && <PhoneSearchPage onClose={() => setIsPhoneSearchOpen(false)} />}
 
       {screen === "start" && (
         <section className="intro" aria-label="Початок гри">
