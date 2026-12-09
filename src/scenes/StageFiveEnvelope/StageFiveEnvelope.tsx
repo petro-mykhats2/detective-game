@@ -41,9 +41,10 @@ export default function StageFiveEnvelope() {
   const [identifiedCandidate, setIdentifiedCandidate] = useState<string | null>(null)
   const touchStartX = useRef<number | null>(null)
   const cameraCandidates = [
-    { id: "victim", name: "Ковальчук І. В.", role: "Потерпілий" },
-    ...SUSPECT_NAMES.filter((name) => name !== "Нікого").map((name, index) => ({ id: `person-${index}`, name, role: "Фігурант справи" })),
-    { id: "unknown", name: "Невстановлена особа", role: "Поза переліком фігурантів" },
+    { id: "victim", name: "Ковальчук І. В.", role: "Потерпілий", photo: "/osoby/kovalchuk.png" },
+    { id: "kravchenko", name: "Кравченко Денис Дмитрович", role: "Фігурант справи", photo: "/osoby/kravchenko.png" },
+    { id: "svitlychnyi", name: "Вадим Світличний", role: "Фігурант справи", photo: "/osoby/svitlychnyy.png" },
+    { id: "zakharov", name: "Захаров Григорій Володимирович", role: "Фігурант справи", photo: "/osoby/zakharov.png" },
   ]
   const searchRequestTitle = "Клопотання про обшук квартири Вадима Світличного"
   const existingSearchRequest = notes.some((note) => note.title === searchRequestTitle)
@@ -335,17 +336,14 @@ export default function StageFiveEnvelope() {
                       <div className="atm-identification__section-label">КАМЕРА · БАНКОМАТ № 01</div>
                       <div className="atm-identification__placeholder atm-identification__placeholder--camera">
                         <span className="atm-identification__rec"><i /> REC</span>
-                        <span className="atm-identification__placeholder-icon">▧</span>
-                        <strong>МІСЦЕ ДЛЯ КАДРУ З КАМЕРИ</strong>
-                        <small>ДОДАЙТЕ ФОТО У ЦЕЙ БЛОК</small>
+                        <img className="atm-identification__camera-image" src="/osoby/foto-z-kamery.png" alt="Кадр із камери банкомата" />
                       </div>
                       <p>Особа, яка здійснювала внесення готівки</p>
                     </div>
                     <div className="atm-identification__candidate">
                       <div className="atm-identification__section-label">ФОТО ДЛЯ ПОРІВНЯННЯ</div>
                       <div className="atm-identification__placeholder atm-identification__placeholder--portrait" key={cameraCandidates[activeCameraCandidate].id} onTouchStart={(event) => { touchStartX.current = event.changedTouches[0]?.clientX ?? null }} onTouchEnd={(event) => { const endX = event.changedTouches[0]?.clientX; if (touchStartX.current !== null && endX !== undefined && Math.abs(endX - touchStartX.current) > 45) setActiveCameraCandidate((current) => (current + (endX < touchStartX.current! ? 1 : -1) + cameraCandidates.length) % cameraCandidates.length); touchStartX.current = null }}>
-                        <span className="atm-identification__portrait-silhouette" aria-hidden="true"><i /><b /></span>
-                        <span className="atm-identification__portrait-caption">ФОТОГРАФІЮ УЧАСНИКА ДОДАТИМЕМО</span>
+                        <img className="atm-identification__portrait-image" src={cameraCandidates[activeCameraCandidate].photo} alt={`Фотографія учасника: ${cameraCandidates[activeCameraCandidate].name}`} />
                       </div>
                       <div className="atm-identification__counter">{String(activeCameraCandidate + 1).padStart(2, "0")} / {String(cameraCandidates.length).padStart(2, "0")}</div>
                       <div className="atm-identification__carousel-controls">
