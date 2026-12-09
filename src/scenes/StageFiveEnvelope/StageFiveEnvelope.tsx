@@ -491,7 +491,6 @@ export default function StageFiveEnvelope() {
                             <button type="button" className="stage-five-envelope__action" onClick={() => {
                                 unlockPhoneSearch()
                                 openPhoneSearchWindow()
-                                setIdentificationStep("closed")
                               }}>
                               Продовжити <span>→</span>
                             </button>
