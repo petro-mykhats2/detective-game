@@ -18,10 +18,9 @@ export function unlockPhoneSearch() {
   }
 }
 
+export const PHONE_SEARCH_OPEN_EVENT = "detective-phone-search-open"
+
 export function openPhoneSearchWindow() {
   if (!isPhoneSearchUnlocked()) return
-  const url = new URL(window.location.href)
-  url.searchParams.set("tool", "phone-search")
-  url.hash = ""
-  window.open(url.toString(), "_blank", "noopener,noreferrer")
+  window.dispatchEvent(new Event(PHONE_SEARCH_OPEN_EVENT))
 }
