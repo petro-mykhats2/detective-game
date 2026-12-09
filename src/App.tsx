@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react"
+import { useCallback, useEffect, useRef, useState } from "react"
 import "./App.css"
 import ChiefOffice from "./scenes/ChiefOffice/ChiefOffice"
 import { introLines } from "./scenes/ChiefOffice/sceneData"
@@ -135,6 +135,7 @@ export default function App() {
     hasUnlockedStageFive() ? "stage-five-envelope" : shouldResumeWitnessCrossCheck() ? "witness-cross-check" : hasReviewState() ? "assistant-review" : "start",
   )
   const [isPhoneSearchOpen, setIsPhoneSearchOpen] = useState(false)
+  const closePhoneSearch = useCallback(() => setIsPhoneSearchOpen(false), [])
   const [openVehicleSearchOnStageFourQuestions, setOpenVehicleSearchOnStageFourQuestions] = useState(false)
 
   useEffect(() => {
@@ -378,7 +379,7 @@ export default function App() {
       <InvestigatorNotebook />
       <VehicleSearchModal />
 
-      {isPhoneSearchOpen && <PhoneSearchPage onClose={() => setIsPhoneSearchOpen(false)} />}
+      {isPhoneSearchOpen && <PhoneSearchPage onClose={closePhoneSearch} />}
 
       {screen === "start" && (
         <section className="intro" aria-label="Початок гри">
