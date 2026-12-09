@@ -36,7 +36,7 @@ function formatDate(value: string) {
   return year && month && day ? `${day}.${month}.${year}` : value
 }
 
-export default function PhoneSearchPage() {
+export default function PhoneSearchPage({ onClose }: { onClose: () => void }) {
   const [query, setQuery] = useState("")
   const [submittedQuery, setSubmittedQuery] = useState("")
   const [isSearching, setIsSearching] = useState(false)
@@ -45,10 +45,20 @@ export default function PhoneSearchPage() {
 
   useEffect(() => {
     document.title = "Пошук за номером телефону · Справа № 001"
+    const previousBodyOverflow = document.body.style.overflow
+    document.body.style.overflow = "hidden"
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") onClose()
+    }
+    window.addEventListener("keydown", handleKeyDown)
+
     return () => {
+      document.body.style.overflow = previousBodyOverflow
+      window.removeEventListener("keydown", handleKeyDown)
       if (timerRef.current !== null) window.clearTimeout(timerRef.current)
     }
-  }, [])
+  }, [onClose])
 
   const matches = useMemo(() => {
     const needle = normalizePhone(submittedQuery)
@@ -76,11 +86,14 @@ export default function PhoneSearchPage() {
   }
 
   return (
-    <main className="phone-search-page">
+    <main className="phone-search-page" role="dialog" aria-modal="true" aria-label="Пошук за номером телефону">
       <div className="phone-search-page__scanline" aria-hidden="true" />
       <header className="phone-search-page__topline">
         <span><i /> ЗАХИЩЕНИЙ ВНУТРІШНІЙ РЕЄСТР</span>
         <span>СПРАВА № 001 · ЕТАП 05</span>
+        <button type="button" className="phone-search-page__close" onClick={onClose}>
+          Закрити <span aria-hidden="true">×</span>
+        </button>
       </header>
 
       <div className="phone-search-page__wrap">
