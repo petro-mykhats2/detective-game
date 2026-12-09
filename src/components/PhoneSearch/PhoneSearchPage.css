@@ -1,12 +1,14 @@
 .phone-search-page {
-  position: relative;
-  z-index: 1;
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
   height: 100%;
   min-height: 0;
   max-height: 100%;
   overflow-x: hidden;
   overflow-y: auto;
   overscroll-behavior: contain;
+  background: radial-gradient(ellipse at 50% 0%, #20272b 0%, #0b1014 58%, #070a0d 100%);
   padding: clamp(24px, 4vw, 48px) clamp(16px, 4vw, 48px) 36px;
   color: #e9e7e1;
   animation: phone-search-page-in .75s cubic-bezier(.2,.75,.2,1) both;
@@ -21,6 +23,7 @@
 .phone-search-page__topline,
 .phone-search-page__footer {
   display: flex;
+  align-items: center;
   justify-content: space-between;
   gap: 16px;
   color: #84909a;
@@ -32,6 +35,24 @@
   width: 6px; height: 6px; border-radius: 50%;
   background: #80b79b; box-shadow: 0 0 9px rgba(128,183,155,.55);
 }
+.phone-search-page__close {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex: 0 0 auto;
+  padding: 9px 13px;
+  border: 1px solid rgba(190,149,91,.42);
+  border-radius: 3px;
+  background: rgba(8,12,15,.72);
+  color: #d9c6a8;
+  font: 9px "DM Mono", monospace;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background .2s, border-color .2s, color .2s;
+}
+.phone-search-page__close span { color: #c39a5d; font-size: 17px; line-height: .7; }
+.phone-search-page__close:hover { border-color: rgba(195,154,93,.8); background: rgba(190,149,91,.12); color: #fff1da; }
 .phone-search-page__wrap { width: min(980px, 100%); margin: clamp(34px, 6vh, 62px) auto 0; }
 .phone-search-page__heading { margin-bottom: 26px; animation: phone-search-content-in .85s .08s both; }
 .phone-search-page__eyebrow,
@@ -134,7 +155,8 @@
 @keyframes phone-search-spin { to { transform:rotate(360deg); } }
 @keyframes phone-search-track { from { transform:translateX(-20%); } to { transform:translateX(220%); } }
 @media (max-width:620px) {
-  .phone-search-page__topline { font-size:7px; }
+  .phone-search-page__topline { flex-wrap:wrap; font-size:7px; }
+  .phone-search-page__close { margin-left:auto; padding:8px 10px; }
   .phone-search-form__controls { grid-template-columns:27px minmax(0,1fr); }
   .phone-search-form__controls button { grid-column:1 / -1; min-height:42px; margin:0 5px 5px; }
   .phone-record__header { flex-direction:column; }
