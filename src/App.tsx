@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react"
+import { useCallback, useEffect, useRef, useState } from "react"
 import "./App.css"
 import ChiefOffice from "./scenes/ChiefOffice/ChiefOffice"
 import { introLines } from "./scenes/ChiefOffice/sceneData"
@@ -18,6 +18,8 @@ import InvestigatorNotebook from "./components/InvestigatorNotebook/Investigator
 import { InvestigatorNotebookProvider } from "./components/InvestigatorNotebook/InvestigatorNotebookContext"
 import { VehicleSearchProvider } from "./components/VehicleSearch/VehicleSearchContext"
 import VehicleSearchModal from "./components/VehicleSearch/VehicleSearchModal"
+import PhoneSearchPage from "./components/PhoneSearch/PhoneSearchPage"
+import { isPhoneSearchUnlocked, PHONE_SEARCH_OPEN_EVENT } from "./components/PhoneSearch/openPhoneSearchWindow"
 import DetectiveMenu from "./components/DetectiveMenu/DetectiveMenu"
 import NotebookTestForm from "./components/InvestigatorNotebook/NotebookTestForm"
 import { AudioManagerProvider, type AudioManagerValue } from "./audio/AudioManagerContext"
@@ -42,6 +44,7 @@ type Screen =
   | "stage-five-envelope"
 
 const BACKGROUND_IMAGE = "/background.jpeg"
+const STAGE_FIVE_BACKGROUND_IMAGE = "/background-2.jpeg"
 const MUSIC_FILE = "/investigation-theme.mp3"
 const INTRO_VOICE_FILE = "/audio/intro-01.mp3.mp3"
 
@@ -131,7 +134,17 @@ export default function App() {
   const [screen, setScreen] = useState<Screen>(() =>
     hasUnlockedStageFive() ? "stage-five-envelope" : shouldResumeWitnessCrossCheck() ? "witness-cross-check" : hasReviewState() ? "assistant-review" : "start",
   )
+  const [isPhoneSearchOpen, setIsPhoneSearchOpen] = useState(false)
+  const closePhoneSearch = useCallback(() => setIsPhoneSearchOpen(false), [])
   const [openVehicleSearchOnStageFourQuestions, setOpenVehicleSearchOnStageFourQuestions] = useState(false)
+
+  useEffect(() => {
+    const openPhoneSearch = () => {
+      if (isPhoneSearchUnlocked()) setIsPhoneSearchOpen(true)
+    }
+    window.addEventListener(PHONE_SEARCH_OPEN_EVENT, openPhoneSearch)
+    return () => window.removeEventListener(PHONE_SEARCH_OPEN_EVENT, openPhoneSearch)
+  }, [])
 
   function returnToVehicleDatabase() {
     setOpenVehicleSearchOnStageFourQuestions(true)
@@ -158,6 +171,9 @@ export default function App() {
   useEffect(() => {
     const image = new Image()
     image.src = BACKGROUND_IMAGE
+
+    const stageFiveImage = new Image()
+    stageFiveImage.src = STAGE_FIVE_BACKGROUND_IMAGE
   }, [])
 
   useEffect(() => {
@@ -353,7 +369,7 @@ export default function App() {
       <main className={`experience is-ready experience--${screen}`}>
       <div
         className="experience__background"
-        style={{ backgroundImage: `url("${BACKGROUND_IMAGE}")` }}
+        style={{ backgroundImage: `url("${screen === "stage-five-envelope" ? STAGE_FIVE_BACKGROUND_IMAGE : BACKGROUND_IMAGE}")` }}
         aria-hidden="true"
       />
       <div className="experience__shade" aria-hidden="true" />
@@ -362,6 +378,8 @@ export default function App() {
       <DetectiveMenu />
       <InvestigatorNotebook />
       <VehicleSearchModal />
+
+      {isPhoneSearchOpen && <PhoneSearchPage onClose={closePhoneSearch} />}
 
       {screen === "start" && (
         <section className="intro" aria-label="Початок гри">
