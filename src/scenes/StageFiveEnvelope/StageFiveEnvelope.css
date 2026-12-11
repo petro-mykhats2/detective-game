@@ -910,7 +910,7 @@
 .atm-identification__portrait-image {
   display: block;
   width: 100%;
-  height: clamp(300px, 48vh, 520px);
+  /* height: clamp(300px, 48vh, 520px); */
   object-fit: contain;
   object-position: center;
 }
