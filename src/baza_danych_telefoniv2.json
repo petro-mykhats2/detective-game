@@ -1,0 +1,706 @@
+{
+  "version": 1,
+  "records": [
+    {
+      "id": "PHONE-001",
+      "phone": {
+        "number": "+380705873194",
+        "normalized": "380705873194",
+        "country": "UA",
+        "operator": "Астра-Мобіл"
+      },
+      "identity": {
+        "fullName": "Антоненко С. Ю.",
+        "aliases": [],
+        "category": "private"
+      },
+      "callerId": [],
+      "socialProfiles": [
+        {
+          "platform": "Instagram",
+          "icon": "instagram",
+          "username": "anton_001",
+          "url": "https://example.com/instagram-phone-001",
+          "sourceUrl": null,
+          "dateFound": "2026-12-07",
+          "verification": "unverified",
+          "status": "placeholder"
+        }
+      ],
+      "marketplace": [],
+      "business": {
+        "isBusiness": false,
+        "companyName": null,
+        "website": null,
+        "publicAddress": null
+      },
+      "notes": [],
+      "sources": [
+        {
+          "type": "game_database",
+          "name": "Навчальна база абонентів",
+          "description": "Вигаданий запис для детективної гри",
+          "url": null,
+          "dateAdded": "2026-12-07"
+        }
+      ],
+      "createdAt": "2026-12-07",
+      "updatedAt": "2026-12-07"
+    },
+    {
+      "id": "PHONE-002",
+      "phone": {
+        "number": "+380703829144",
+        "normalized": "380703829144",
+        "country": "UA",
+        "operator": "Астра-Мобіл"
+      },
+      "identity": {
+        "fullName": "Малиш А. П.",
+        "aliases": [],
+        "category": "private"
+      },
+      "callerId": [],
+      "socialProfiles": [
+        {
+          "platform": "Facebook",
+          "icon": "facebook",
+          "username": "malish_002",
+          "url": "https://example.com/facebook-phone-002",
+          "sourceUrl": null,
+          "dateFound": "2026-12-07",
+          "verification": "unverified",
+          "status": "placeholder"
+        }
+      ],
+      "marketplace": [],
+      "business": {
+        "isBusiness": false,
+        "companyName": null,
+        "website": null,
+        "publicAddress": null
+      },
+      "notes": [],
+      "sources": [
+        {
+          "type": "game_database",
+          "name": "Навчальна база абонентів",
+          "description": "Вигаданий запис для детективної гри",
+          "url": null,
+          "dateAdded": "2026-12-07"
+        }
+      ],
+      "createdAt": "2026-12-07",
+      "updatedAt": "2026-12-07"
+    },
+    {
+      "id": "PHONE-003",
+      "phone": {
+        "number": "+380904412890",
+        "normalized": "380904412890",
+        "country": "UA",
+        "operator": "Dnicell"
+      },
+      "identity": {
+        "fullName": "Омелько П. І.",
+        "aliases": [],
+        "category": "private"
+      },
+      "callerId": [],
+      "socialProfiles": [
+        {
+          "platform": "Instagram",
+          "icon": "instagram",
+          "username": "omelko_003",
+          "url": "https://example.com/instagram-phone-003",
+          "sourceUrl": null,
+          "dateFound": "2026-12-07",
+          "verification": "unverified",
+          "status": "placeholder"
+        }
+      ],
+      "marketplace": [],
+      "business": {
+        "isBusiness": false,
+        "companyName": null,
+        "website": null,
+        "publicAddress": null
+      },
+      "notes": [],
+      "sources": [
+        {
+          "type": "game_database",
+          "name": "Навчальна база абонентів",
+          "description": "Вигаданий запис для детективної гри",
+          "url": null,
+          "dateAdded": "2026-12-07"
+        }
+      ],
+      "createdAt": "2026-12-07",
+      "updatedAt": "2026-12-07"
+    },
+    {
+      "id": "PHONE-004",
+      "phone": {
+        "number": "+380903091141",
+        "normalized": "380903091141",
+        "country": "UA",
+        "operator": "Dnicell"
+      },
+      "identity": {
+        "fullName": "Шевчук Т. І.",
+        "aliases": [],
+        "category": "private"
+      },
+      "callerId": [],
+      "socialProfiles": [
+        {
+          "platform": "Facebook",
+          "icon": "facebook",
+          "username": "shevchuk_004",
+          "url": "https://example.com/facebook-phone-004",
+          "sourceUrl": null,
+          "dateFound": "2026-12-07",
+          "verification": "unverified",
+          "status": "placeholder"
+        }
+      ],
+      "marketplace": [],
+      "business": {
+        "isBusiness": false,
+        "companyName": null,
+        "website": null,
+        "publicAddress": null
+      },
+      "notes": [],
+      "sources": [
+        {
+          "type": "game_database",
+          "name": "Навчальна база абонентів",
+          "description": "Вигаданий запис для детективної гри",
+          "url": null,
+          "dateAdded": "2026-12-07"
+        }
+      ],
+      "createdAt": "2026-12-07",
+      "updatedAt": "2026-12-07"
+    },
+    {
+      "id": "PHONE-005",
+      "phone": {
+        "number": "+380902647351",
+        "normalized": "380902647351",
+        "country": "UA",
+        "operator": "Dnicell"
+      },
+      "identity": {
+        "fullName": "Рудий О. П.",
+        "aliases": [],
+        "category": "private"
+      },
+      "callerId": [],
+      "socialProfiles": [
+        {
+          "platform": "Instagram",
+          "icon": "instagram",
+          "username": "rudyi_005",
+          "url": "https://example.com/instagram-phone-005",
+          "sourceUrl": null,
+          "dateFound": "2026-12-07",
+          "verification": "unverified",
+          "status": "placeholder"
+        }
+      ],
+      "marketplace": [],
+      "business": {
+        "isBusiness": false,
+        "companyName": null,
+        "website": null,
+        "publicAddress": null
+      },
+      "notes": [],
+      "sources": [
+        {
+          "type": "game_database",
+          "name": "Навчальна база абонентів",
+          "description": "Вигаданий запис для детективної гри",
+          "url": null,
+          "dateAdded": "2026-12-07"
+        }
+      ],
+      "createdAt": "2026-12-07",
+      "updatedAt": "2026-12-07"
+    },
+    {
+      "id": "PHONE-006",
+      "phone": {
+        "number": "+380902081967",
+        "normalized": "380902081967",
+        "country": "UA",
+        "operator": "Dnicell"
+      },
+      "identity": {
+        "fullName": null,
+        "aliases": [
+          "Олексій М.",
+          "Alex M.",
+          "М-17"
+        ],
+        "category": "unknown"
+      },
+      "callerId": [
+        {
+          "service": "ContactBase",
+          "name": "Олексій (майстерня?)",
+          "source": "game_database",
+          "dateAdded": "2026-12-07"
+        },
+        {
+          "service": "ContactBase",
+          "name": "Склад — ключі",
+          "source": "game_database",
+          "dateAdded": "2026-12-07"
+        },
+        {
+          "service": "ContactBase",
+          "name": "Не відповідати до понеділка",
+          "source": "game_database",
+          "dateAdded": "2026-12-07"
+        }
+      ],
+      "socialProfiles": [
+        {
+          "platform": "Instagram",
+          "icon": "instagram",
+          "username": "alex.makes",
+          "url": "https://example.com/instagram-006",
+          "sourceUrl": null,
+          "dateFound": "2026-11-18",
+          "verification": "unverified",
+          "status": "active"
+        },
+        {
+          "platform": "Facebook",
+          "icon": "facebook",
+          "username": "Oleksii M.",
+          "url": "https://example.com/facebook-006",
+          "sourceUrl": null,
+          "dateFound": "2026-10-02",
+          "verification": "unverified",
+          "status": "inactive"
+        },
+        {
+          "platform": "Telegram",
+          "icon": "telegram",
+          "username": "m_oleksii17",
+          "url": "https://example.com/telegram-006",
+          "sourceUrl": null,
+          "dateFound": "2026-11-29",
+          "verification": "unverified",
+          "status": "unknown"
+        }
+      ],
+      "marketplace": [
+        {
+          "platform": "OLX",
+          "title": "Продам велосипед після ремонту",
+          "url": "https://example.com/olx-006-1",
+          "dateFound": "2026-10-12",
+          "verification": "unverified"
+        },
+        {
+          "platform": "Bazoš",
+          "title": "Обміняю фотооб'єктив на штатив",
+          "url": "https://example.com/bazos-006-2",
+          "dateFound": "2026-11-03",
+          "verification": "unverified"
+        }
+      ],
+      "business": {
+        "isBusiness": false,
+        "companyName": null,
+        "website": null,
+        "publicAddress": null
+      },
+      "notes": [
+        {
+          "id": "NOTE-006-01",
+          "type": "observation",
+          "text": "У різних контактних записах номер збережений під трьома різними назвами. Походження цих назв не встановлено."
+        },
+        {
+          "id": "NOTE-006-02",
+          "type": "lead",
+          "text": "В оголошенні OLX вказано ім'я Олексій, а в профілі Bazoš використано короткий псевдонім Alex M."
+        },
+        {
+          "id": "NOTE-006-03",
+          "type": "observation",
+          "text": "Facebook-профіль давно не оновлювався, тоді як Instagram має новіші публікації."
+        },
+        {
+          "id": "NOTE-006-04",
+          "type": "question",
+          "text": "Чи всі знайдені профілі та оголошення належать одному користувачеві?"
+        },
+        {
+          "id": "NOTE-006-05",
+          "type": "lead",
+          "text": "У профілі є фотографії інструментів і невеликої майстерні. Призначення приміщення не встановлено."
+        },
+        {
+          "id": "NOTE-006-06",
+          "type": "question",
+          "text": "Чи має позначка «Склад — ключі» стосунок до роботи, хобі або звичайного побутового контакту?"
+        }
+      ],
+      "sources": [
+        {
+          "type": "game_database",
+          "name": "Внутрішня база контактів",
+          "description": "Вигаданий демонстраційний запис",
+          "url": null,
+          "dateAdded": "2026-12-07"
+        },
+        {
+          "type": "marketplace",
+          "name": "Архів оголошень",
+          "description": "Навчальні оголошення, створені для сценарію",
+          "url": null,
+          "dateAdded": "2026-12-07"
+        },
+        {
+          "type": "social",
+          "name": "Відкриті профілі",
+          "description": "Демонстраційні профілі-заглушки",
+          "url": null,
+          "dateAdded": "2026-12-07"
+        }
+      ],
+      "createdAt": "2026-12-07",
+      "updatedAt": "2026-12-07"
+    },
+    {
+      "id": "PHONE-007",
+      "phone": {
+        "number": "+380906344002",
+        "normalized": "380906344002",
+        "country": "UA",
+        "operator": "Dnicell"
+      },
+      "identity": {
+        "fullName": "Ковальчук І. В.",
+        "aliases": [],
+        "category": "private"
+      },
+      "callerId": [],
+      "socialProfiles": [
+        {
+          "platform": "Facebook",
+          "icon": "facebook",
+          "username": "kovalchuk_007",
+          "url": "https://example.com/facebook-phone-007",
+          "sourceUrl": null,
+          "dateFound": "2026-12-07",
+          "verification": "unverified",
+          "status": "placeholder"
+        }
+      ],
+      "marketplace": [],
+      "business": {
+        "isBusiness": false,
+        "companyName": null,
+        "website": null,
+        "publicAddress": null
+      },
+      "notes": [],
+      "sources": [
+        {
+          "type": "game_database",
+          "name": "Навчальна база абонентів",
+          "description": "Вигаданий запис для детективної гри",
+          "url": null,
+          "dateAdded": "2026-12-07"
+        }
+      ],
+      "createdAt": "2026-12-07",
+      "updatedAt": "2026-12-07"
+    },
+    {
+      "id": "PHONE-008",
+      "phone": {
+        "number": "+380691588139",
+        "normalized": "380691588139",
+        "country": "UA",
+        "operator": "Телестар"
+      },
+      "identity": {
+        "fullName": "Мельник О. П.",
+        "aliases": [],
+        "category": "private"
+      },
+      "callerId": [],
+      "socialProfiles": [
+        {
+          "platform": "Instagram",
+          "icon": "instagram",
+          "username": "melnyk_008",
+          "url": "https://example.com/instagram-phone-008",
+          "sourceUrl": null,
+          "dateFound": "2026-12-07",
+          "verification": "unverified",
+          "status": "placeholder"
+        }
+      ],
+      "marketplace": [],
+      "business": {
+        "isBusiness": false,
+        "companyName": null,
+        "website": null,
+        "publicAddress": null
+      },
+      "notes": [],
+      "sources": [
+        {
+          "type": "game_database",
+          "name": "Навчальна база абонентів",
+          "description": "Вигаданий запис для детективної гри",
+          "url": null,
+          "dateAdded": "2026-12-07"
+        }
+      ],
+      "createdAt": "2026-12-07",
+      "updatedAt": "2026-12-07"
+    },
+    {
+      "id": "PHONE-009",
+      "phone": {
+        "number": "+380902722341",
+        "normalized": "380902722341",
+        "country": "UA",
+        "operator": "Dnicell"
+      },
+      "identity": {
+        "fullName": "Руденко Н. І.",
+        "aliases": [],
+        "category": "private"
+      },
+      "callerId": [],
+      "socialProfiles": [
+        {
+          "platform": "Facebook",
+          "icon": "facebook",
+          "username": "rudenko_009",
+          "url": "https://example.com/facebook-phone-009",
+          "sourceUrl": null,
+          "dateFound": "2026-12-07",
+          "verification": "unverified",
+          "status": "placeholder"
+        }
+      ],
+      "marketplace": [],
+      "business": {
+        "isBusiness": false,
+        "companyName": null,
+        "website": null,
+        "publicAddress": null
+      },
+      "notes": [],
+      "sources": [
+        {
+          "type": "game_database",
+          "name": "Навчальна база абонентів",
+          "description": "Вигаданий запис для детективної гри",
+          "url": null,
+          "dateAdded": "2026-12-07"
+        }
+      ],
+      "createdAt": "2026-12-07",
+      "updatedAt": "2026-12-07"
+    },
+    {
+      "id": "PHONE-010",
+      "phone": {
+        "number": "+380707536455",
+        "normalized": "380707536455",
+        "country": "UA",
+        "operator": "Астра-Мобіл"
+      },
+      "identity": {
+        "fullName": "Хома Г. С.",
+        "aliases": [],
+        "category": "private"
+      },
+      "callerId": [],
+      "socialProfiles": [
+        {
+          "platform": "Instagram",
+          "icon": "instagram",
+          "username": "khoma_010",
+          "url": "https://example.com/instagram-phone-010",
+          "sourceUrl": null,
+          "dateFound": "2026-12-07",
+          "verification": "unverified",
+          "status": "placeholder"
+        }
+      ],
+      "marketplace": [],
+      "business": {
+        "isBusiness": false,
+        "companyName": null,
+        "website": null,
+        "publicAddress": null
+      },
+      "notes": [],
+      "sources": [
+        {
+          "type": "game_database",
+          "name": "Навчальна база абонентів",
+          "description": "Вигаданий запис для детективної гри",
+          "url": null,
+          "dateAdded": "2026-12-07"
+        }
+      ],
+      "createdAt": "2026-12-07",
+      "updatedAt": "2026-12-07"
+    },
+    {
+      "id": "PHONE-011",
+      "phone": {
+        "number": "+380903741881",
+        "normalized": "380903741881",
+        "country": "UA",
+        "operator": "Dnicell"
+      },
+      "identity": {
+        "fullName": "Василюк В. І.",
+        "aliases": [],
+        "category": "private"
+      },
+      "callerId": [],
+      "socialProfiles": [
+        {
+          "platform": "Facebook",
+          "icon": "facebook",
+          "username": "vasyliuk_011",
+          "url": "https://example.com/facebook-phone-011",
+          "sourceUrl": null,
+          "dateFound": "2026-12-07",
+          "verification": "unverified",
+          "status": "placeholder"
+        }
+      ],
+      "marketplace": [],
+      "business": {
+        "isBusiness": false,
+        "companyName": null,
+        "website": null,
+        "publicAddress": null
+      },
+      "notes": [],
+      "sources": [
+        {
+          "type": "game_database",
+          "name": "Навчальна база абонентів",
+          "description": "Вигаданий запис для детективної гри",
+          "url": null,
+          "dateAdded": "2026-12-07"
+        }
+      ],
+      "createdAt": "2026-12-07",
+      "updatedAt": "2026-12-07"
+    },
+    {
+      "id": "PHONE-012",
+      "phone": {
+        "number": "+380693657759",
+        "normalized": "380693657759",
+        "country": "UA",
+        "operator": "Телестар"
+      },
+      "identity": {
+        "fullName": "Горбатюк О. П.",
+        "aliases": [],
+        "category": "private"
+      },
+      "callerId": [],
+      "socialProfiles": [
+        {
+          "platform": "Instagram",
+          "icon": "instagram",
+          "username": "horbatiuk_012",
+          "url": "https://example.com/instagram-phone-012",
+          "sourceUrl": null,
+          "dateFound": "2026-12-07",
+          "verification": "unverified",
+          "status": "placeholder"
+        }
+      ],
+      "marketplace": [],
+      "business": {
+        "isBusiness": false,
+        "companyName": null,
+        "website": null,
+        "publicAddress": null
+      },
+      "notes": [],
+      "sources": [
+        {
+          "type": "game_database",
+          "name": "Навчальна база абонентів",
+          "description": "Вигаданий запис для детективної гри",
+          "url": null,
+          "dateAdded": "2026-12-07"
+        }
+      ],
+      "createdAt": "2026-12-07",
+      "updatedAt": "2026-12-07"
+    },
+    {
+      "id": "PHONE-013",
+      "phone": {
+        "number": "+380903791784",
+        "normalized": "380903791784",
+        "country": "UA",
+        "operator": "Dnicell"
+      },
+      "identity": {
+        "fullName": "Демченко І. О.",
+        "aliases": [],
+        "category": "private"
+      },
+      "callerId": [],
+      "socialProfiles": [
+        {
+          "platform": "Facebook",
+          "icon": "facebook",
+          "username": "demchenko_013",
+          "url": "https://example.com/facebook-phone-013",
+          "sourceUrl": null,
+          "dateFound": "2026-12-07",
+          "verification": "unverified",
+          "status": "placeholder"
+        }
+      ],
+      "marketplace": [],
+      "business": {
+        "isBusiness": false,
+        "companyName": null,
+        "website": null,
+        "publicAddress": null
+      },
+      "notes": [],
+      "sources": [
+        {
+          "type": "game_database",
+          "name": "Навчальна база абонентів",
+          "description": "Вигаданий запис для детективної гри",
+          "url": null,
+          "dateAdded": "2026-12-07"
+        }
+      ],
+      "createdAt": "2026-12-07",
+      "updatedAt": "2026-12-07"
+    }
+  ]
+}
