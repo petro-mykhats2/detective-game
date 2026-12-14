@@ -2,6 +2,8 @@ import phoneDatabase from "../../../baza_danych_telefoniv.json"
 import generatedImages from "./generatedImages.json"
 import { postMetadata } from "./postMetadata"
 import { relationships } from "./relationships"
+import communityUsers from "./communityUsers.json"
+import communityConnections from "./communityConnections.json"
 
 type SocialProfile = { platform: string; username: string; status?: string }
 type PhoneRecord = {
@@ -35,6 +37,8 @@ export type InstagremPost = {
   likesCount: number
   likedBy: string[]
   comments: InstagremComment[]
+  /** ID персонажів та інших профілів, яких можна впізнати на фото. Не показується гравцеві як прямий тег. */
+  peopleInPhoto?: string[]
 }
 
 export type InstagremProfile = {
@@ -129,7 +133,30 @@ const familyProfiles: InstagremProfile[] = records.flatMap((record) => {
   }]
 })
 
-export const profiles: InstagremProfile[] = [...databaseProfiles, ...familyProfiles]
+const communityProfiles = communityUsers as InstagremProfile[]
 
-export const relationshipDatabase = relationships
+export const profiles: InstagremProfile[] = [...databaseProfiles, ...familyProfiles, ...communityProfiles]
+
+// Зв'язки спільноти доповнюють наявну базу підписок. Тип friend означає взаємну підписку.
+const mergedRelationships: Record<string, { followers: string[]; following: string[] }> = Object.fromEntries(
+  Object.entries(relationships).map(([id, value]) => [id, { followers: [...value.followers], following: [...value.following] }]),
+)
+const ensureRelationshipEntry = (id: string) => {
+  mergedRelationships[id] ??= { followers: [], following: [] }
+  return mergedRelationships[id]
+}
+const addUnique = (items: string[], id: string) => { if (!items.includes(id)) items.push(id) }
+
+for (const connection of communityConnections as { userId: string; relatedUserId: string; type: string }[]) {
+  const owner = ensureRelationshipEntry(connection.userId)
+  const related = ensureRelationshipEntry(connection.relatedUserId)
+  addUnique(owner.following, connection.relatedUserId)
+  addUnique(related.followers, connection.userId)
+  if (connection.type === "friend") {
+    addUnique(related.following, connection.userId)
+    addUnique(owner.followers, connection.relatedUserId)
+  }
+}
+
+export const relationshipDatabase = mergedRelationships
 export const discoverableProfiles = profiles.filter((profile) => profile.isPublic)
