@@ -12,6 +12,9 @@ type PostMetadata = {
   comments?: {
     id: string
     authorId: string
+    authorUsername?: string
+    authorName?: string
+    authorAvatar?: string
     text: string
     date?: string
   }[]
@@ -37,12 +40,18 @@ export const postMetadata: Record<string, PostMetadata> = {
       {
         id: "helen-post-03-comment-01",
         authorId: "PHONE-019",
+        authorUsername: "mariya.koval61",
+        authorName: "Марія Ковальчук · мама",
+        authorAvatar: "/instagrem/avatars/mariya-kovalchuk.svg",
         text: "Які ви в мене гарні та щасливі! 🥰 Бережіть одне одного, дітки мої ❤️🙏",
         date: "7 червня",
       },
       {
         id: "helen-post-03-comment-02",
         authorId: "PHONE-021",
+        authorUsername: "hanna.klymenko64",
+        authorName: "Ганна Клименко · свекруха",
+        authorAvatar: "/instagrem/avatars/hanna-klymenko.svg",
         text: "Чудове фото, сонечка мої! 🌸☀️ Так приємно на вас дивитися, хай у вашій сім'ї завжди панує любов 💐💕",
         date: "7 червня",
       },
