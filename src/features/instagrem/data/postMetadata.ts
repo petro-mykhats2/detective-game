@@ -18,20 +18,34 @@ type PostMetadata = {
 }
 
 export const postMetadata: Record<string, PostMetadata> = {
-  // Приклад для нової публікації:
-  // "helen_k91/post-03.png": {
-  //   caption: "Текст під фото",
-  //   date: "12 травня 2026",
-  //   location: "Дніпро, набережна",
-  //   likesCount: 18,
-  //   likedBy: ["PHONE-001", "PHONE-003"],
-  //   comments: [
-  //     {
-  //       id: "helen-post-03-comment-01",
-  //       authorId: "PHONE-003",
-  //       text: "Коментар під публікацією",
-  //       date: "12 травня",
-  //     },
-  //   ],
-  // },
+  "helen_k91/post-03.png": {
+    caption:
+      "Найкращі вихідні — коли поруч коханий і тиша природи 🌿☀️ Просто вдячна за кожну нашу спільну мить ❤️✨",
+    date: "7 червня 2026",
+    location: "Дністровськ",
+    likesCount: 24,
+    likedBy: [
+      "PHONE-001",
+      "PHONE-005",
+      "PHONE-013",
+      "PHONE-019",
+      "PHONE-021",
+      "PHONE-022",
+      "PHONE-034",
+    ],
+    comments: [
+      {
+        id: "helen-post-03-comment-01",
+        authorId: "PHONE-019",
+        text: "Які ви в мене гарні та щасливі! 🥰 Бережіть одне одного, дітки мої ❤️🙏",
+        date: "7 червня",
+      },
+      {
+        id: "helen-post-03-comment-02",
+        authorId: "PHONE-021",
+        text: "Чудове фото, сонечка мої! 🌸☀️ Так приємно на вас дивитися, хай у вашій сім'ї завжди панує любов 💐💕",
+        date: "7 червня",
+      },
+    ],
+  },
 }
