@@ -222,6 +222,6 @@
 
 .insta-comment-avatar-button{flex:none;padding:0;border:0;border-radius:50%;background:none;cursor:pointer}
 .insta-comment-avatar-button .insta-avatar{display:block}
-.insta-comment-username{display:inline;padding:0;border:0;background:none;color:var(--ig-text);font:700 12px inherit;cursor:pointer}
+.insta-comment-username{display:inline;padding:0;border:0;background:none;color:var(--ig-text);font-family:inherit;font-size:12px;font-weight:700;cursor:pointer}
 .insta-comment-username:hover{text-decoration:underline}
 .insta-shell.theme-dark .insta-comment-username{color:var(--ig-text)}
