@@ -210,6 +210,7 @@ export default function InstagremApp({ onClose }: Props) {
           onToggleSave={() => toggleSave(selectedKey)}
           onAddComment={addComment}
           onOpenProfile={() => openProfile(selectedProfile.id)}
+          onOpenCommenterProfile={openProfile}
         />
       )}
     </div>
@@ -230,6 +231,7 @@ function PostCard({ profile, post, liked, saved, extraComments, onOpenPost, onTo
   onToggleLike: () => void
   onToggleSave: () => void
   onOpenProfile: () => void
+  onOpenCommenterProfile: (profileId: string) => void
 }) {
   const likes = post.likesCount + (liked ? 1 : 0)
   const commentsCount = post.comments.length + extraComments.length
@@ -257,7 +259,7 @@ function PostCard({ profile, post, liked, saved, extraComments, onOpenPost, onTo
   )
 }
 
-function PostDetail({ profile, post, liked, saved, comments, commentDraft, onCommentDraft, onClose, onToggleLike, onToggleSave, onAddComment, onOpenProfile }: {
+function PostDetail({ profile, post, liked, saved, comments, commentDraft, onCommentDraft, onClose, onToggleLike, onToggleSave, onAddComment, onOpenProfile, onOpenCommenterProfile }: {
   profile: InstagremProfile
   post: InstagremPost
   liked: boolean
@@ -294,10 +296,10 @@ function PostDetail({ profile, post, liked, saved, comments, commentDraft, onCom
               return (
                 <div className="insta-comment" key={comment.id}>
                   {authorAvatar
-                    ? <img className="insta-avatar" src={authorAvatar} alt={authorName ?? authorUsername} />
+                    ? <button className="insta-comment-avatar-button" onClick={() => author && onOpenCommenterProfile(author.id)} aria-label={"Відкрити профіль " + authorUsername}><img className="insta-avatar" src={authorAvatar} alt={authorName ?? authorUsername} /></button>
                     : <span className="insta-player-avatar">Д</span>}
                   <div>
-                    <strong>{authorUsername}</strong>
+                    {author ? <button className="insta-comment-username" onClick={() => onOpenCommenterProfile(author.id)}>{authorUsername}</button> : <strong>{authorUsername}</strong>}
                     {authorName && <span className="insta-comment-author-name">{authorName} </span>}
                     {comment.text}
                     {comment.date && <time>{comment.date}</time>}
