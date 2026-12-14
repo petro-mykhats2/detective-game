@@ -1,0 +1,74 @@
+[
+  {
+    "userId": "COMM-001",
+    "relatedUserId": "PHONE-001",
+    "type": "friend",
+    "since": "2024-05",
+    "note": "Знайомі через спільну компанію; нещодавно бачилися у Дністровську."
+  },
+  {
+    "userId": "COMM-002",
+    "relatedUserId": "PHONE-002",
+    "type": "friend",
+    "since": "2023-08",
+    "note": "Давні знайомі."
+  },
+  {
+    "userId": "COMM-003",
+    "relatedUserId": "PHONE-003",
+    "type": "friend",
+    "since": "2025-02",
+    "note": "Перетиналися через автомобілі та сервіс."
+  },
+  {
+    "userId": "COMM-005",
+    "relatedUserId": "PHONE-006",
+    "type": "friend",
+    "since": "2022-06",
+    "note": "Спільне захоплення риболовлею."
+  },
+  {
+    "userId": "COMM-006",
+    "relatedUserId": "PHONE-005",
+    "type": "friend",
+    "since": "2021-11",
+    "note": "Знайомі через сімейні зустрічі."
+  },
+  {
+    "userId": "COMM-008",
+    "relatedUserId": "PHONE-008",
+    "type": "friend",
+    "since": "2024-09",
+    "note": "Знайомі з автомобільної тусовки."
+  },
+  {
+    "userId": "COMM-001",
+    "relatedUserId": "COMM-002",
+    "type": "friend",
+    "since": "2019-04"
+  },
+  {
+    "userId": "COMM-003",
+    "relatedUserId": "COMM-004",
+    "type": "friend",
+    "since": "2020-07"
+  },
+  {
+    "userId": "COMM-005",
+    "relatedUserId": "COMM-006",
+    "type": "friend",
+    "since": "2022-08"
+  },
+  {
+    "userId": "COMM-007",
+    "relatedUserId": "COMM-008",
+    "type": "friend",
+    "since": "2021-03"
+  },
+  {
+    "userId": "COMM-009",
+    "relatedUserId": "COMM-010",
+    "type": "friend",
+    "since": "2024-01"
+  }
+]
