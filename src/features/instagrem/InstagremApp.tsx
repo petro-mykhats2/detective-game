@@ -28,6 +28,7 @@ export default function InstagremApp({ onClose }: Props) {
   const [savedPosts, setSavedPosts] = useState<Record<string, boolean>>({})
   const [sessionComments, setSessionComments] = useState<Record<string, InstagremComment[]>>({})
   const [commentDraft, setCommentDraft] = useState("")
+  const [darkMode, setDarkMode] = useState(false)
 
   const activeProfile = profiles.find((profile) => profile.id === activeProfileId) ?? null
   const filteredDiscoverable = useMemo(() => discoverableProfiles.filter((profile) =>
@@ -75,7 +76,7 @@ export default function InstagremApp({ onClose }: Props) {
     .filter((profile): profile is InstagremProfile => Boolean(profile))
 
   return (
-    <div className="insta-shell" role="dialog" aria-modal="true" aria-label="Instagrem — соціальна мережа">
+    <div className={`insta-shell${darkMode ? " theme-dark" : ""}`} role="dialog" aria-modal="true" aria-label="Instagrem — соціальна мережа">
       <header className="insta-topbar">
         <button className="insta-wordmark" onClick={goHome} aria-label="Instagrem — головна">instagrem<span>·</span></button>
         <label className="insta-search">
@@ -86,6 +87,7 @@ export default function InstagremApp({ onClose }: Props) {
         <div className="insta-top-actions">
           <button className="insta-icon-button" onClick={goHome} aria-label="Головна">⌂</button>
           <button className="insta-icon-button" onClick={goExplore} aria-label="Пошук профілів">⌕</button>
+          <button className="insta-theme-toggle" onClick={() => setDarkMode((value) => !value)} aria-label={darkMode ? "Увімкнути світлу тему" : "Увімкнути темну тему"} title={darkMode ? "Світла тема" : "Темна тема"}>{darkMode ? "☀" : "☾"}</button>
           <button className="insta-close" onClick={onClose} aria-label="Закрити Instagrem">×</button>
         </div>
       </header>
@@ -155,10 +157,10 @@ export default function InstagremApp({ onClose }: Props) {
       {relationshipTab && relationshipOwner && (
         <div className="insta-modal-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) setRelationshipTab(null) }}>
           <section className="insta-relationship-modal" role="dialog" aria-modal="true" aria-label="Соціальні зв'язки">
-            <header><strong>{relationshipTab === "followers" ? "Підписники" : "Підписки"}</strong><button onClick={() => setRelationshipTab(null)} aria-label="Закрити">×</button></header>
+            <header><strong>{relationshipTab === "followers" ? "Читачі" : "Стежить за"}</strong><button onClick={() => setRelationshipTab(null)} aria-label="Закрити">×</button></header>
             <div className="insta-relationship-tabs">
-              <button className={relationshipTab === "followers" ? "is-active" : ""} onClick={() => setRelationshipTab("followers")}>Підписники</button>
-              <button className={relationshipTab === "following" ? "is-active" : ""} onClick={() => setRelationshipTab("following")}>Підписки</button>
+              <button className={relationshipTab === "followers" ? "is-active" : ""} onClick={() => setRelationshipTab("followers")}>Читачі</button>
+              <button className={relationshipTab === "following" ? "is-active" : ""} onClick={() => setRelationshipTab("following")}>Стежить за</button>
             </div>
             <div className="insta-relationship-list">
               {relationshipProfiles.map((profile) => (
@@ -264,10 +266,20 @@ function PostDetail({ profile, post, liked, saved, comments, commentDraft, onCom
             {post.location && <div className="insta-detail-location">⌖ <span>{post.location}</span></div>}
             {comments.map((comment) => {
               const author = profiles.find((item) => item.id === comment.authorId)
+              const authorUsername = author?.username ?? comment.authorUsername ?? "detective"
+              const authorName = author?.fullName ?? comment.authorName
+              const authorAvatar = author?.avatar ?? comment.authorAvatar
               return (
                 <div className="insta-comment" key={comment.id}>
-                  {author ? <Avatar profile={author} /> : <span className="insta-player-avatar">Д</span>}
-                  <div><strong>{author?.username ?? "detective"}</strong> {comment.text}{comment.date && <time>{comment.date}</time>}</div>
+                  {authorAvatar
+                    ? <img className="insta-avatar" src={authorAvatar} alt={authorName ?? authorUsername} />
+                    : <span className="insta-player-avatar">Д</span>}
+                  <div>
+                    <strong>{authorUsername}</strong>
+                    {authorName && <span className="insta-comment-author-name">{authorName} </span>}
+                    {comment.text}
+                    {comment.date && <time>{comment.date}</time>}
+                  </div>
                 </div>
               )
             })}
@@ -310,15 +322,15 @@ function ProfileView({ profile, onOpenRelationships, onOpenPost }: {
           <div className="insta-profile-title"><h1>{profile.username}</h1><span className={isPrivate ? "insta-private-label" : "insta-public-label"}>{isPrivate ? "Приватний акаунт" : "Відкритий акаунт"}</span></div>
           <div className="insta-profile-stats">
             <span><strong>{profile.posts.length}</strong> дописів</span>
-            <button onClick={() => onOpenRelationships("followers")}><strong>{relations.followers.length}</strong> підписників</button>
-            <button onClick={() => onOpenRelationships("following")}><strong>{relations.following.length}</strong> підписок</button>
+            <button onClick={() => onOpenRelationships("followers")}><strong>{relations.followers.length}</strong> читачі</button>
+            <button onClick={() => onOpenRelationships("following")}><strong>{relations.following.length}</strong> стежить</button>
           </div>
           <div className="insta-profile-bio"><strong>{profile.fullName}</strong><p>{profile.bio}</p></div>
         </div>
       </header>
       <div className="insta-profile-mobile-stats">
-        <button onClick={() => onOpenRelationships("followers")}><strong>{relations.followers.length}</strong><span>підписників</span></button>
-        <button onClick={() => onOpenRelationships("following")}><strong>{relations.following.length}</strong><span>підписок</span></button>
+        <button onClick={() => onOpenRelationships("followers")}><strong>{relations.followers.length}</strong><span>читачі</span></button>
+        <button onClick={() => onOpenRelationships("following")}><strong>{relations.following.length}</strong><span>стежить</span></button>
         <span><strong>{profile.posts.length}</strong><span>дописів</span></span>
       </div>
       {isPrivate ? (
