@@ -55,6 +55,11 @@ export default function DetectiveMenu() {
     openPhoneSearchWindow()
   }
 
+  function openInstagremFromMenu() {
+    closeMenu()
+    window.dispatchEvent(new Event("instagrem:open"))
+  }
+
   return (
     <>
       <button

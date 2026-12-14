@@ -1,0 +1,92 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Grand+Hotel&display=swap');
+.insta-shell{position:fixed;z-index:1200;inset:0;overflow:auto;background:#fff;color:#262626;font-family:"DM Sans",Arial,sans-serif}
+.insta-shell *{box-sizing:border-box}
+.insta-topbar{position:sticky;z-index:5;top:0;height:64px;display:grid;grid-template-columns:230px minmax(180px,1fr) 230px;align-items:center;padding:0 28px;border-bottom:1px solid #dbdbdb;background:#fff}
+.insta-wordmark{justify-self:start;border:0;background:none;color:#171717;font:38px "Grand Hotel",cursive;cursor:pointer}
+.insta-wordmark span{color:#d65a72}
+.insta-search{display:flex;align-items:center;justify-self:center;width:min(270px,100%);height:36px;padding:0 12px;border-radius:8px;background:#efefef;color:#737373}
+.insta-search>span{font-size:23px;margin-right:8px}
+.insta-search input{width:100%;border:0;outline:0;background:transparent;font:14px "DM Sans",sans-serif;color:#262626}
+.insta-search button{border:0;background:none;color:#777;font-size:20px;cursor:pointer}
+.insta-top-actions{display:flex;justify-content:flex-end;align-items:center;gap:14px}
+.insta-icon-button,.insta-close{width:34px;height:34px;border:0;background:transparent;color:#262626;font-size:27px;cursor:pointer}
+.insta-close{margin-left:8px;font-size:29px;color:#777}
+.insta-layout{display:grid;grid-template-columns:230px minmax(0,1fr);max-width:1280px;min-height:calc(100vh - 64px);margin:0 auto}
+.insta-sidebar{position:sticky;top:64px;align-self:start;display:flex;flex-direction:column;gap:8px;height:calc(100vh - 64px);padding:28px 14px;border-right:1px solid #efefef}
+.insta-nav-item{display:flex;align-items:center;gap:16px;min-height:48px;padding:0 13px;border:0;border-radius:8px;background:none;color:#262626;text-align:left;font-size:15px;cursor:pointer}
+.insta-nav-item span{width:25px;font-size:26px;text-align:center}
+.insta-nav-item:hover,.insta-nav-item.is-active{background:#f5f5f5;font-weight:700}
+.insta-sidebar-note{display:flex;align-items:center;gap:8px;margin-top:auto;padding:12px 10px;color:#999;font-size:9px;letter-spacing:.08em}
+.insta-live-dot{width:7px;height:7px;border-radius:50%;background:#65a982}
+.insta-sidebar-close{padding:12px;border:0;background:none;color:#777;text-align:left;font-size:12px;cursor:pointer}
+.insta-main{min-width:0;padding:30px clamp(20px,5vw,70px) 80px}
+.insta-feed,.insta-explore,.insta-profile{width:min(640px,100%);margin:0 auto}
+.insta-stories{display:flex;gap:18px;overflow-x:auto;padding:5px 2px 22px;border-bottom:1px solid #efefef}
+.insta-story{display:grid;flex:0 0 70px;justify-items:center;gap:7px;border:0;background:none;cursor:pointer}
+.insta-story-ring{display:grid;width:62px;height:62px;place-items:center;border-radius:50%;background:linear-gradient(35deg,#f9ce34,#ee2a7b,#6228d7);padding:2px}
+.insta-story-ring .insta-avatar{border:2px solid #fff}
+.insta-story small{max-width:74px;overflow:hidden;color:#555;font-size:10px;text-overflow:ellipsis}
+.insta-avatar{display:block;width:42px;height:42px;flex:none;border:1px solid #eee;border-radius:50%;object-fit:cover;background:#f3f3f3}
+.insta-avatar--large{width:150px;height:150px}
+.insta-feed-heading{padding:27px 0 12px}
+.insta-eyebrow{color:#a1a1a1;font-size:9px;font-weight:700;letter-spacing:.16em}
+.insta-feed-heading h1,.insta-section-heading h1{margin:5px 0 3px;color:#262626;font-size:26px;font-weight:500;letter-spacing:-.04em}
+.insta-feed-heading p{margin:0;color:#8e8e8e;font-size:12px}
+.insta-post-list{display:grid;gap:28px}
+.insta-post{overflow:hidden;border:1px solid #dbdbdb;border-radius:4px;background:#fff}
+.insta-post-header{display:flex;align-items:center;justify-content:space-between;padding:12px}
+.insta-post-author{display:flex;align-items:center;gap:10px;border:0;background:none;text-align:left;cursor:pointer}
+.insta-post-author>span{display:grid;gap:3px}
+.insta-post-author strong{font-size:12px}
+.insta-post-author small{color:#777;font-size:10px}
+.insta-more{border:0;background:none;color:#333;letter-spacing:2px}
+.insta-post-image{display:block;width:100%;padding:0;border:0;background:#eee;cursor:pointer}
+.insta-post-image img{display:block;width:100%;max-height:620px;aspect-ratio:1/1;object-fit:cover}
+.insta-post-actions{display:flex;gap:14px;padding:10px 12px 4px;color:#262626;font-size:25px}
+.insta-bookmark{margin-left:auto}
+.insta-post-caption{padding:2px 12px 14px;font-size:12px;line-height:1.6}
+.insta-post-caption strong{margin-right:5px}
+.insta-section-heading{display:flex;align-items:end;justify-content:space-between;margin:12px 0 24px}
+.insta-section-heading>span{color:#999;font-size:11px}
+.insta-profile-list{border-top:1px solid #eee}
+.insta-person-row{display:flex;align-items:center;gap:13px;width:100%;padding:13px 5px;border:0;border-bottom:1px solid #f0f0f0;background:#fff;text-align:left;cursor:pointer}
+.insta-person-row:hover{background:#fafafa}
+.insta-person-copy{display:grid;flex:1;min-width:0;gap:4px}
+.insta-person-copy strong{overflow:hidden;color:#262626;font-size:12px;text-overflow:ellipsis}
+.insta-person-copy small{color:#8e8e8e;font-size:11px}
+.insta-person-arrow{color:#999;font-size:18px}
+.insta-empty{padding:28px 16px;color:#999;text-align:center;font-size:12px;line-height:1.7}
+.insta-profile-header{display:grid;grid-template-columns:190px minmax(0,1fr);gap:35px;align-items:center;padding:18px 30px 42px}
+.insta-profile-header>.insta-avatar{justify-self:center}
+.insta-profile-title{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+.insta-profile-title h1{margin:0;color:#262626;font-size:22px;font-weight:400}
+.insta-private-label,.insta-public-label{padding:4px 7px;border-radius:4px;background:#f5f5f5;color:#888;font-size:9px}
+.insta-public-label{background:#eff7f1;color:#4e8d65}
+.insta-profile-stats{display:flex;gap:26px;margin:22px 0}
+.insta-profile-stats span,.insta-profile-stats button{padding:0;border:0;background:none;color:#262626;font-size:13px}
+.insta-profile-stats button{cursor:pointer}
+.insta-profile-stats strong{margin-right:4px;font-weight:700}
+.insta-profile-bio strong{font-size:12px}
+.insta-profile-bio p{margin:5px 0;color:#555;font-size:12px}
+.insta-profile-mobile-stats{display:none}
+.insta-profile-tabs{display:flex;justify-content:center;align-items:center;gap:7px;height:54px;border-top:1px solid #dbdbdb;color:#555;font-size:9px;font-weight:700;letter-spacing:.13em}
+.insta-post-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.insta-post-grid button{position:relative;overflow:hidden;aspect-ratio:1;border:0;padding:0;background:#eee;cursor:pointer}
+.insta-post-grid img{width:100%;height:100%;object-fit:cover}
+.insta-post-grid button span{position:absolute;inset:0;display:grid;place-items:center;background:#0006;color:#fff;font-size:22px;opacity:0;transition:opacity .2s}
+.insta-post-grid button:hover span{opacity:1}
+.insta-private-notice{display:flex;flex-direction:column;align-items:center;max-width:390px;margin:35px auto;padding:30px 18px;text-align:center}
+.insta-private-notice>span{display:grid;width:62px;height:62px;place-items:center;margin-bottom:16px;border:2px solid #262626;border-radius:50%;font-size:27px}
+.insta-private-notice strong{font-size:16px}
+.insta-private-notice p{color:#8e8e8e;font-size:12px;line-height:1.7}
+.insta-modal-backdrop{position:fixed;z-index:10;inset:0;display:grid;place-items:center;padding:18px;background:#0006}
+.insta-relationship-modal{width:min(400px,100%);max-height:min(560px,85vh);overflow:hidden;border-radius:12px;background:#fff;box-shadow:0 12px 50px #0003}
+.insta-relationship-modal>header{display:flex;align-items:center;justify-content:center;height:48px;border-bottom:1px solid #eee;font-size:13px}
+.insta-relationship-modal>header button{position:absolute;margin-left:340px;border:0;background:none;color:#777;font-size:24px;cursor:pointer}
+.insta-relationship-tabs{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid #eee}
+.insta-relationship-tabs button{height:42px;border:0;border-bottom:2px solid transparent;background:#fff;color:#777;font-size:12px;cursor:pointer}
+.insta-relationship-tabs button.is-active{border-bottom-color:#262626;color:#262626;font-weight:700}
+.insta-relationship-list{max-height:420px;overflow:auto;padding:4px 15px}
+@media(max-width:800px){.insta-topbar{grid-template-columns:1fr auto;padding:0 16px}.insta-search{display:none}.insta-layout{grid-template-columns:1fr}.insta-sidebar{display:none}.insta-main{padding:22px 16px 70px}.insta-profile-header{grid-template-columns:115px minmax(0,1fr);gap:18px;padding:14px 0 24px}.insta-avatar--large{width:100px;height:100px}.insta-profile-stats{gap:13px;margin:16px 0}.insta-profile-stats span,.insta-profile-stats button{font-size:11px}}
+@media(max-width:520px){.insta-topbar{height:54px}.insta-wordmark{font-size:33px}.insta-top-actions{gap:4px}.insta-icon-button,.insta-close{width:31px;height:31px;font-size:24px}.insta-layout{min-height:calc(100vh - 54px)}.insta-main{padding:12px 0 65px}.insta-feed,.insta-explore,.insta-profile{width:100%}.insta-stories{padding-left:12px}.insta-feed-heading{padding:20px 14px 12px}.insta-post{border-left:0;border-right:0;border-radius:0}.insta-post-list{gap:14px}.insta-profile-header{grid-template-columns:92px minmax(0,1fr);gap:13px;padding:16px 13px 12px}.insta-avatar--large{width:78px;height:78px}.insta-profile-title{gap:7px}.insta-profile-title h1{font-size:17px}.insta-profile-title .insta-private-label,.insta-profile-title .insta-public-label{font-size:8px}.insta-profile-stats{display:none}.insta-profile-mobile-stats{display:grid;grid-template-columns:repeat(3,1fr);padding:11px 8px;border-top:1px solid #eee;border-bottom:1px solid #eee;text-align:center}.insta-profile-mobile-stats button,.insta-profile-mobile-stats>span{display:grid;gap:3px;border:0;background:none;color:#262626;font-size:11px;cursor:pointer}.insta-profile-mobile-stats strong{font-size:13px}.insta-profile-mobile-stats span span{color:#777;font-size:10px}.insta-profile-tabs{height:44px}.insta-post-grid{gap:2px}.insta-private-notice{margin:20px auto;padding:22px 28px}.insta-relationship-modal>header button{right:25px;margin:0}}
+@media(prefers-reduced-motion:reduce){.insta-post-grid button span{transition:none}}

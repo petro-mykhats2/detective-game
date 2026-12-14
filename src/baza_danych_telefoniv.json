@@ -193,6 +193,16 @@
           "dateFound": "2026-07-10",
           "verification": "unverified",
           "status": "private"
+        },
+        {
+          "platform": "GramNet",
+          "icon": "instagram",
+          "username": "den_krav",
+          "url": "/social/gramnet/den_krav",
+          "sourceUrl": null,
+          "dateFound": "2026-12-14",
+          "verification": "unverified",
+          "status": "private"
         }
       ],
       "marketplace": [],
@@ -216,7 +226,7 @@
         }
       ],
       "createdAt": "2026-07-12",
-      "updatedAt": "2026-07-12"
+      "updatedAt": "2026-12-14"
     },
     {
       "id": "PHONE-004",
@@ -386,6 +396,16 @@
           "dateFound": "2026-07-10",
           "verification": "verified",
           "status": "active"
+        },
+        {
+          "platform": "GramNet",
+          "icon": "instagram",
+          "username": "svitlych_404",
+          "url": "/social/gramnet/svitlych_404",
+          "sourceUrl": null,
+          "dateFound": "2026-12-14",
+          "verification": "unverified",
+          "status": "private"
         }
       ],
       "marketplace": [
@@ -418,7 +438,7 @@
         }
       ],
       "createdAt": "2026-07-12",
-      "updatedAt": "2026-07-12"
+      "updatedAt": "2026-12-14"
     },
     {
       "id": "PHONE-007",
