@@ -68,7 +68,7 @@ const profileNotes: Record<string, string> = {
   "PHONE-025": "Моменти, які хочеться залишити собі",
 }
 
-export const profiles: InstagremProfile[] = records.flatMap((record) => {
+const databaseProfiles: InstagremProfile[] = records.flatMap((record) => {
   const gramNet = record.socialProfiles?.find((item) => item.platform === "GramNet")
   if (!gramNet?.username) return []
 
@@ -101,6 +101,35 @@ export const profiles: InstagremProfile[] = records.flatMap((record) => {
     posts,
   }]
 })
+
+const familyProfileDetails: Record<string, { username: string; avatar: string; bio: string }> = {
+  "PHONE-019": {
+    username: "mariya.koval61",
+    avatar: "/instagrem/avatars/mariya-kovalchuk.svg",
+    bio: "Родина — найбільше щастя ❤️ Люблю домашній затишок, квіти та сімейні зустрічі.",
+  },
+  "PHONE-021": {
+    username: "hanna.klymenko64",
+    avatar: "/instagrem/avatars/hanna-klymenko.svg",
+    bio: "Сім'я, онуки та квіти 🌸 Теплі миті й добрі слова — щодня.",
+  },
+}
+
+const familyProfiles: InstagremProfile[] = records.flatMap((record) => {
+  const details = familyProfileDetails[record.id]
+  if (!details) return []
+  return [{
+    id: record.id,
+    fullName: record.identity.fullName,
+    username: details.username,
+    isPublic: false,
+    avatar: details.avatar,
+    posts: [],
+    bio: details.bio,
+  }]
+})
+
+export const profiles: InstagremProfile[] = [...databaseProfiles, ...familyProfiles]
 
 export const relationshipDatabase = relationships
 export const discoverableProfiles = profiles.filter((profile) => profile.isPublic)
