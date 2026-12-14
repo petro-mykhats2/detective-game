@@ -1,4 +1,6 @@
 import phoneDatabase from "../../../baza_danych_telefoniv.json"
+import generatedImages from "./generatedImages.json"
+import { postMetadata } from "./postMetadata"
 import { relationships } from "./relationships"
 
 type SocialProfile = { platform: string; username: string; status?: string }
@@ -13,15 +15,45 @@ const records = (phoneDatabase as { records: PhoneRecord[] }).records
 // Список семи відкритих профілів. Інші GramNet-акаунти існують, але приватні.
 export const PUBLIC_PROFILE_IDS = ["PHONE-001","PHONE-002","PHONE-003","PHONE-005","PHONE-006","PHONE-008","PHONE-025"] as const
 
+export type InstagremComment = {
+  id: string
+  authorId: string
+  text: string
+  date?: string
+}
+
+export type InstagremPost = {
+  id: string
+  image: string
+  fileName: string
+  caption: string
+  date?: string
+  location?: string
+  likesCount: number
+  likedBy: string[]
+  comments: InstagremComment[]
+}
+
 export type InstagremProfile = {
   id: string
   fullName: string
   username: string
   isPublic: boolean
   avatar: string
-  posts: { id: string; image: string; caption: string; location?: string }[]
+  posts: InstagremPost[]
   bio: string
 }
+
+type PostMeta = {
+  caption?: string
+  date?: string
+  location?: string
+  likesCount?: number
+  likedBy?: string[]
+  comments?: InstagremComment[]
+}
+
+const imageManifest = generatedImages as Record<string, string[]>
 
 const profileNotes: Record<string, string> = {
   "PHONE-001": "Риболовля • автомобілі • вихідні за містом",
@@ -33,31 +65,37 @@ const profileNotes: Record<string, string> = {
   "PHONE-025": "Моменти, які хочеться залишити собі",
 }
 
-// Для кожного акаунта з GramNet створюється профіль автоматично.
-// Фото лежать у public/instagrem/users/<нік>/ — їх можна замінювати без змін React-коду.
 export const profiles: InstagremProfile[] = records.flatMap((record) => {
   const gramNet = record.socialProfiles?.find((item) => item.platform === "GramNet")
   if (!gramNet?.username) return []
+
   const username = gramNet.username
   const isPublic = (PUBLIC_PROFILE_IDS as readonly string[]).includes(record.id)
-  const folder = `/instagrem/users/${username}`
-  const postCount = isPublic ? 2 : 1
-  const captions = [
-    profileNotes[record.id] ?? "Звичайні моменти мого життя ✨",
-    "Ще один день, ще одна історія.",
-  ]
+  const files = imageManifest[username] ?? []
+  const posts = files.map((fileName, index) => {
+    const key = `${username}/${fileName}`
+    const meta: PostMeta = postMetadata[key] ?? {}
+    return {
+      id: `${record.id}-post-${index + 1}`,
+      image: `/instagrem/users/${username}/${fileName}`,
+      fileName,
+      caption: meta.caption ?? "",
+      date: meta.date,
+      location: meta.location,
+      likesCount: meta.likesCount ?? meta.likedBy?.length ?? 0,
+      likedBy: meta.likedBy ?? [],
+      comments: meta.comments ?? [],
+    }
+  })
+
   return [{
     id: record.id,
     fullName: record.identity.fullName,
     username,
     isPublic,
-    avatar: `${folder}/post-01.svg`,
+    avatar: posts[0]?.image ?? "/instagrem/default-avatar.svg",
     bio: profileNotes[record.id] ?? "Особистий профіль",
-    posts: Array.from({ length: postCount }, (_, index) => ({
-      id: `${record.id}-post-${index + 1}`,
-      image: `${folder}/post-0${index + 1}.svg`,
-      caption: captions[index],
-    })),
+    posts,
   }]
 })
 
