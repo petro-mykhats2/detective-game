@@ -231,7 +231,6 @@ function PostCard({ profile, post, liked, saved, extraComments, onOpenPost, onTo
   onToggleLike: () => void
   onToggleSave: () => void
   onOpenProfile: () => void
-  onOpenCommenterProfile: (profileId: string) => void
 }) {
   const likes = post.likesCount + (liked ? 1 : 0)
   const commentsCount = post.comments.length + extraComments.length
@@ -272,6 +271,7 @@ function PostDetail({ profile, post, liked, saved, comments, commentDraft, onCom
   onToggleSave: () => void
   onAddComment: () => void
   onOpenProfile: () => void
+  onOpenCommenterProfile: (profileId: string) => void
 }) {
   const likes = post.likesCount + (liked ? 1 : 0)
   const likedProfiles = post.likedBy.map((id) => profiles.find((item) => item.id === id)).filter((item): item is InstagremProfile => Boolean(item))
