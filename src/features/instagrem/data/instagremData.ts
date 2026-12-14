@@ -18,6 +18,9 @@ export const PUBLIC_PROFILE_IDS = ["PHONE-001","PHONE-002","PHONE-003","PHONE-00
 export type InstagremComment = {
   id: string
   authorId: string
+  authorUsername?: string
+  authorName?: string
+  authorAvatar?: string
   text: string
   date?: string
 }
