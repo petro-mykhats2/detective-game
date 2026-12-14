@@ -1,9 +1,17 @@
 import { useMemo, useState } from "react"
-import { discoverableProfiles, profiles, relationshipDatabase, type InstagremProfile } from "./data/instagremData"
+import {
+  discoverableProfiles,
+  profiles,
+  relationshipDatabase,
+  type InstagremComment,
+  type InstagremPost,
+  type InstagremProfile,
+} from "./data/instagremData"
 import "./instagrem.css"
 
 type Props = { onClose: () => void }
 type RelationshipTab = "followers" | "following"
+type SelectedPost = { profileId: string; postId: string }
 
 function Avatar({ profile, size = "normal" }: { profile: InstagremProfile; size?: "normal" | "large" }) {
   return <img className={`insta-avatar insta-avatar--${size}`} src={profile.avatar} alt="" />
@@ -15,6 +23,11 @@ export default function InstagremApp({ onClose }: Props) {
   const [relationshipTab, setRelationshipTab] = useState<RelationshipTab | null>(null)
   const [relationshipOwnerId, setRelationshipOwnerId] = useState<string | null>(null)
   const [activeView, setActiveView] = useState<"home" | "explore">("home")
+  const [selectedPost, setSelectedPost] = useState<SelectedPost | null>(null)
+  const [likedPosts, setLikedPosts] = useState<Record<string, boolean>>({})
+  const [savedPosts, setSavedPosts] = useState<Record<string, boolean>>({})
+  const [sessionComments, setSessionComments] = useState<Record<string, InstagremComment[]>>({})
+  const [commentDraft, setCommentDraft] = useState("")
 
   const activeProfile = profiles.find((profile) => profile.id === activeProfileId) ?? null
   const filteredDiscoverable = useMemo(() => discoverableProfiles.filter((profile) =>
@@ -25,9 +38,33 @@ export default function InstagremApp({ onClose }: Props) {
     setActiveProfileId(id)
     setActiveView("home")
     setRelationshipTab(null)
+    setSelectedPost(null)
   }
-  const goHome = () => { setActiveProfileId(null); setActiveView("home"); setSearch("") }
-  const goExplore = () => { setActiveProfileId(null); setActiveView("explore") }
+  const goHome = () => { setActiveProfileId(null); setActiveView("home"); setSearch(""); setSelectedPost(null) }
+  const goExplore = () => { setActiveProfileId(null); setActiveView("explore"); setSelectedPost(null) }
+  const openPost = (profileId: string, postId: string) => {
+    setSelectedPost({ profileId, postId })
+    setCommentDraft("")
+  }
+  const selectedProfile = selectedPost ? profiles.find((profile) => profile.id === selectedPost.profileId) ?? null : null
+  const selectedPostData = selectedProfile?.posts.find((post) => post.id === selectedPost?.postId) ?? null
+  const selectedKey = selectedPostData ? postKey(selectedPostData) : ""
+  const postComments = selectedPostData ? [...selectedPostData.comments, ...(sessionComments[selectedKey] ?? [])] : []
+
+  const toggleLike = (key: string) => setLikedPosts((current) => ({ ...current, [key]: !current[key] }))
+  const toggleSave = (key: string) => setSavedPosts((current) => ({ ...current, [key]: !current[key] }))
+  const addComment = () => {
+    const text = commentDraft.trim()
+    if (!text || !selectedPostData) return
+    const comment: InstagremComment = {
+      id: `player-${Date.now()}`,
+      authorId: "PLAYER",
+      text,
+      date: "щойно",
+    }
+    setSessionComments((current) => ({ ...current, [selectedKey]: [...(current[selectedKey] ?? []), comment] }))
+    setCommentDraft("")
+  }
 
   const relationshipOwner = profiles.find((profile) => profile.id === relationshipOwnerId) ?? null
   const relationshipIds = relationshipOwnerId
@@ -65,8 +102,8 @@ export default function InstagremApp({ onClose }: Props) {
           {activeProfile ? (
             <ProfileView
               profile={activeProfile}
-              onOpenProfile={openProfile}
               onOpenRelationships={(tab) => { setRelationshipOwnerId(activeProfile.id); setRelationshipTab(tab) }}
+              onOpenPost={openPost}
             />
           ) : activeView === "explore" ? (
             <section className="insta-explore">
@@ -95,16 +132,20 @@ export default function InstagremApp({ onClose }: Props) {
               <div className="insta-feed-heading"><span className="insta-eyebrow">YOUR DAILY SCROLL</span><h1>Стрічка</h1><p>Публікації відкритих профілів Instagrem</p></div>
               <div className="insta-post-list">
                 {discoverableProfiles.flatMap((profile) => profile.posts.map((post) => ({ profile, post }))).map(({ profile, post }) => (
-                  <article className="insta-post" key={post.id}>
-                    <header className="insta-post-header">
-                      <button className="insta-post-author" onClick={() => openProfile(profile.id)}><Avatar profile={profile} /><span><strong>{profile.username}</strong><small>{profile.fullName}</small></span></button>
-                      <button className="insta-more" aria-label="Інші дії">•••</button>
-                    </header>
-                    <button className="insta-post-image" onClick={() => openProfile(profile.id)} aria-label={`Відкрити профіль ${profile.username}`}><img src={post.image} alt={post.caption} /></button>
-                    <div className="insta-post-actions"><span>♡</span><span>◯</span><span>⌑</span><span className="insta-bookmark">▱</span></div>
-                    <div className="insta-post-caption"><strong>{profile.username}</strong> {post.caption}</div>
-                  </article>
+                  <PostCard
+                    key={post.id}
+                    profile={profile}
+                    post={post}
+                    liked={Boolean(likedPosts[postKey(post)])}
+                    saved={Boolean(savedPosts[postKey(post)])}
+                    extraComments={sessionComments[postKey(post)] ?? []}
+                    onOpenPost={() => openPost(profile.id, post.id)}
+                    onToggleLike={() => toggleLike(postKey(post))}
+                    onToggleSave={() => toggleSave(postKey(post))}
+                    onOpenProfile={() => openProfile(profile.id)}
+                  />
                 ))}
+                {!discoverableProfiles.some((profile) => profile.posts.length) && <div className="insta-empty">У стрічці поки немає публікацій.</div>}
               </div>
             </section>
           )}
@@ -130,14 +171,134 @@ export default function InstagremApp({ onClose }: Props) {
           </section>
         </div>
       )}
+
+      {selectedProfile && selectedPostData && (
+        <PostDetail
+          profile={selectedProfile}
+          post={selectedPostData}
+          liked={Boolean(likedPosts[selectedKey])}
+          saved={Boolean(savedPosts[selectedKey])}
+          comments={postComments}
+          commentDraft={commentDraft}
+          onCommentDraft={setCommentDraft}
+          onClose={() => setSelectedPost(null)}
+          onToggleLike={() => toggleLike(selectedKey)}
+          onToggleSave={() => toggleSave(selectedKey)}
+          onAddComment={addComment}
+          onOpenProfile={() => openProfile(selectedProfile.id)}
+        />
+      )}
     </div>
   )
 }
 
-function ProfileView({ profile, onOpenProfile, onOpenRelationships }: {
+function postKey(post: InstagremPost) {
+  return post.id
+}
+
+function PostCard({ profile, post, liked, saved, extraComments, onOpenPost, onToggleLike, onToggleSave, onOpenProfile }: {
   profile: InstagremProfile
-  onOpenProfile: (id: string) => void
+  post: InstagremPost
+  liked: boolean
+  saved: boolean
+  extraComments: InstagremComment[]
+  onOpenPost: () => void
+  onToggleLike: () => void
+  onToggleSave: () => void
+  onOpenProfile: () => void
+}) {
+  const likes = post.likesCount + (liked ? 1 : 0)
+  const commentsCount = post.comments.length + extraComments.length
+  return (
+    <article className="insta-post">
+      <header className="insta-post-header">
+        <button className="insta-post-author" onClick={onOpenProfile}><Avatar profile={profile} /><span><strong>{profile.username}</strong><small>{profile.fullName}</small></span></button>
+        <span className="insta-post-location">{post.location ?? ""}</span>
+        <span className="insta-more" aria-hidden="true">•••</span>
+      </header>
+      <button className="insta-post-image" onClick={onOpenPost} aria-label={`Відкрити публікацію ${post.fileName}`}><img src={post.image} alt={post.caption || post.fileName} /></button>
+      <div className="insta-post-actions">
+        <button className={liked ? "is-liked" : ""} onClick={onToggleLike} aria-label={liked ? "Прибрати вподобайку" : "Вподобати"}>{liked ? "♥" : "♡"}</button>
+        <button onClick={onOpenPost} aria-label="Коментарі">◯</button>
+        <button onClick={onOpenPost} aria-label="Поділитися">⌑</button>
+        <button className={`insta-bookmark ${saved ? "is-saved" : ""}`} onClick={onToggleSave} aria-label={saved ? "Прибрати зі збереженого" : "Зберегти"}>{saved ? "▣" : "▱"}</button>
+      </div>
+      <div className="insta-post-meta">
+        <strong>{likes.toLocaleString("uk-UA")} вподобань</strong>
+        <p><strong>{profile.username}</strong>{post.caption ? ` ${post.caption}` : <span className="insta-no-caption"> Підпис ще не додано</span>}</p>
+        {commentsCount > 0 && <button className="insta-view-comments" onClick={onOpenPost}>Переглянути всі коментарі ({commentsCount})</button>}
+        {post.date && <time>{post.date}</time>}
+      </div>
+    </article>
+  )
+}
+
+function PostDetail({ profile, post, liked, saved, comments, commentDraft, onCommentDraft, onClose, onToggleLike, onToggleSave, onAddComment, onOpenProfile }: {
+  profile: InstagremProfile
+  post: InstagremPost
+  liked: boolean
+  saved: boolean
+  comments: InstagremComment[]
+  commentDraft: string
+  onCommentDraft: (value: string) => void
+  onClose: () => void
+  onToggleLike: () => void
+  onToggleSave: () => void
+  onAddComment: () => void
+  onOpenProfile: () => void
+}) {
+  const likes = post.likesCount + (liked ? 1 : 0)
+  const likedProfiles = post.likedBy.map((id) => profiles.find((item) => item.id === id)).filter((item): item is InstagremProfile => Boolean(item))
+  return (
+    <div className="insta-post-detail-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) onClose() }}>
+      <section className="insta-post-detail" role="dialog" aria-modal="true" aria-label="Публікація">
+        <button className="insta-detail-close" onClick={onClose} aria-label="Закрити">×</button>
+        <div className="insta-detail-photo"><img src={post.image} alt={post.caption || post.fileName} /></div>
+        <div className="insta-detail-content">
+          <header className="insta-detail-author">
+            <button onClick={onOpenProfile}><Avatar profile={profile} /><span><strong>{profile.username}</strong><small>{profile.fullName}</small></span></button>
+            <span>•••</span>
+          </header>
+          <div className="insta-detail-scroll">
+            <div className="insta-detail-caption"><Avatar profile={profile} /><div><strong>{profile.username}</strong> {post.caption || <span className="insta-no-caption">Підпис ще не додано</span>}{post.date && <time>{post.date}</time>}</div></div>
+            {post.location && <div className="insta-detail-location">⌖ <span>{post.location}</span></div>}
+            {comments.map((comment) => {
+              const author = profiles.find((item) => item.id === comment.authorId)
+              return (
+                <div className="insta-comment" key={comment.id}>
+                  {author ? <Avatar profile={author} /> : <span className="insta-player-avatar">Д</span>}
+                  <div><strong>{author?.username ?? "detective"}</strong> {comment.text}{comment.date && <time>{comment.date}</time>}</div>
+                </div>
+              )
+            })}
+            {!comments.length && <p className="insta-no-comments">Коментарів поки немає.</p>}
+          </div>
+          <div className="insta-detail-footer">
+            <div className="insta-post-actions">
+              <button className={liked ? "is-liked" : ""} onClick={onToggleLike} aria-label={liked ? "Прибрати вподобайку" : "Вподобати"}>{liked ? "♥" : "♡"}</button>
+              <button aria-label="Коментарі">◯</button>
+              <button aria-label="Поділитися">⌑</button>
+              <button className={`insta-bookmark ${saved ? "is-saved" : ""}`} onClick={onToggleSave} aria-label={saved ? "Прибрати зі збереженого" : "Зберегти"}>{saved ? "▣" : "▱"}</button>
+            </div>
+            <strong className="insta-detail-likes">{likes.toLocaleString("uk-UA")} вподобань</strong>
+            {likedProfiles.length > 0 && <p className="insta-liked-by">Вподобали: {likedProfiles.map((item) => item.username).join(", ")}</p>}
+            {post.date && <time>{post.date}</time>}
+            <form className="insta-comment-form" onSubmit={(event) => { event.preventDefault(); onAddComment() }}>
+              <input value={commentDraft} onChange={(event) => onCommentDraft(event.target.value)} placeholder="Додати коментар..." aria-label="Додати коментар" />
+              <button type="submit" disabled={!commentDraft.trim()}>Опублікувати</button>
+            </form>
+            <p className="insta-session-note">Коментар гравця зберігається лише до закриття цієї сесії.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  )
+}
+
+function ProfileView({ profile, onOpenRelationships, onOpenPost }: {
+  profile: InstagremProfile
   onOpenRelationships: (tab: RelationshipTab) => void
+  onOpenPost: (profileId: string, postId: string) => void
 }) {
   const relations = relationshipDatabase[profile.id] ?? { followers: [], following: [] }
   const isPrivate = !profile.isPublic
@@ -166,7 +327,12 @@ function ProfileView({ profile, onOpenProfile, onOpenRelationships }: {
         <>
           <div className="insta-profile-tabs"><span>▦</span> ПУБЛІКАЦІЇ</div>
           <div className="insta-post-grid">
-            {profile.posts.map((post) => <button key={post.id} onClick={() => onOpenProfile(profile.id)}><img src={post.image} alt={post.caption} /><span>♡</span></button>)}
+            {profile.posts.map((post) => (
+              <button key={post.id} onClick={() => onOpenPost(profile.id, post.id)}>
+                <img src={post.image} alt={post.caption || post.fileName} />
+                <span>♡ {post.likesCount}　◯ {post.comments.length}</span>
+              </button>
+            ))}
           </div>
         </>
       )}
