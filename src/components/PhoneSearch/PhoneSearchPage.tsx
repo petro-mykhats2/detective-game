@@ -6,11 +6,11 @@ type PhoneRecord = {
   id: string
   phone: { number: string; normalized: string; country: string; operator: string }
   identity: { fullName: string | null; aliases: string[]; category: string }
-  callerId: { service: string; name: string; source: string; dateAdded?: string }[]
+  callerId: (string | { service: string; name: string; source: string; dateAdded?: string })[]
   socialProfiles: { platform: string; icon: string; username: string; url: string; verification: string; status?: string; dateFound?: string }[]
   marketplace: { platform: string; title: string; url: string; dateFound: string; verification: string }[]
   business: { isBusiness: boolean; companyName: string | null; website: string | null; publicAddress: string | null }
-  notes: { id: string; type: string; text: string }[]
+  notes: (string | { id: string; type: string; text: string })[]
   sources: { type: string; name: string; description: string; url: string | null; dateAdded?: string }[]
 }
 
@@ -182,7 +182,13 @@ export default function PhoneSearchPage({ onClose }: { onClose: () => void }) {
                       <h3>КОНТАКТНІ ПОЗНАЧКИ</h3>
                       <div className="phone-record__caller-list">
                         {record.callerId.map((item, index) => (
-                          <div key={`${item.service}-${index}`}><span>{item.service}</span><strong>{item.name}</strong></div>
+                          <div key={typeof item === "string" ? `${item}-${index}` : `${item.service}-${item.name}-${index}`}>
+                            {typeof item === "string" ? (
+                              <strong>{item}</strong>
+                            ) : (
+                              <><span>{item.service}</span><strong>{item.name}</strong></>
+                            )}
+                          </div>
                         ))}
                       </div>
                     </section>
@@ -229,7 +235,11 @@ export default function PhoneSearchPage({ onClose }: { onClose: () => void }) {
                     <section className="phone-record__section">
                       <h3>ДОДАТКОВІ ВІДОМОСТІ</h3>
                       <ul className="phone-record__notes">
-                        {record.notes.map((note) => <li key={note.id}>{note.text}</li>)}
+                        {record.notes.map((note, index) => (
+                          <li key={typeof note === "string" ? `${note}-${index}` : note.id}>
+                            {typeof note === "string" ? note : note.text}
+                          </li>
+                        ))}
                       </ul>
                     </section>
                   )}
