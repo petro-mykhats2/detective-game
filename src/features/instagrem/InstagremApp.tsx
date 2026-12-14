@@ -50,7 +50,7 @@ export default function InstagremApp({ onClose }: Props) {
   const [savedPosts, setSavedPosts] = useState<Record<string, boolean>>({})
   const [sessionComments, setSessionComments] = useState<Record<string, InstagremComment[]>>({})
   const [commentDraft, setCommentDraft] = useState("")
-  const [darkMode, setDarkMode] = useState(false)
+  const [darkMode, setDarkMode] = useState(true)
 
   const activeProfile = profiles.find((profile) => profile.id === activeProfileId) ?? null
   const filteredDiscoverable = useMemo(() => discoverableProfiles.filter((profile) =>
@@ -343,7 +343,7 @@ function ProfileView({ profile, onOpenRelationships, onOpenPost }: {
       <header className="insta-profile-header">
         <Avatar profile={profile} size="large" />
         <div className="insta-profile-details">
-          <div className="insta-profile-title"><h1>{profile.username}</h1><span className={isPrivate ? "insta-private-label" : "insta-public-label"}>{isPrivate ? "Приватний акаунт" : "Відкритий акаунт"}</span></div>
+          <div className="insta-profile-title"><h1>{profile.username}</h1><span className={isPrivate ? "insta-private-label" : "insta-public-label"}>{isPrivate ? "Приватний акаунт" : "Відкритий акаунт"}</span><button className="insta-follow-button" type="button" aria-label="Підписатися (демо)">Підписатися</button></div>
           <div className="insta-profile-stats">
             <span><strong>{profile.posts.length}</strong> дописів</span>
             <button onClick={() => onOpenRelationships("followers")}><strong>{relations.followers.length}</strong> читачі</button>
