@@ -219,3 +219,9 @@
 .insta-shell.theme-dark .insta-post-actions button.is-saved{color:var(--ig-text)}
 .insta-shell.theme-dark .insta-post-location svg,.insta-shell.theme-dark .insta-detail-location svg{color:#e58aa0}
 @media(max-width:520px){.insta-wordmark{gap:7px;font-size:32px}.insta-brand-mark{width:27px;height:27px}.insta-post-actions{gap:13px}.insta-post-actions button{width:25px;height:27px}.insta-post-actions button svg{width:22px;height:22px}}
+
+.insta-comment-avatar-button{flex:none;padding:0;border:0;border-radius:50%;background:none;cursor:pointer}
+.insta-comment-avatar-button .insta-avatar{display:block}
+.insta-comment-username{display:inline;padding:0;border:0;background:none;color:var(--ig-text);font:700 12px inherit;cursor:pointer}
+.insta-comment-username:hover{text-decoration:underline}
+.insta-shell.theme-dark .insta-comment-username{color:var(--ig-text)}
