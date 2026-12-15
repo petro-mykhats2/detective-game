@@ -21,6 +21,24 @@ type PostMetadata = {
 }
 
 export const postMetadata: Record<string, PostMetadata> = {
+  // Коментарі PHONE-010 додають Дмитра до обговорень автомобільної тематики.
+  // authorId посилається на телефонну базу: натискання на нік/аватар відкриє його публічний профіль.
+  "razborka_oleg/post-01.svg": {
+    comments: [{
+      id: "dima-malyshev-razborka-01",
+      authorId: "PHONE-010",
+      text: "Дякую, якраз шукав таку деталь. Напишу вам окремо щодо наявності.",
+      date: "12 липня",
+    }],
+  },
+  "oleg_kov96/post-01.svg": {
+    comments: [{
+      id: "dima-malyshev-oleg-01",
+      authorId: "PHONE-010",
+      text: "Після вихідних заїду, треба буде дещо перевірити по машині.",
+      date: "14 липня",
+    }],
+  },
   "helen_k91/post-03.png": {
     caption:
       "Найкращі вихідні — коли поруч коханий і тиша природи 🌿☀️ Просто вдячна за кожну нашу спільну мить ❤️✨",
