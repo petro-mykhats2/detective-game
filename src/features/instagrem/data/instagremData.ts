@@ -15,7 +15,7 @@ type PhoneRecord = {
 const records = (phoneDatabase as { records: PhoneRecord[] }).records
 
 // Список семи відкритих профілів. Інші GramNet-акаунти існують, але приватні.
-export const PUBLIC_PROFILE_IDS = ["PHONE-001","PHONE-002","PHONE-003","PHONE-005","PHONE-006","PHONE-008","PHONE-025"] as const
+export const PUBLIC_PROFILE_IDS = ["PHONE-001","PHONE-002","PHONE-003","PHONE-005","PHONE-006","PHONE-008","PHONE-010","PHONE-025"] as const
 
 export type InstagremComment = {
   id: string
@@ -69,7 +69,14 @@ const profileNotes: Record<string, string> = {
   "PHONE-005": "Родина • дім • маленькі радощі",
   "PHONE-006": "Риболовля та відпочинок",
   "PHONE-008": "Автомобілі та запчастини",
+  // PHONE-010 — відкритий ігровий профіль Дмитра Малишева; фото профілю задається окремо нижче.
+  "PHONE-010": "Автомобілі • власна справа • Дністровськ",
   "PHONE-025": "Моменти, які хочеться залишити собі",
+}
+
+// Для акаунтів без власних публікацій можна задати окремий аватар. Це не створює фальшивих дописів.
+const profileAvatars: Record<string, string> = {
+  "PHONE-010": "/instagrem/avatars/dima-malyshev.svg",
 }
 
 const databaseProfiles: InstagremProfile[] = records.flatMap((record) => {
@@ -100,7 +107,7 @@ const databaseProfiles: InstagremProfile[] = records.flatMap((record) => {
     fullName: record.identity.fullName,
     username,
     isPublic,
-    avatar: posts[0]?.image ?? "/instagrem/default-avatar.svg",
+    avatar: profileAvatars[record.id] ?? posts[0]?.image ?? "/instagrem/default-avatar.svg",
     bio: profileNotes[record.id] ?? "Особистий профіль",
     posts,
   }]
