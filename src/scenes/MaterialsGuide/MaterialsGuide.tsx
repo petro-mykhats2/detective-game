@@ -40,7 +40,8 @@ const documents: DocumentItem[] = [
             text: "На одязі виявлено множинні розриви та плями бурого кольору, схожі на кров.",
             source: "Акт № 102/26 · Розділ II · Зовнішнє дослідження",
             kind: "neutral",
-            explanation: "Це опис стану одягу. Сам по собі він не встановлює умисного позбавлення життя.",
+            explanation:
+              "Це опис стану одягу. Сам по собі він не встановлює умисного позбавлення життя.",
           },
           {
             id: "head-wound",
@@ -49,7 +50,8 @@ const documents: DocumentItem[] = [
             text: "Забійна рана розміром 4 × 1,5 см на тім’яній ділянці.",
             source: "Акт № 102/26 · Розділ II · Тілесні ушкодження",
             kind: "neutral",
-            explanation: "Це важлива частина опису травми, але без висновку про час і механізм її утворення вона ще не дає повної відповіді щодо версії вбивства.",
+            explanation:
+              "Це важлива частина опису травми, але без висновку про час і механізм її утворення вона ще не дає повної відповіді щодо версії вбивства.",
           },
           {
             id: "no-belt-marks",
@@ -58,7 +60,8 @@ const documents: DocumentItem[] = [
             text: "Гематоми від натягу паска безпеки — відсутні.",
             source: "Акт № 102/26 · Розділ II · Тілесні ушкодження",
             kind: "supporting",
-            explanation: "У сукупності з автотехнічним висновком про застібання ременя на вже мертве тіло це підтримує версію інсценування ДТП. Саме тому цей факт є підтверджуючим, а не окремим другим доказом.",
+            explanation:
+              "У сукупності з автотехнічним висновком про застібання ременя на вже мертве тіло це підтримує версію інсценування ДТП. Саме тому цей факт є підтверджуючим, а не окремим другим доказом.",
           },
         ],
       },
@@ -73,7 +76,8 @@ const documents: DocumentItem[] = [
             text: "Вдавлений перелом тім’яної кістки під раною. Масивний субарахноїдальний крововилив.",
             source: "Акт № 102/26 · Розділ III · Череп та головний мозок",
             kind: "neutral",
-            explanation: "Це опис тяжкої травми. Її значення для версії розслідування визначається разом із висновком про прижиттєвий характер і механізм травми.",
+            explanation:
+              "Це опис тяжкої травми. Її значення для версії розслідування визначається разом із висновком про прижиттєвий характер і механізм травми.",
           },
           {
             id: "ribs",
@@ -82,7 +86,8 @@ const documents: DocumentItem[] = [
             text: "Множинні двосторонні переломи ребер 3–8; крововиливи у м’які тканини відсутні.",
             source: "Акт № 102/26 · Розділ III · Грудна клітка",
             kind: "neutral",
-            explanation: "У висновку ці переломи пов’язані з ДТП та визначені як посмертні ушкодження.",
+            explanation:
+              "У висновку ці переломи пов’язані з ДТП та визначені як посмертні ушкодження.",
           },
         ],
       },
@@ -95,9 +100,11 @@ const documents: DocumentItem[] = [
             groupId: "fatal-head-trauma",
             label: "Прижиттєва смертельна травма голови",
             text: "Смертельна черепно-мозкова травма виникла за життя. Ушкодження, пов’язані з падінням автомобіля, мають посмертний характер.",
-            source: "Акт № 102/26 · Розділ V · Медична оцінка та головний висновок",
+            source:
+              "Акт № 102/26 · Розділ V · Медична оцінка та головний висновок",
             kind: "key",
-            explanation: "Це ключова ознака: смертельна травма виникла до падіння автомобіля, тому саме падіння не пояснює причину смерті.",
+            explanation:
+              "Це ключова ознака: смертельна травма виникла до падіння автомобіля, тому саме падіння не пояснює причину смерті.",
           },
           {
             id: "weapon",
@@ -106,16 +113,19 @@ const documents: DocumentItem[] = [
             text: "Смертельна травма тім’яної ділянки — від сильного цілеспрямованого удару тупим твердим предметом.",
             source: "Акт № 102/26 · Розділ V · Механізм утворення травм",
             kind: "key",
-            explanation: "Експерт пов’язує смертельну травму з сильним цілеспрямованим ударом тупим твердим предметом. Це прямо підтримує версію насильницького нападу.",
+            explanation:
+              "Експерт пов’язує смертельну травму з сильним цілеспрямованим ударом тупим твердим предметом. Це прямо підтримує версію насильницького нападу.",
           },
           {
             id: "toxicology",
             groupId: "neutral-toxicology",
             label: "Результат токсикологічного дослідження",
             text: "Етиловий спирт, наркотичні та психотропні речовини не виявлено.",
-            source: "Акт № 102/26 · Розділ IV · Хіміко-токсикологічне дослідження",
+            source:
+              "Акт № 102/26 · Розділ IV · Хіміко-токсикологічне дослідження",
             kind: "neutral",
-            explanation: "Результат важливий для справи, але сам по собі не вказує на умисне вбивство.",
+            explanation:
+              "Результат важливий для справи, але сам по собі не вказує на умисне вбивство.",
           },
         ],
       },
@@ -127,7 +137,7 @@ const documents: DocumentItem[] = [
     sections: [
       {
         id: "body",
-        label: "II. Технічний стан кузова та трасологічний аналіз",
+        label: "I. Технічний стан кузова та трасологічний аналіз",
         facts: [
           {
             id: "forced-push",
@@ -136,25 +146,30 @@ const documents: DocumentItem[] = [
             text: "Слідова картина свідчить про примусове виштовхування транспортного засобу у прірву іншим масивним транспортним засобом.",
             source: "Висновок № 142/26-АВТО · Розділ II · Експертний висновок",
             kind: "key",
-            explanation: "Експерт вказує на зовнішній силовий вплив іншого транспортного засобу, а не на звичайне самостійне падіння.",
+            explanation:
+              "Експерт вказує на зовнішній силовий вплив іншого транспортного засобу, а не на звичайне самостійне падіння.",
           },
           {
             id: "paint",
             groupId: "external-impact",
             label: "Сторонні нашарування лакофарбового покриття",
             text: "У зоні контактного пошкодження виявлено темні чужорідні мікронашарування ЛФП, які відрізняються від штатного білого покриття автомобіля.",
-            source: "Висновок № 142/26-АВТО · Розділ II · Технічний стан кузова",
+            source:
+              "Висновок № 142/26-АВТО · Розділ II · Технічний стан кузова",
             kind: "supporting",
-            explanation: "Стороннє ЛФП у зоні силового контакту підтримує версію контакту з іншим транспортним засобом. Воно належить до тієї самої доказової групи, що й висновок про примусове виштовхування.",
+            explanation:
+              "Стороннє ЛФП у зоні силового контакту підтримує версію контакту з іншим транспортним засобом. Воно належить до тієї самої доказової групи, що й висновок про примусове виштовхування.",
           },
           {
             id: "rear-damage",
             groupId: "rear-damage-description",
             label: "Деформація задньої частини кузова",
             text: "Виявлено деформацію в області заднього бампера та кришки багажного відділення.",
-            source: "Висновок № 142/26-АВТО · Розділ II · Технічний стан кузова",
+            source:
+              "Висновок № 142/26-АВТО · Розділ II · Технічний стан кузова",
             kind: "neutral",
-            explanation: "Окремий опис деформації не встановлює механізм умисного виштовхування. Для цього важливий повний трасологічний висновок.",
+            explanation:
+              "Окремий опис деформації не встановлює механізм умисного виштовхування. Для цього важливий повний трасологічний висновок.",
           },
         ],
       },
@@ -169,7 +184,8 @@ const documents: DocumentItem[] = [
             text: "Фіксатори важеля не мають слідів вибивання передачі під час падіння; це вказує на переведення КПП у нейтральне положення до моменту падіння ТЗ у прірву.",
             source: "Висновок № 142/26-АВТО · Розділ II · Положення важеля КПП",
             kind: "supporting",
-            explanation: "Це підозріла обставина: автомобіль перебував у нейтралі до падіння. Однак сама по собі вона не доводить умисне вбивство, тому є підтверджуючою, а не ключовою ознакою.",
+            explanation:
+              "Це підозріла обставина: автомобіль перебував у нейтралі до падіння. Однак сама по собі вона не доводить умисне вбивство, тому є підтверджуючою, а не ключовою ознакою.",
           },
           {
             id: "belt",
@@ -178,7 +194,8 @@ const documents: DocumentItem[] = [
             text: "Сукупність ознак свідчить про те, що пасок безпеки був застебнутий у замок на вже мертве тіло.",
             source: "Висновок № 142/26-АВТО · Розділ II · Важлива обставина",
             kind: "key",
-            explanation: "Це ключова обставина інсценування: експерт дійшов висновку, що ремінь застебнули вже після смерті водія.",
+            explanation:
+              "Це ключова обставина інсценування: експерт дійшов висновку, що ремінь застебнули вже після смерті водія.",
           },
         ],
       },
@@ -191,9 +208,11 @@ const documents: DocumentItem[] = [
             groupId: "neutral-fingerprints",
             label: "Виявлені сліди папілярних узорів",
             text: "Виявлено сліди рук на ручках пасажирських дверей, панелі приладів, кермі, важелі КПП та ручці водійських дверей. Ідентифікація на цьому етапі не проводилась.",
-            source: "Висновок № 142/26-АВТО · Розділ III · Дактилоскопічні сліди",
+            source:
+              "Висновок № 142/26-АВТО · Розділ III · Дактилоскопічні сліди",
             kind: "neutral",
-            explanation: "Наявність слідів рук без встановлення їх належності не доводить причетність конкретної особи чи умисне вбивство.",
+            explanation:
+              "Наявність слідів рук без встановлення їх належності не доводить причетність конкретної особи чи умисне вбивство.",
           },
           {
             id: "hair",
@@ -202,7 +221,8 @@ const documents: DocumentItem[] = [
             text: "Вилучено коротке темне волосся з підголівника водія та довге світле фарбоване волосся з переднього пасажирського сидіння; об’єкти направлено на ДНК-дослідження.",
             source: "Висновок № 142/26-АВТО · Розділ III · Біологічні об’єкти",
             kind: "neutral",
-            explanation: "Це біологічні об’єкти для подальшого дослідження. Результатів ДНК у цьому документі ще немає.",
+            explanation:
+              "Це біологічні об’єкти для подальшого дослідження. Результатів ДНК у цьому документі ще немає.",
           },
           {
             id: "phone",
@@ -211,7 +231,8 @@ const documents: DocumentItem[] = [
             text: "Зафіксовано та опечатано смартфон, окуляри, гаманець і ключі потерпілого.",
             source: "Висновок № 142/26-АВТО · Розділ III · Особисті речі",
             kind: "neutral",
-            explanation: "Перелік вилучених речей сам по собі не вказує на умисне вбивство.",
+            explanation:
+              "Перелік вилучених речей сам по собі не вказує на умисне вбивство.",
           },
         ],
       },
@@ -250,9 +271,9 @@ function firstUnusedFact(excludedGroupIds: Set<string>) {
 }
 
 function getFact(pick: Pick) {
-  const document = documents.find(item => item.id === pick.documentId)
-  const section = document?.sections.find(item => item.id === pick.sectionId)
-  return section?.facts.find(item => item.id === pick.factId)
+  const document = documents.find((item) => item.id === pick.documentId)
+  const section = document?.sections.find((item) => item.id === pick.sectionId)
+  return section?.facts.find((item) => item.id === pick.factId)
 }
 
 export default function MaterialsGuide({
@@ -275,18 +296,18 @@ export default function MaterialsGuide({
 
   const correctFacts = useMemo(
     () =>
-      picks.filter(pick => {
+      picks.filter((pick) => {
         const fact = getFact(pick)
         return Boolean(
           fact &&
-            pick.answer === "yes" &&
-            fact.kind === "key" &&
-            !picks.some(
-              other =>
-                other !== pick &&
-                other.answer === "yes" &&
-                getFact(other)?.groupId === fact.groupId,
-            ),
+          pick.answer === "yes" &&
+          fact.kind === "key" &&
+          !picks.some(
+            (other) =>
+              other !== pick &&
+              other.answer === "yes" &&
+              getFact(other)?.groupId === fact.groupId,
+          ),
         )
       }),
     [picks],
@@ -294,11 +315,11 @@ export default function MaterialsGuide({
 
   const score = correctFacts.length
   const usedGroupIds = new Set(
-    picks.map(pick => getFact(pick)?.groupId).filter(Boolean) as string[],
+    picks.map((pick) => getFact(pick)?.groupId).filter(Boolean) as string[],
   )
 
   function updatePick(index: number, patch: Partial<Pick>) {
-    setPicks(current =>
+    setPicks((current) =>
       current.map((pick, itemIndex) =>
         itemIndex === index
           ? {
@@ -307,7 +328,7 @@ export default function MaterialsGuide({
               answer:
                 patch.documentId || patch.sectionId || patch.factId
                   ? ""
-                  : patch.answer ?? pick.answer,
+                  : (patch.answer ?? pick.answer),
             }
           : pick,
       ),
@@ -315,12 +336,15 @@ export default function MaterialsGuide({
   }
 
   function changeDocument(index: number, documentId: string) {
-    const document = documents.find(item => item.id === documentId) ?? documents[0]
+    const document =
+      documents.find((item) => item.id === documentId) ?? documents[0]
     const section = document.sections[0]
     const firstAvailable =
-      section.facts.find(fact => {
+      section.facts.find((fact) => {
         const selected = getFact(picks[index])
-        return fact.groupId === selected?.groupId || !usedGroupIds.has(fact.groupId)
+        return (
+          fact.groupId === selected?.groupId || !usedGroupIds.has(fact.groupId)
+        )
       }) ?? section.facts[0]
 
     updatePick(index, {
@@ -333,12 +357,15 @@ export default function MaterialsGuide({
 
   function changeSection(index: number, sectionId: string) {
     const pick = picks[index]
-    const document = documents.find(item => item.id === pick.documentId) ?? documents[0]
-    const section = document.sections.find(item => item.id === sectionId) ?? document.sections[0]
+    const document =
+      documents.find((item) => item.id === pick.documentId) ?? documents[0]
+    const section =
+      document.sections.find((item) => item.id === sectionId) ??
+      document.sections[0]
     const currentFact = getFact(pick)
     const fact =
-      section.facts.find(item => item.groupId === currentFact?.groupId) ??
-      section.facts.find(item => !usedGroupIds.has(item.groupId)) ??
+      section.facts.find((item) => item.groupId === currentFact?.groupId) ??
+      section.facts.find((item) => !usedGroupIds.has(item.groupId)) ??
       section.facts[0]
 
     updatePick(index, {
@@ -350,10 +377,19 @@ export default function MaterialsGuide({
 
   function addPick() {
     const next = firstUnusedFact(usedGroupIds)
-    if (usedGroupIds.size >= new Set(documents.flatMap(document => document.sections.flatMap(section => section.facts.map(fact => fact.groupId)))).size) {
+    if (
+      usedGroupIds.size >=
+      new Set(
+        documents.flatMap((document) =>
+          document.sections.flatMap((section) =>
+            section.facts.map((fact) => fact.groupId),
+          ),
+        ),
+      ).size
+    ) {
       return
     }
-    setPicks(current => [...current, next])
+    setPicks((current) => [...current, next])
   }
 
   function submitFacts() {
@@ -366,35 +402,43 @@ export default function MaterialsGuide({
         <style>{styles}</style>
         <div className="mg-wrap">
           <div className="mg-top">
-            <span><i /> СПРАВА № 12026170010000456 · ПОПЕРЕДНІЙ ЗВІТ</span>
-            <button className="mg-back" onClick={onBack}>← НАЗАД</button>
+            <span>
+              <i /> СПРАВА № 12026170010000456 · ПОПЕРЕДНІЙ ЗВІТ
+            </span>
+            <button className="mg-back" onClick={onBack}>
+              ← НАЗАД
+            </button>
           </div>
           <section className="mg-panel">
             <div className="mg-kicker">ДОПОВІДЬ НАЧАЛЬНИКУ</div>
             <h1 className="mg-title">Факти подано</h1>
             <p className="mg-lead">
-              Ви відібрали {score} ключові ознаки, які можна обґрунтовано доповісти начальнику.
-              Підтверджуючі обставини залишаються частиною сукупності матеріалів, але не дають
-              окремого бала за той самий доказовий комплекс.
+              Ви відібрали {score} ключові ознаки, які можна обґрунтовано
+              доповісти начальнику. Підтверджуючі обставини залишаються частиною
+              сукупності матеріалів, але не дають окремого бала за той самий
+              доказовий комплекс.
             </p>
             {correctFacts.map((pick, index) => {
               const fact = getFact(pick)
               if (!fact) return null
               return (
                 <div className="mg-report" key={fact.groupId}>
-                  <strong>{index + 1}. {fact.label}</strong>
+                  <strong>
+                    {index + 1}. {fact.label}
+                  </strong>
                   <p>{fact.text}</p>
                   <div className="mg-source">{fact.source}</div>
                 </div>
               )
             })}
             <div className="mg-success">
-              Начальнику передано не припущення про винну особу, а конкретні обставини,
-              які потребують подальшої перевірки.
+              Начальнику передано не припущення про винну особу, а конкретні
+              обставини, які потребують подальшої перевірки.
             </div>
             <div className="mg-actions">
-              <button className="mg-primary" onClick={onContinue}>ПЕРЕЙТИ ДО НАСТУПНОГО ЕТАПУ →</button>
-              
+              <button className="mg-primary" onClick={onContinue}>
+                ПЕРЕЙТИ ДО НАСТУПНОГО ЕТАПУ →
+              </button>
             </div>
           </section>
         </div>
@@ -407,50 +451,95 @@ export default function MaterialsGuide({
       <style>{styles}</style>
       <div className="mg-wrap">
         <div className="mg-top">
-          <span><i /> ЦИФРОВИЙ СУПРОВІД · СПРАВА № 12026170010000456</span>
-          <button className="mg-back" onClick={onBack}>← НАЗАД ДО БРИФІНГУ</button>
+          <span>
+            <i /> ЦИФРОВИЙ СУПРОВІД · СПРАВА № 12026170010000456
+          </span>
+          <button className="mg-back" onClick={onBack}>
+            ← НАЗАД ДО БРИФІНГУ
+          </button>
         </div>
-
         <div className="mg-kicker">АНАЛІТИЧНЕ ЗАВДАННЯ · ЕТАП 03</div>
         <h1 className="mg-title">Знайдіть ознаки умисного вбивства</h1>
         <p className="mg-lead">
-          У паперових матеріалах є ключові ознаки, підтверджуючі обставини та нейтральні відомості.
-          Оберіть конкретний фрагмент, уважно прочитайте його і визначте, чи дає він підстави
-          перевірити версію умисного вбивства.
+          У паперових матеріалах є ключові ознаки, підтверджуючі обставини та
+          нейтральні відомості. Оберіть конкретний фрагмент, уважно прочитайте
+          його і визначте, чи дає він підстави перевірити версію умисного
+          вбивства.
         </p>
-
-        <div className="mg-score">Правильно знайдено: {score} · 1 бал за ключову ознаку</div>\n        <p className="mg-reminder">Знайдіть щонайменше 2 ключові факти. У матеріалах є й інші важливі обставини — уважно перевіряйте їх, але не зараховуйте двічі той самий доказовий комплекс.</p>
-
+        <div className="mg-score">
+          Правильно знайдено: {score} · 1 бал за ключову ознаку
+        </div>
+        \n{" "}
+        <p className="mg-reminder">
+          Знайдіть щонайменше 2 ключові факти. У матеріалах є й інші важливі
+          обставини — уважно перевіряйте їх, але не зараховуйте двічі той самий
+          доказовий комплекс.
+        </p>
         {picks.map((pick, index) => {
-          const document = documents.find(item => item.id === pick.documentId) ?? documents[0]
-          const section = document.sections.find(item => item.id === pick.sectionId) ?? document.sections[0]
-          const fact = section.facts.find(item => item.id === pick.factId) ?? section.facts[0]
+          const document =
+            documents.find((item) => item.id === pick.documentId) ??
+            documents[0]
+          const section =
+            document.sections.find((item) => item.id === pick.sectionId) ??
+            document.sections[0]
+          const fact =
+            section.facts.find((item) => item.id === pick.factId) ??
+            section.facts[0]
           const duplicate = picks.some(
             (other, otherIndex) =>
               otherIndex !== index && getFact(other)?.groupId === fact.groupId,
           )
-          const isCorrect = pick.answer === "yes" && fact.kind === "key" && !duplicate
+          const isCorrect =
+            pick.answer === "yes" && fact.kind === "key" && !duplicate
 
           return (
             <section className="mg-panel" key={index}>
-              <div className="mg-kicker">ФАКТ ДЛЯ ПЕРЕВІРКИ · {String(index + 1).padStart(2, "0")}</div>
+              <div className="mg-kicker">
+                ФАКТ ДЛЯ ПЕРЕВІРКИ · {String(index + 1).padStart(2, "0")}
+              </div>
               <div className="mg-grid">
                 <div className="mg-field">
                   <label>01 / ДОКУМЕНТ</label>
-                  <select value={pick.documentId} disabled={isCorrect} onChange={event => changeDocument(index, event.target.value)}>
-                    {documents.map(item => <option value={item.id} key={item.id}>{item.title}</option>)}
+                  <select
+                    value={pick.documentId}
+                    disabled={isCorrect}
+                    onChange={(event) =>
+                      changeDocument(index, event.target.value)
+                    }
+                  >
+                    {documents.map((item) => (
+                      <option value={item.id} key={item.id}>
+                        {item.title}
+                      </option>
+                    ))}
                   </select>
                 </div>
                 <div className="mg-field">
                   <label>02 / РОЗДІЛ</label>
-                  <select value={pick.sectionId} disabled={isCorrect} onChange={event => changeSection(index, event.target.value)}>
-                    {document.sections.map(item => <option value={item.id} key={item.id}>{item.label}</option>)}
+                  <select
+                    value={pick.sectionId}
+                    disabled={isCorrect}
+                    onChange={(event) =>
+                      changeSection(index, event.target.value)
+                    }
+                  >
+                    {document.sections.map((item) => (
+                      <option value={item.id} key={item.id}>
+                        {item.label}
+                      </option>
+                    ))}
                   </select>
                 </div>
                 <div className="mg-field">
                   <label>03 / ФРАГМЕНТ</label>
-                  <select value={pick.factId} disabled={isCorrect} onChange={event => updatePick(index, { factId: event.target.value })}>
-                    {section.facts.map(item => (
+                  <select
+                    value={pick.factId}
+                    disabled={isCorrect}
+                    onChange={(event) =>
+                      updatePick(index, { factId: event.target.value })
+                    }
+                  >
+                    {section.facts.map((item) => (
                       <option
                         value={item.id}
                         key={item.id}
@@ -474,22 +563,40 @@ export default function MaterialsGuide({
 
               {duplicate && (
                 <div className="mg-feedback bad">
-                  Ця обставина вже використана в іншому блоці. Оберіть інший доказовий комплекс.
+                  Ця обставина вже використана в іншому блоці. Оберіть інший
+                  доказовий комплекс.
                 </div>
               )}
 
               {!isCorrect && (
                 <div className="mg-question-area">
-                  <h2 className="mg-question">Чи вказує цей факт на можливе умисне вбивство?</h2>
+                  <h2 className="mg-question">
+                    Чи вказує цей факт на можливе умисне вбивство?
+                  </h2>
                   <div className="mg-answer">
-                    <button className={pick.answer === "yes" ? "selected" : ""} onClick={() => { playTransitionSound(); updatePick(index, { answer: "yes" }) }}>ТАК</button>
-                    <button className={pick.answer === "no" ? "selected" : ""} onClick={() => updatePick(index, { answer: "no" })}>НІ</button>
+                    <button
+                      className={pick.answer === "yes" ? "selected" : ""}
+                      onClick={() => {
+                        playTransitionSound()
+                        updatePick(index, { answer: "yes" })
+                      }}
+                    >
+                      ТАК
+                    </button>
+                    <button
+                      className={pick.answer === "no" ? "selected" : ""}
+                      onClick={() => updatePick(index, { answer: "no" })}
+                    >
+                      НІ
+                    </button>
                   </div>
                 </div>
               )}
 
               {pick.answer && (
-                <div className={`mg-feedback ${isCorrect ? "good" : "bad"} mg-feedback-enter`}>
+                <div
+                  className={`mg-feedback ${isCorrect ? "good" : "bad"} mg-feedback-enter`}
+                >
                   {isCorrect ? "Вірно. " : "Відповідь не зарахована. "}
                   {fact.explanation}
                   {isCorrect && " Вам нараховано 1 бал."}
@@ -498,19 +605,30 @@ export default function MaterialsGuide({
             </section>
           )
         })}
-
-        <div className={`mg-actions ${score >= 2 ? "mg-submit-actions-enter" : ""}`}>
-          {score >= 1 && <button className="mg-secondary" onClick={addPick}>＋ ДОДАТИ ЩЕ ФАКТИ</button>}
+        <div
+          className={`mg-actions ${score >= 2 ? "mg-submit-actions-enter" : ""}`}
+        >
+          {score >= 1 && (
+            <button className="mg-secondary" onClick={addPick}>
+              ＋ ДОДАТИ ЩЕ ФАКТИ
+            </button>
+          )}
           {score >= 2 && (
-            <button className="mg-primary mg-submit-button" onClick={() => { playTransitionSound(); submitFacts() }}>
+            <button
+              className="mg-primary mg-submit-button"
+              onClick={() => {
+                playTransitionSound()
+                submitFacts()
+              }}
+            >
               ПОДАТИ ФАКТИ НАЧАЛЬНИКУ →
             </button>
           )}
         </div>
-
         <p className="mg-muted">
-          Повторно використати той самий доказовий комплекс не можна. Підтверджуючі та нейтральні
-          відомості допомагають відрізняти сильну ознаку від просто підозрілої деталі.
+          Повторно використати той самий доказовий комплекс не можна.
+          Підтверджуючі та нейтральні відомості допомагають відрізняти сильну
+          ознаку від просто підозрілої деталі.
         </p>
       </div>
     </main>

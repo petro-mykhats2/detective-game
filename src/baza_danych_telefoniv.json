@@ -1,0 +1,2907 @@
+{
+  "version": 3,
+  "records": [
+    {
+      "id": "PHONE-001",
+      "phone": {
+        "number": "+380901937597",
+        "normalized": "380901937597",
+        "country": "UA",
+        "operator": "Dnicell"
+      },
+      "identity": {
+        "fullName": "Ковальчук Ігор Васильович",
+        "aliases": [
+          "Ігор Водоканал",
+          "Ковальчук інженер",
+          "Ігор Васильович ТК"
+        ],
+        "category": "private"
+      },
+      "callerId": [
+        "Ігор Водоканал",
+        "Ковальчук інженер",
+        "Ігор Васильович ТК"
+      ],
+      "socialProfiles": [
+        {
+          "platform": "TeleChat",
+          "icon": "telegram",
+          "username": "ihorKovalchuk",
+          "url": "/social/telechat/ihorKovalchuk",
+          "sourceUrl": null,
+          "dateFound": "2026-07-10",
+          "verification": "verified",
+          "status": "active"
+        },
+        {
+          "platform": "VibroChat",
+          "icon": "viber",
+          "username": "igor.koval89",
+          "url": "/social/vibrochat/igor.koval89",
+          "sourceUrl": null,
+          "dateFound": "2026-07-10",
+          "verification": "verified",
+          "status": "active"
+        },
+        {
+          "platform": "GramNet",
+          "icon": "instagram",
+          "username": "kovalchuk_ihor",
+          "url": "/social/gramnet/kovalchuk_ihor",
+          "sourceUrl": null,
+          "dateFound": "2026-07-10",
+          "verification": "verified",
+          "status": "active"
+        }
+      ],
+      "marketplace": [],
+      "business": {
+        "isBusiness": false,
+        "companyName": null,
+        "website": null,
+        "publicAddress": null
+      },
+      "notes": [
+        "Працює інженером у комунальному підприємстві.",
+        "Захоплюється риболовлею, заміським відпочинком та автомобілями."
+      ],
+      "sources": [
+        {
+          "type": "game_database",
+          "name": "Довідник абонентів",
+          "description": "Зведена база номерів та мережевих профілів користувачів",
+          "url": null,
+          "dateAdded": "2026-07-12"
+        }
+      ],
+      "createdAt": "2026-07-12",
+      "updatedAt": "2026-07-12"
+    },
+    {
+      "id": "PHONE-002",
+      "phone": {
+        "number": "+380305546474",
+        "normalized": "380305546474",
+        "country": "UA",
+        "operator": "Dnicell"
+      },
+      "identity": {
+        "fullName": "Ковальчук Олена Володимирівна",
+        "aliases": [
+          "Олена Ковальчук Ліцей",
+          "Оленка",
+          "Олена іноземні мови Ліцей 4",
+          "Олена Ковальчук Англійська"
+        ],
+        "category": "private"
+      },
+      "callerId": [
+        "Олена Ковальчук Ліцей",
+        "Оленка",
+        "Олена іноземні мови Ліцей 4",
+        "Олена Ковальчук Англійська"
+      ],
+      "socialProfiles": [
+        {
+          "platform": "VibroChat",
+          "icon": "viber",
+          "username": "olenka_k",
+          "url": "/social/vibrochat/olenka_k",
+          "sourceUrl": null,
+          "dateFound": "2026-07-10",
+          "verification": "verified",
+          "status": "active"
+        },
+        {
+          "platform": "NetBook",
+          "icon": "facebook",
+          "username": "olena.kovalchuk.v",
+          "url": "/social/netbook/olena.kovalchuk.v",
+          "sourceUrl": null,
+          "dateFound": "2026-07-10",
+          "verification": "verified",
+          "status": "active"
+        },
+        {
+          "platform": "GramNet",
+          "icon": "instagram",
+          "username": "helen_k91",
+          "url": "/social/gramnet/helen_k91",
+          "sourceUrl": null,
+          "dateFound": "2026-07-10",
+          "verification": "verified",
+          "status": "active"
+        }
+      ],
+      "marketplace": [],
+      "business": {
+        "isBusiness": false,
+        "companyName": null,
+        "website": null,
+        "publicAddress": null
+      },
+      "notes": [
+        "Викладає іноземні мови у ліцеї.",
+        "На фото профілю — сімейне фото; любить подорожі та книги."
+      ],
+      "sources": [
+        {
+          "type": "game_database",
+          "name": "Довідник абонентів",
+          "description": "Зведена база номерів та мережевих профілів користувачів",
+          "url": null,
+          "dateAdded": "2026-07-12"
+        }
+      ],
+      "createdAt": "2026-07-12",
+      "updatedAt": "2026-07-12"
+    },
+    {
+      "id": "PHONE-003",
+      "phone": {
+        "number": "+380905388885",
+        "normalized": "380905388885",
+        "country": "UA",
+        "operator": "Dnicell"
+      },
+      "identity": {
+        "fullName": "Кравченко Денис Дмитрович",
+        "aliases": [
+          "Денис Охорона Водоканал",
+          "Кравченко охоронець Захарова",
+          "Денис Зарічна",
+          "Деня Охорона Права Рука",
+          "Кравченко"
+        ],
+        "category": "private"
+      },
+      "callerId": [
+        "Денис Охорона Водоканал",
+        "Кравченко охоронець Захарова",
+        "Денис Зарічна",
+        "Деня Охорона Права Рука",
+        "Кравченко"
+      ],
+      "socialProfiles": [
+        {
+          "platform": "TeleChat",
+          "icon": "telegram",
+          "username": "denys_kravchenko86",
+          "url": "/social/telechat/denys_kravchenko86",
+          "sourceUrl": null,
+          "dateFound": "2026-07-10",
+          "verification": "unverified",
+          "status": "private"
+        }
+      ],
+      "marketplace": [],
+      "business": {
+        "isBusiness": false,
+        "companyName": null,
+        "website": null,
+        "publicAddress": null
+      },
+      "notes": [
+        "Начальник охорони КП «Міськводоканал» та особистий охоронець директора.",
+        "Високий рівень приватності профілів у соцмережах."
+      ],
+      "sources": [
+        {
+          "type": "game_database",
+          "name": "Довідник абонентів",
+          "description": "Зведена база номерів та мережевих профілів користувачів",
+          "url": null,
+          "dateAdded": "2026-07-12"
+        }
+      ],
+      "createdAt": "2026-07-12",
+      "updatedAt": "2026-07-12"
+    },
+    {
+      "id": "PHONE-004",
+      "phone": {
+        "number": "+380309956636",
+        "normalized": "380309956636",
+        "country": "UA",
+        "operator": "Dnicell"
+      },
+      "identity": {
+        "fullName": "Захаров Григорій Володимирович",
+        "aliases": [
+          "Захаров Водоканал",
+          "Григорій Володимирович Директор",
+          "Шеф",
+          "Захаров Елітна",
+          "Григорій Захаров Водоканал"
+        ],
+        "category": "private"
+      },
+      "callerId": [
+        "Захаров Водоканал",
+        "Григорій Володимирович Директор",
+        "Шеф",
+        "Захаров Елітна",
+        "Григорій Захаров Водоканал"
+      ],
+      "socialProfiles": [
+        {
+          "platform": "TeleChat",
+          "icon": "telegram",
+          "username": "G_ZAKHAROV",
+          "url": "/social/telechat/G_ZAKHAROV",
+          "sourceUrl": null,
+          "dateFound": "2026-07-10",
+          "verification": "verified",
+          "status": "active"
+        }
+      ],
+      "marketplace": [],
+      "business": {
+        "isBusiness": false,
+        "companyName": null,
+        "website": null,
+        "publicAddress": null
+      },
+      "notes": [
+        "Директор КП «Міськводоканал»; діловий профіль у месенджері."
+      ],
+      "sources": [
+        {
+          "type": "game_database",
+          "name": "Довідник абонентів",
+          "description": "Зведена база номерів та мережевих профілів користувачів",
+          "url": null,
+          "dateAdded": "2026-07-12"
+        }
+      ],
+      "createdAt": "2026-07-12",
+      "updatedAt": "2026-07-12"
+    },
+    {
+      "id": "PHONE-005",
+      "phone": {
+        "number": "+380623342867",
+        "normalized": "380623342867",
+        "country": "UA",
+        "operator": "Dnicell"
+      },
+      "identity": {
+        "fullName": "Світлична Ірина Олексіївна",
+        "aliases": [
+          "Ірина Бухгалтерія Водоканал",
+          "Ірочка Водоканал",
+          "Іра Світлична ЧПК",
+          "Іра дружина Вадима"
+        ],
+        "category": "private"
+      },
+      "callerId": [
+        "Ірина Бухгалтерія Водоканал",
+        "Ірочка Водоканал",
+        "Іра Світлична ЧПК",
+        "Іра дружина Вадима"
+      ],
+      "socialProfiles": [
+        {
+          "platform": "GramNet",
+          "icon": "instagram",
+          "username": "irina.svitlychna",
+          "url": "/social/gramnet/irina.svitlychna",
+          "sourceUrl": null,
+          "dateFound": "2026-07-10",
+          "verification": "verified",
+          "status": "active"
+        },
+        {
+          "platform": "NetBook",
+          "icon": "facebook",
+          "username": "ira.svit.oleks",
+          "url": "/social/netbook/ira.svit.oleks",
+          "sourceUrl": null,
+          "dateFound": "2026-07-10",
+          "verification": "verified",
+          "status": "active"
+        }
+      ],
+      "marketplace": [],
+      "business": {
+        "isBusiness": false,
+        "companyName": null,
+        "website": null,
+        "publicAddress": null
+      },
+      "notes": [
+        "Головний бухгалтер КП «Міськводоканал»; відкритий публічний профіль."
+      ],
+      "sources": [
+        {
+          "type": "game_database",
+          "name": "Довідник абонентів",
+          "description": "Зведена база номерів та мережевих профілів користувачів",
+          "url": null,
+          "dateAdded": "2026-07-12"
+        }
+      ],
+      "createdAt": "2026-07-12",
+      "updatedAt": "2026-07-12"
+    },
+    {
+      "id": "PHONE-006",
+      "phone": {
+        "number": "+380417748584",
+        "normalized": "380417748584",
+        "country": "UA",
+        "operator": "УкрТелеКом-Місто"
+      },
+      "identity": {
+        "fullName": "Світличний Вадим Миколайович",
+        "aliases": [
+          "Вадим Світличний",
+          "Вадим чоловік Ірини"
+        ],
+        "category": "private"
+      },
+      "callerId": [
+        "Вадим Світличний",
+        "Вадим чоловік Ірини"
+      ],
+      "socialProfiles": [
+        {
+          "platform": "VibroChat",
+          "icon": "viber",
+          "username": "vadym.svit88",
+          "url": "/social/vibrochat/vadym.svit88",
+          "sourceUrl": null,
+          "dateFound": "2026-07-10",
+          "verification": "verified",
+          "status": "active"
+        },
+        {
+          "platform": "TeleChat",
+          "icon": "telegram",
+          "username": "vadymsvitlychnyi",
+          "url": "/social/telechat/vadymsvitlychnyi",
+          "sourceUrl": null,
+          "dateFound": "2026-07-10",
+          "verification": "verified",
+          "status": "active"
+        }
+      ],
+      "marketplace": [
+        {
+          "platform": "BazarUA",
+          "username": "vadim_tourist",
+          "url": "/marketplace/bazarua/vadim_tourist",
+          "summary": "Продаж туристичного рюкзака та трекінгових черевиків 45 розміру",
+          "dateFound": "2026-07-10",
+          "status": "active"
+        }
+      ],
+      "business": {
+        "isBusiness": false,
+        "companyName": null,
+        "website": null,
+        "publicAddress": null
+      },
+      "notes": [
+        "Працює на місцевому заводі.",
+        "У підписках — рибальські та туристичні спільноти."
+      ],
+      "sources": [
+        {
+          "type": "game_database",
+          "name": "Довідник абонентів",
+          "description": "Зведена база номерів та мережевих профілів користувачів",
+          "url": null,
+          "dateAdded": "2026-07-12"
+        }
+      ],
+      "createdAt": "2026-07-12",
+      "updatedAt": "2026-07-12"
+    },
+    {
+      "id": "PHONE-007",
+      "phone": {
+        "number": "+380675294811",
+        "normalized": "380675294811",
+        "country": "UA",
+        "operator": "Телестар"
+      },
+      "identity": {
+        "fullName": "Бурий Іван Дмитрович",
+        "aliases": [
+          "Іван",
+          "Бурий",
+          "Ваня",
+          "Ваня Бурий",
+          "Рішала"
+        ],
+        "category": "private"
+      },
+      "callerId": [
+        "Іван Бурий",
+        "Бурий",
+        "Ваня Бурий"
+      ],
+      "socialProfiles": [
+        {
+          "platform": "TeleChat",
+          "icon": "telegram",
+          "username": "ivan.buryi84",
+          "url": "/social/telechat/ivan.buryi84",
+          "sourceUrl": null,
+          "dateFound": "2026-07-10",
+          "verification": "unverified",
+          "status": "private"
+        },
+        {
+          "platform": "VibroChat",
+          "icon": "viber",
+          "username": "ivan.buryi84",
+          "url": "/social/vibrochat/ivan.buryi84",
+          "sourceUrl": null,
+          "dateFound": "2026-07-10",
+          "verification": "unverified",
+          "status": "private"
+        }
+      ],
+      "marketplace": [],
+      "business": {
+        "isBusiness": false,
+        "companyName": null,
+        "website": null,
+        "publicAddress": null
+      },
+      "notes": [
+        "Облікові записи приховані або видалені. Високий рівень цифрової конспірації.",
+        "Зареєстрована адреса: м. Дністровськ, вул. Промислова, буд. 45."
+      ],
+      "sources": [
+        {
+          "type": "game_database",
+          "name": "Довідник абонентів",
+          "description": "Зведена база номерів та мережевих профілів користувачів",
+          "url": null,
+          "dateAdded": "2026-07-12"
+        }
+      ],
+      "createdAt": "2026-07-12",
+      "updatedAt": "2026-07-12"
+    },
+    {
+      "id": "PHONE-008",
+      "phone": {
+        "number": "+380974125896",
+        "normalized": "380974125896",
+        "country": "UA",
+        "operator": "Телестар"
+      },
+      "identity": {
+        "fullName": "Сидоренко Олег Миколайович",
+        "aliases": [
+          "Олег Розборка Бужківка",
+          "Олег Запчастини",
+          "Олег Сидоренко"
+        ],
+        "category": "business"
+      },
+      "callerId": [
+        "Олег Розборка Бужківка",
+        "Олег Запчастини",
+        "Олег Сидоренко"
+      ],
+      "socialProfiles": [
+        {
+          "platform": "VibroChat",
+          "icon": "viber",
+          "username": "oleg.sydorenko78",
+          "url": "/social/vibrochat/oleg.sydorenko78",
+          "sourceUrl": null,
+          "dateFound": "2026-07-10",
+          "verification": "verified",
+          "status": "active"
+        },
+        {
+          "platform": "GramNet",
+          "icon": "instagram",
+          "username": "razborka_oleg",
+          "url": "/social/gramnet/razborka_oleg",
+          "sourceUrl": null,
+          "dateFound": "2026-07-10",
+          "verification": "verified",
+          "status": "active"
+        }
+      ],
+      "marketplace": [
+        {
+          "platform": "BazarUA",
+          "username": "oleg_zapchastyny",
+          "url": "/marketplace/bazarua/oleg_zapchastyny",
+          "summary": "Продаж вживаних автозапчастин (авторозборка с. Бужківка)",
+          "dateFound": "2026-07-10",
+          "status": "active"
+        }
+      ],
+      "business": {
+        "isBusiness": true,
+        "companyName": "Авторозборка Бужківка",
+        "website": null,
+        "publicAddress": "с. Бужківка"
+      },
+      "notes": [
+        "Активний профіль на BazarUA (продаж вживаних автозапчастин) та бізнес-сторінка в GramNet."
+      ],
+      "sources": [
+        {
+          "type": "game_database",
+          "name": "Довідник абонентів",
+          "description": "Зведена база номерів та мережевих профілів користувачів",
+          "url": null,
+          "dateAdded": "2026-07-12"
+        }
+      ],
+      "createdAt": "2026-07-12",
+      "updatedAt": "2026-07-12"
+    },
+    {
+      "id": "PHONE-009",
+      "phone": {
+        "number": "+380662839102",
+        "normalized": "380662839102",
+        "country": "UA",
+        "operator": "Dnicell"
+      },
+      "identity": {
+        "fullName": "Коваленко Петро Іванович",
+        "aliases": [
+          "Петро Ходова",
+          "Майстер Шиномонтаж",
+          "СТО Коваленко"
+        ],
+        "category": "business"
+      },
+      "callerId": [
+        "Петро Ходова",
+        "Майстер Шиномонтаж",
+        "СТО Коваленко"
+      ],
+      "socialProfiles": [
+        {
+          "platform": "VibroChat",
+          "icon": "viber",
+          "username": "petro.kovalenko_sto",
+          "url": "/social/vibrochat/petro.kovalenko_sto",
+          "sourceUrl": null,
+          "dateFound": "2026-07-10",
+          "verification": "verified",
+          "status": "active"
+        },
+        {
+          "platform": "GramNet",
+          "icon": "instagram",
+          "username": "sto_kovalenko_dnistro",
+          "url": "/social/gramnet/sto_kovalenko_dnistro",
+          "sourceUrl": null,
+          "dateFound": "2026-07-10",
+          "verification": "verified",
+          "status": "active"
+        }
+      ],
+      "marketplace": [],
+      "business": {
+        "isBusiness": true,
+        "companyName": "СТО Коваленко",
+        "website": null,
+        "publicAddress": "м. Дністровськ, вул. Будівельників, 18"
+      },
+      "notes": [
+        "Майстер ходової частини та шиномонтажу; у VibroChat відкритий профіль із фото у камуфляжній формі."
+      ],
+      "sources": [
+        {
+          "type": "game_database",
+          "name": "Довідник абонентів",
+          "description": "Зведена база номерів та мережевих профілів користувачів",
+          "url": null,
+          "dateAdded": "2026-07-12"
+        }
+      ],
+      "createdAt": "2026-07-12",
+      "updatedAt": "2026-07-12"
+    },
+    {
+      "id": "PHONE-010",
+      "phone": {
+        "number": "+380678412290",
+        "normalized": "380678412290",
+        "country": "UA",
+        "operator": "Телестар"
+      },
+      "identity": {
+        "fullName": "Малишев Дмитро Олегович",
+        "aliases": [
+          "Дмитро Малишев",
+          "Діма Городище"
+        ],
+        "category": "private"
+      },
+      "callerId": [
+        "Дмитро Малишев",
+        "Діма Городище"
+      ],
+      "socialProfiles": [
+        {
+          "platform": "NetBook",
+          "icon": "facebook",
+          "username": "dmytro.malyshev79",
+          "url": "/social/netbook/dmytro.malyshev79",
+          "sourceUrl": null,
+          "dateFound": "2026-07-10",
+          "verification": "verified",
+          "status": "active"
+        },
+        {
+          "platform": "VibroChat",
+          "icon": "viber",
+          "username": "dima_mal79",
+          "url": "/social/vibrochat/dima_mal79",
+          "sourceUrl": null,
+          "dateFound": "2026-07-10",
+          "verification": "verified",
+          "status": "active"
+        }
+      ],
+      "marketplace": [],
+      "business": {
+        "isBusiness": false,
+        "companyName": null,
+        "website": null,
+        "publicAddress": null
+      },
+      "notes": [
+        "Мешканець с. Городище; нейтральний абонент із вигрузки базової станції."
+      ],
+      "sources": [
+        {
+          "type": "game_database",
+          "name": "Довідник абонентів",
+          "description": "Зведена база номерів та мережевих профілів користувачів",
+          "url": null,
+          "dateAdded": "2026-07-12"
+        }
+      ],
+      "createdAt": "2026-07-12",
+      "updatedAt": "2026-07-12"
+    },
+    {
+      "id": "PHONE-011",
+      "phone": {
+        "number": "+380902081967",
+        "normalized": "380902081967",
+        "country": "UA",
+        "operator": "Dnicell"
+      },
+      "identity": {
+        "fullName": "Невідомо (анонімна передплата)",
+        "aliases": [],
+        "category": "private"
+      },
+      "callerId": [],
+      "socialProfiles": [],
+      "marketplace": [],
+      "business": {
+        "isBusiness": false,
+        "companyName": null,
+        "website": null,
+        "publicAddress": null
+      },
+      "notes": [
+        "Анонімна передплата (власника не встановлено); облікові записи в соцмережах та месенджерах не зареєстровані.",
+        "Для встановлення переміщень та інших SIM-карток у терміналі потрібен окремий запит оператору за IMEI."
+      ],
+      "sources": [
+        {
+          "type": "game_database",
+          "name": "Довідник абонентів",
+          "description": "Зведена база номерів та мережевих профілів користувачів",
+          "url": null,
+          "dateAdded": "2026-07-12"
+        }
+      ],
+      "createdAt": "2026-07-12",
+      "updatedAt": "2026-07-12"
+    },
+    {
+      "id": "PHONE-012",
+      "phone": {
+        "number": "+380679675656",
+        "normalized": "380679675656",
+        "country": "UA",
+        "operator": "Телестар"
+      },
+      "identity": {
+        "fullName": "Кононенко Віктор Олександрович",
+        "aliases": [
+          "Кононенко ДніпроСпецБуд",
+          "Вітьок Асфальт",
+          "Віктор Олександрович Підрядник",
+          "Кононенко Дороги"
+        ],
+        "category": "business"
+      },
+      "callerId": [
+        "Кононенко ДніпроСпецБуд",
+        "Вітьок Асфальт",
+        "Віктор Олександрович Підрядник",
+        "Кононенко Дороги"
+      ],
+      "socialProfiles": [
+        {
+          "platform": "QuickMsg",
+          "icon": "whatsapp",
+          "username": "viktor.kononenko75",
+          "url": "/social/quickmsg/viktor.kononenko75",
+          "sourceUrl": null,
+          "dateFound": "2026-07-10",
+          "verification": "verified",
+          "status": "active"
+        },
+        {
+          "platform": "TeleChat",
+          "icon": "telegram",
+          "username": "vitya_konon",
+          "url": "/social/telechat/vitya_konon",
+          "sourceUrl": null,
+          "dateFound": "2026-07-10",
+          "verification": "verified",
+          "status": "active"
+        },
+        {
+          "platform": "NetBook",
+          "icon": "facebook",
+          "username": "viktor.kononenko.oleks",
+          "url": "/social/netbook/viktor.kononenko.oleks",
+          "sourceUrl": null,
+          "dateFound": "2026-07-10",
+          "verification": "verified",
+          "status": "active"
+        }
+      ],
+      "marketplace": [],
+      "business": {
+        "isBusiness": true,
+        "companyName": "ТОВ «ДніпроСпецБуд»",
+        "website": "/web/dniprospecbud",
+        "publicAddress": null
+      },
+      "notes": [
+        "Керівник будівельно-дорожньої компанії; на аватарі — фото на фоні спецтехніки."
+      ],
+      "sources": [
+        {
+          "type": "game_database",
+          "name": "Довідник абонентів",
+          "description": "Зведена база номерів та мережевих профілів користувачів",
+          "url": null,
+          "dateAdded": "2026-07-12"
+        }
+      ],
+      "createdAt": "2026-07-12",
+      "updatedAt": "2026-07-12"
+    },
+    {
+      "id": "PHONE-013",
+      "phone": {
+        "number": "+380446652247",
+        "normalized": "380446652247",
+        "country": "UA",
+        "operator": "УкрТелеКом-Місто"
+      },
+      "identity": {
+        "fullName": "Бондаренко Марина Олегівна",
+        "aliases": [
+          "Турагентство Дністровськ",
+          "Марина Корал Дністровськ",
+          "Paradise Travel",
+          "Coral Travel гарячі"
+        ],
+        "category": "business"
+      },
+      "callerId": [
+        "Турагентство Дністровськ",
+        "Марина Корал Дністровськ",
+        "Paradise Travel"
+      ],
+      "socialProfiles": [
+        {
+          "platform": "NetBook",
+          "icon": "facebook",
+          "username": "paradise.travel.ua",
+          "url": "/social/netbook/paradise.travel.ua",
+          "sourceUrl": null,
+          "dateFound": "2026-07-10",
+          "verification": "verified",
+          "status": "active"
+        },
+        {
+          "platform": "GramNet",
+          "icon": "instagram",
+          "username": "marina_bond94",
+          "url": "/social/gramnet/marina_bond94",
+          "sourceUrl": null,
+          "dateFound": "2026-07-10",
+          "verification": "verified",
+          "status": "active"
+        }
+      ],
+      "marketplace": [],
+      "business": {
+        "isBusiness": true,
+        "companyName": "ТОВ «Турагентство Парадайз Тревел»",
+        "website": "/web/paradise-travel",
+        "publicAddress": null
+      },
+      "notes": [
+        "Менеджер туристичної агенції; регулярно публікує добірки гарячих турів та фото з морських курортів."
+      ],
+      "sources": [
+        {
+          "type": "game_database",
+          "name": "Довідник абонентів",
+          "description": "Зведена база номерів та мережевих профілів користувачів",
+          "url": null,
+          "dateAdded": "2026-07-12"
+        }
+      ],
+      "createdAt": "2026-07-12",
+      "updatedAt": "2026-07-12"
+    },
+    {
+      "id": "PHONE-014",
+      "phone": {
+        "number": "+380445443844",
+        "normalized": "380445443844",
+        "country": "UA",
+        "operator": "УкрТелеКом-Місто"
+      },
+      "identity": {
+        "fullName": "Драпчук Олексій Ігорович",
+        "aliases": [
+          "Олексій Насоси Київ",
+          "Драпчук Промакватехніка"
+        ],
+        "category": "business"
+      },
+      "callerId": [
+        "Олексій Насоси Київ",
+        "Драпчук Промакватехніка"
+      ],
+      "socialProfiles": [
+        {
+          "platform": "NetBook",
+          "icon": "facebook",
+          "username": "oleksii.drapchuk86",
+          "url": "/social/netbook/oleksii.drapchuk86",
+          "sourceUrl": null,
+          "dateFound": "2026-07-10",
+          "verification": "verified",
+          "status": "active"
+        }
+      ],
+      "marketplace": [],
+      "business": {
+        "isBusiness": true,
+        "companyName": "ТОВ «Промакватехніка»",
+        "website": "/web/promaquatechnika",
+        "publicAddress": null
+      },
+      "notes": [
+        "Менеджер із постачання промислового насосного обладнання."
+      ],
+      "sources": [
+        {
+          "type": "game_database",
+          "name": "Довідник абонентів",
+          "description": "Зведена база номерів та мережевих профілів користувачів",
+          "url": null,
+          "dateAdded": "2026-07-12"
+        }
+      ],
+      "createdAt": "2026-07-12",
+      "updatedAt": "2026-07-12"
+    },
+    {
+      "id": "PHONE-015",
+      "phone": {
+        "number": "+380503928174",
+        "normalized": "380503928174",
+        "country": "UA",
+        "operator": "Астра-Мобіл"
+      },
+      "identity": {
+        "fullName": "Ткаченко Віктор Сергійович",
+        "aliases": [
+          "Вітя Охорона Водоканал",
+          "Напарник",
+          "Віктор Зміна"
+        ],
+        "category": "private"
+      },
+      "callerId": [
+        "Вітя Охорона Водоканал",
+        "Напарник",
+        "Віктор Зміна"
+      ],
+      "socialProfiles": [
+        {
+          "platform": "VibroChat",
+          "icon": "viber",
+          "username": "vitya_tkach71",
+          "url": "/social/vibrochat/vitya_tkach71",
+          "sourceUrl": null,
+          "dateFound": "2026-07-10",
+          "verification": "unverified",
+          "status": "active"
+        },
+        {
+          "platform": "GramNet",
+          "icon": "instagram",
+          "username": "viktor.tkachenko71",
+          "url": "/social/gramnet/viktor.tkachenko71",
+          "sourceUrl": null,
+          "dateFound": "2026-07-10",
+          "verification": "unverified",
+          "status": "active"
+        }
+      ],
+      "marketplace": [],
+      "business": {
+        "isBusiness": false,
+        "companyName": null,
+        "website": null,
+        "publicAddress": null
+      },
+      "notes": [
+        "Охоронець КП «Міськводоканал», напарник Кравченка Д. Д.",
+        "Захоплюється риболовлею на річці та розгадуванням кросвордів на зміні."
+      ],
+      "sources": [
+        {
+          "type": "game_database",
+          "name": "Довідник абонентів",
+          "description": "Зведена база номерів та мережевих профілів користувачів",
+          "url": null,
+          "dateAdded": "2026-07-12"
+        }
+      ],
+      "createdAt": "2026-07-12",
+      "updatedAt": "2026-07-13"
+    },
+    {
+      "id": "PHONE-016",
+      "phone": {
+        "number": "+380674829103",
+        "normalized": "380674829103",
+        "country": "UA",
+        "operator": "Телестар"
+      },
+      "identity": {
+        "fullName": "Фітнес-клуб «Спарта»",
+        "aliases": [
+          "Спарта Рецепція",
+          "Тренажерка Адмін",
+          "Тренажерний зал «Спарта»"
+        ],
+        "category": "business"
+      },
+      "callerId": [
+        "Спарта Рецепція",
+        "Тренажерка Адмін"
+      ],
+      "socialProfiles": [
+        {
+          "platform": "GramNet",
+          "icon": "instagram",
+          "username": "sparta_gym_dnistrovsk",
+          "url": "/social/gramnet/sparta_gym_dnistrovsk",
+          "sourceUrl": null,
+          "dateFound": "2026-07-10",
+          "verification": "verified",
+          "status": "active"
+        }
+      ],
+      "marketplace": [],
+      "business": {
+        "isBusiness": true,
+        "companyName": "Фітнес-клуб «Спарта»",
+        "website": null,
+        "publicAddress": "м. Дністровськ"
+      },
+      "notes": [
+        "Офіційний контактний номер рецепції тренажерного залу «Спарта» у м. Дністровськ."
+      ],
+      "sources": [
+        {
+          "type": "game_database",
+          "name": "Довідник абонентів",
+          "description": "Зведена база номерів та мережевих профілів користувачів",
+          "url": null,
+          "dateAdded": "2026-07-12"
+        }
+      ],
+      "createdAt": "2026-07-12",
+      "updatedAt": "2026-07-12"
+    },
+    {
+      "id": "PHONE-017",
+      "phone": {
+        "number": "+380975839201",
+        "normalized": "380975839201",
+        "country": "UA",
+        "operator": "Телестар"
+      },
+      "identity": {
+        "fullName": "Ткаченко Богдан Олександрович",
+        "aliases": [
+          "Богдан Доставка",
+          "Кур'єр Експрес Дністровськ",
+          "Бодя Посилки"
+        ],
+        "category": "private"
+      },
+      "callerId": [
+        "Богдан Доставка",
+        "Кур'єр Експрес Дністровськ",
+        "Бодя Посилки"
+      ],
+      "socialProfiles": [
+        {
+          "platform": "VibroChat",
+          "icon": "viber",
+          "username": "bohdan.tk98",
+          "url": "/social/vibrochat/bohdan.tk98",
+          "sourceUrl": null,
+          "dateFound": "2026-07-10",
+          "verification": "unverified",
+          "status": "active"
+        },
+        {
+          "platform": "TeleChat",
+          "icon": "telegram",
+          "username": "bodya_t98",
+          "url": "/social/telechat/bodya_t98",
+          "sourceUrl": null,
+          "dateFound": "2026-07-10",
+          "verification": "unverified",
+          "status": "active"
+        }
+      ],
+      "marketplace": [],
+      "business": {
+        "isBusiness": false,
+        "companyName": null,
+        "website": null,
+        "publicAddress": null
+      },
+      "notes": [
+        "Працює кур'єром у міській службі доставки; захоплюється велосипедами та скутерами."
+      ],
+      "sources": [
+        {
+          "type": "game_database",
+          "name": "Довідник абонентів",
+          "description": "Зведена база номерів та мережевих профілів користувачів",
+          "url": null,
+          "dateAdded": "2026-07-12"
+        }
+      ],
+      "createdAt": "2026-07-12",
+      "updatedAt": "2026-07-12"
+    },
+    {
+      "id": "PHONE-018",
+      "phone": {
+        "number": "DniBank",
+        "normalized": "DniBank",
+        "country": "UA",
+        "operator": "Service / Alpha-name"
+      },
+      "identity": {
+        "fullName": "АТ «ДНІСТРОБАНК»",
+        "aliases": [
+          "DniBank",
+          "МФО 305299",
+          "Дністробанк SMS"
+        ],
+        "category": "business"
+      },
+      "callerId": [
+        "DniBank"
+      ],
+      "socialProfiles": [
+        {
+          "platform": "NetBook",
+          "icon": "facebook",
+          "username": "dnistrobank.official",
+          "url": "/social/netbook/dnistrobank.official",
+          "sourceUrl": null,
+          "dateFound": "2026-07-10",
+          "verification": "verified",
+          "status": "active"
+        },
+        {
+          "platform": "GramNet",
+          "icon": "instagram",
+          "username": "dnistrobank_ua",
+          "url": "/social/gramnet/dnistrobank_ua",
+          "sourceUrl": null,
+          "dateFound": "2026-07-10",
+          "verification": "verified",
+          "status": "active"
+        }
+      ],
+      "marketplace": [],
+      "business": {
+        "isBusiness": true,
+        "companyName": "АТ «ДНІСТРОБАНК»",
+        "website": "/web/dnistrobank",
+        "publicAddress": "м. Дністровськ, вул. Центральна, 12"
+      },
+      "notes": [
+        "Офіційна сторінка банку та сервісних сповіщень клієнтів."
+      ],
+      "sources": [
+        {
+          "type": "game_database",
+          "name": "Довідник абонентів",
+          "description": "Зведена база номерів та мережевих профілів користувачів",
+          "url": null,
+          "dateAdded": "2026-07-12"
+        }
+      ],
+      "createdAt": "2026-07-12",
+      "updatedAt": "2026-07-12"
+    },
+    {
+      "id": "PHONE-019",
+      "phone": {
+        "number": "+380507114285",
+        "normalized": "380507114285",
+        "country": "UA",
+        "operator": "Астра-Мобіл"
+      },
+      "identity": {
+        "fullName": "Ковальчук Марія Петрівна",
+        "aliases": [
+          "Мама",
+          "Тьотя Маша Полтава",
+          "Марія Петрівна Ковальчук",
+          "Бабуся Маша"
+        ],
+        "category": "private"
+      },
+      "callerId": [
+        "Мама",
+        "Тьотя Маша Полтава",
+        "Марія Петрівна Ковальчук",
+        "Бабуся Маша"
+      ],
+      "socialProfiles": [
+        {
+          "platform": "VibroChat",
+          "icon": "viber",
+          "username": "mariya.koval61",
+          "url": "/social/vibrochat/mariya.koval61",
+          "sourceUrl": null,
+          "dateFound": "2026-07-10",
+          "verification": "verified",
+          "status": "active"
+        },
+        {
+          "platform": "QuickMsg",
+          "icon": "whatsapp",
+          "username": "masha_petrivna",
+          "url": "/social/quickmsg/masha_petrivna",
+          "sourceUrl": null,
+          "dateFound": "2026-07-10",
+          "verification": "verified",
+          "status": "active"
+        },
+        {
+          "platform": "NetBook",
+          "icon": "facebook",
+          "username": "mariya.kovalchuk.p",
+          "url": "/social/netbook/mariya.kovalchuk.p",
+          "sourceUrl": null,
+          "dateFound": "2026-07-10",
+          "verification": "verified",
+          "status": "active"
+        }
+      ],
+      "marketplace": [],
+      "business": {
+        "isBusiness": false,
+        "companyName": null,
+        "website": null,
+        "publicAddress": null
+      },
+      "notes": [
+        "На аватарі — сімейне фото. Низький рівень мережевої активності, переважно обмінюється листівками у месенджерах."
+      ],
+      "sources": [
+        {
+          "type": "game_database",
+          "name": "Довідник абонентів",
+          "description": "Зведена база номерів та мережевих профілів користувачів",
+          "url": null,
+          "dateAdded": "2026-07-12"
+        }
+      ],
+      "createdAt": "2026-07-12",
+      "updatedAt": "2026-07-12"
+    },
+    {
+      "id": "PHONE-020",
+      "phone": {
+        "number": "+380501239845",
+        "normalized": "380501239845",
+        "country": "UA",
+        "operator": "Астра-Мобіл"
+      },
+      "identity": {
+        "fullName": "Ковальчук Василь Петрович",
+        "aliases": [
+          "Василь Петрович Полтава",
+          "Петрович",
+          "Ковальчук В. П.",
+          "Василь Петрович"
+        ],
+        "category": "private"
+      },
+      "callerId": [
+        "Василь Петрович Полтава",
+        "Петрович",
+        "Ковальчук В. П.",
+        "Василь Петрович"
+      ],
+      "socialProfiles": [
+        {
+          "platform": "VibroChat",
+          "icon": "viber",
+          "username": "vasyl.koval59",
+          "url": "/social/vibrochat/vasyl.koval59",
+          "sourceUrl": null,
+          "dateFound": "2026-07-10",
+          "verification": "verified",
+          "status": "active"
+        }
+      ],
+      "marketplace": [],
+      "business": {
+        "isBusiness": false,
+        "companyName": null,
+        "website": null,
+        "publicAddress": null
+      },
+      "notes": [
+        "Профіль без аватара, статус «на зв'язку». Рідко користується інтернетом."
+      ],
+      "sources": [
+        {
+          "type": "game_database",
+          "name": "Довідник абонентів",
+          "description": "Зведена база номерів та мережевих профілів користувачів",
+          "url": null,
+          "dateAdded": "2026-07-12"
+        }
+      ],
+      "createdAt": "2026-07-12",
+      "updatedAt": "2026-07-12"
+    },
+    {
+      "id": "PHONE-021",
+      "phone": {
+        "number": "+380953184912",
+        "normalized": "380953184912",
+        "country": "UA",
+        "operator": "Астра-Мобіл"
+      },
+      "identity": {
+        "fullName": "Клименко Ганна Іванівна",
+        "aliases": [
+          "Ганна Іванівна Кременчук",
+          "Ганна Клименко",
+          "Бабуся Аня",
+          "Мама"
+        ],
+        "category": "private"
+      },
+      "callerId": [
+        "Ганна Іванівна Кременчук",
+        "Ганна Клименко",
+        "Бабуся Аня",
+        "Мама"
+      ],
+      "socialProfiles": [
+        {
+          "platform": "VibroChat",
+          "icon": "viber",
+          "username": "hanna.klymenko64",
+          "url": "/social/vibrochat/hanna.klymenko64",
+          "sourceUrl": null,
+          "dateFound": "2026-07-10",
+          "verification": "verified",
+          "status": "active"
+        },
+        {
+          "platform": "NetBook",
+          "icon": "facebook",
+          "username": "anya.klymenko.iv",
+          "url": "/social/netbook/anya.klymenko.iv",
+          "sourceUrl": null,
+          "dateFound": "2026-07-10",
+          "verification": "verified",
+          "status": "active"
+        }
+      ],
+      "marketplace": [],
+      "business": {
+        "isBusiness": false,
+        "companyName": null,
+        "website": null,
+        "publicAddress": null
+      },
+      "notes": [
+        "Мешкає у м. Кременчук; мати Ковальчук Олени Володимирівни."
+      ],
+      "sources": [
+        {
+          "type": "game_database",
+          "name": "Довідник абонентів",
+          "description": "Зведена база номерів та мережевих профілів користувачів",
+          "url": null,
+          "dateAdded": "2026-07-12"
+        }
+      ],
+      "createdAt": "2026-07-12",
+      "updatedAt": "2026-07-12"
+    },
+    {
+      "id": "PHONE-022",
+      "phone": {
+        "number": "+380958124376",
+        "normalized": "380958124376",
+        "country": "UA",
+        "operator": "Астра-Мобіл"
+      },
+      "identity": {
+        "fullName": "Ковальчук Роман Васильович",
+        "aliases": [
+          "Рома",
+          "Роман Ковальчук Київ",
+          "Ромчик футбол",
+          "Рома Ковальчук Проектування"
+        ],
+        "category": "private"
+      },
+      "callerId": [
+        "Рома",
+        "Роман Ковальчук Київ",
+        "Ромчик футбол",
+        "Рома Ковальчук Проектування"
+      ],
+      "socialProfiles": [
+        {
+          "platform": "TeleChat",
+          "icon": "telegram",
+          "username": "romchyk_k94",
+          "url": "/social/telechat/romchyk_k94",
+          "sourceUrl": null,
+          "dateFound": "2026-07-10",
+          "verification": "verified",
+          "status": "active"
+        },
+        {
+          "platform": "GramNet",
+          "icon": "instagram",
+          "username": "roman.kovalchuk94",
+          "url": "/social/gramnet/roman.kovalchuk94",
+          "sourceUrl": null,
+          "dateFound": "2026-07-10",
+          "verification": "verified",
+          "status": "active"
+        },
+        {
+          "platform": "NetBook",
+          "icon": "facebook",
+          "username": "roma.kovalchuk.v",
+          "url": "/social/netbook/roma.kovalchuk.v",
+          "sourceUrl": null,
+          "dateFound": "2026-07-10",
+          "verification": "verified",
+          "status": "active"
+        }
+      ],
+      "marketplace": [],
+      "business": {
+        "isBusiness": false,
+        "companyName": null,
+        "website": null,
+        "publicAddress": null
+      },
+      "notes": [
+        "Активний профіль, аватар на фоні футбольного стадіону. Захоплюється футболом та архітектурним проєктуванням."
+      ],
+      "sources": [
+        {
+          "type": "game_database",
+          "name": "Довідник абонентів",
+          "description": "Зведена база номерів та мережевих профілів користувачів",
+          "url": null,
+          "dateAdded": "2026-07-12"
+        }
+      ],
+      "createdAt": "2026-07-12",
+      "updatedAt": "2026-07-12"
+    },
+    {
+      "id": "PHONE-023",
+      "phone": {
+        "number": "+380504938210",
+        "normalized": "380504938210",
+        "country": "UA",
+        "operator": "Астра-Мобіл"
+      },
+      "identity": {
+        "fullName": "Мартинюк Світлана Олегівна",
+        "aliases": [
+          "Света Манікюр",
+          "Світланка Дністровськ",
+          "Світлана Мартинюк"
+        ],
+        "category": "private"
+      },
+      "callerId": [
+        "Света Манікюр",
+        "Світланка Дністровськ",
+        "Світлана Мартинюк"
+      ],
+      "socialProfiles": [
+        {
+          "platform": "GramNet",
+          "icon": "instagram",
+          "username": "sveta_nails_dnipro",
+          "url": "/social/gramnet/sveta_nails_dnipro",
+          "sourceUrl": null,
+          "dateFound": "2026-07-10",
+          "verification": "verified",
+          "status": "active"
+        },
+        {
+          "platform": "VibroChat",
+          "icon": "viber",
+          "username": "svitlana.m82",
+          "url": "/social/vibrochat/svitlana.m82",
+          "sourceUrl": null,
+          "dateFound": "2026-07-10",
+          "verification": "verified",
+          "status": "active"
+        }
+      ],
+      "marketplace": [],
+      "business": {
+        "isBusiness": false,
+        "companyName": null,
+        "website": null,
+        "publicAddress": null
+      },
+      "notes": [
+        "Робочий профіль майстра манікюру (@sveta_nails_dnipro).",
+        "Проживає разом із Кравченком Д. Д. за адресою: м. Дністровськ, вул. Зарічна, буд. 12."
+      ],
+      "sources": [
+        {
+          "type": "game_database",
+          "name": "Довідник абонентів",
+          "description": "Зведена база номерів та мережевих профілів користувачів",
+          "url": null,
+          "dateAdded": "2026-07-12"
+        }
+      ],
+      "createdAt": "2026-07-12",
+      "updatedAt": "2026-07-12"
+    },
+    {
+      "id": "PHONE-024",
+      "phone": {
+        "number": "+380662093847",
+        "normalized": "380662093847",
+        "country": "UA",
+        "operator": "Dnicell"
+      },
+      "identity": {
+        "fullName": "Кравченко Ніна Павлівна",
+        "aliases": [
+          "Мамуля",
+          "Ніна Павлівна",
+          "Кравченко Ніна"
+        ],
+        "category": "private"
+      },
+      "callerId": [
+        "Мамуля",
+        "Ніна Павлівна",
+        "Кравченко Ніна"
+      ],
+      "socialProfiles": [
+        {
+          "platform": "NetBook",
+          "icon": "facebook",
+          "username": "nina.kravchenko60",
+          "url": "/social/netbook/nina.kravchenko60",
+          "sourceUrl": null,
+          "dateFound": "2026-07-10",
+          "verification": "verified",
+          "status": "active"
+        },
+        {
+          "platform": "VibroChat",
+          "icon": "viber",
+          "username": "nina.pavlivna60",
+          "url": "/social/vibrochat/nina.pavlivna60",
+          "sourceUrl": null,
+          "dateFound": "2026-07-10",
+          "verification": "verified",
+          "status": "active"
+        }
+      ],
+      "marketplace": [],
+      "business": {
+        "isBusiness": false,
+        "companyName": null,
+        "website": null,
+        "publicAddress": null
+      },
+      "notes": [
+        "Сімейне фото на фоні приватного будинку. Низький рівень мережевої активності. Проживає у передмісті Дністровська."
+      ],
+      "sources": [
+        {
+          "type": "game_database",
+          "name": "Довідник абонентів",
+          "description": "Зведена база номерів та мережевих профілів користувачів",
+          "url": null,
+          "dateAdded": "2026-07-12"
+        }
+      ],
+      "createdAt": "2026-07-12",
+      "updatedAt": "2026-07-12"
+    },
+    {
+      "id": "PHONE-025",
+      "phone": {
+        "number": "+380937482910",
+        "normalized": "380937482910",
+        "country": "UA",
+        "operator": "Астра-Мобіл"
+      },
+      "identity": {
+        "fullName": "Лисенко Марина Дмитрівна",
+        "aliases": [
+          "Марина Сестра",
+          "Марина Лисенко Київ",
+          "Маринка",
+          "Кравченко Марина Дмитрівна"
+        ],
+        "category": "private"
+      },
+      "callerId": [
+        "Марина Сестра",
+        "Марина Лисенко Київ",
+        "Маринка"
+      ],
+      "socialProfiles": [
+        {
+          "platform": "NetBook",
+          "icon": "facebook",
+          "username": "maryna.lysenko90",
+          "url": "/social/netbook/maryna.lysenko90",
+          "sourceUrl": null,
+          "dateFound": "2026-07-10",
+          "verification": "verified",
+          "status": "active"
+        },
+        {
+          "platform": "GramNet",
+          "icon": "instagram",
+          "username": "marinka_lys",
+          "url": "/social/gramnet/marinka_lys",
+          "sourceUrl": null,
+          "dateFound": "2026-07-10",
+          "verification": "verified",
+          "status": "active"
+        }
+      ],
+      "marketplace": [],
+      "business": {
+        "isBusiness": false,
+        "companyName": null,
+        "website": null,
+        "publicAddress": null
+      },
+      "notes": [
+        "Сестра Кравченка Д. Д.; заміжня, змінила прізвище з Кравченко на Лисенко. Публікує багато особистих і сімейних фото."
+      ],
+      "sources": [
+        {
+          "type": "game_database",
+          "name": "Довідник абонентів",
+          "description": "Зведена база номерів та мережевих профілів користувачів",
+          "url": null,
+          "dateAdded": "2026-07-12"
+        }
+      ],
+      "createdAt": "2026-07-12",
+      "updatedAt": "2026-07-12"
+    },
+    {
+      "id": "PHONE-026",
+      "phone": {
+        "number": "+380693657759",
+        "normalized": "380693657759",
+        "country": "UA",
+        "operator": "Телестар"
+      },
+      "identity": {
+        "fullName": "Горбатюк Олексій Олександрович",
+        "aliases": [
+          "Олексій Горбатюк",
+          "Льоша Автомеханік",
+          "Горбатюк О. О."
+        ],
+        "category": "private"
+      },
+      "callerId": [
+        "Олексій Горбатюк",
+        "Льоша Автомеханік",
+        "Горбатюк О. О."
+      ],
+      "socialProfiles": [
+        {
+          "platform": "VibroChat",
+          "icon": "viber",
+          "username": "alex.horbatiuk82",
+          "url": "/social/vibrochat/alex.horbatiuk82",
+          "sourceUrl": null,
+          "dateFound": "2026-07-10",
+          "verification": "verified",
+          "status": "active"
+        },
+        {
+          "platform": "GramNet",
+          "icon": "instagram",
+          "username": "horbatiuk_oleksii",
+          "url": "/social/gramnet/horbatiuk_oleksii",
+          "sourceUrl": null,
+          "dateFound": "2026-07-10",
+          "verification": "verified",
+          "status": "active"
+        }
+      ],
+      "marketplace": [],
+      "business": {
+        "isBusiness": false,
+        "companyName": null,
+        "website": null,
+        "publicAddress": null
+      },
+      "notes": [
+        "Працює автомеханіком; у вільний час любить виїзди на природу з наметами."
+      ],
+      "sources": [
+        {
+          "type": "game_database",
+          "name": "Довідник абонентів",
+          "description": "Зведена база номерів та мережевих профілів користувачів",
+          "url": null,
+          "dateAdded": "2026-07-12"
+        }
+      ],
+      "createdAt": "2026-07-12",
+      "updatedAt": "2026-07-12"
+    },
+    {
+      "id": "PHONE-027",
+      "phone": {
+        "number": "+380904412890",
+        "normalized": "380904412890",
+        "country": "UA",
+        "operator": "Dnicell"
+      },
+      "identity": {
+        "fullName": "Омелько Петро Іванович",
+        "aliases": [
+          "Петро Іванович сусід",
+          "Омелько ділянка 48",
+          "Петро Зелений Гай"
+        ],
+        "category": "private"
+      },
+      "callerId": [
+        "Петро Іванович сусід",
+        "Омелько ділянка 48",
+        "Петро Зелений Гай"
+      ],
+      "socialProfiles": [
+        {
+          "platform": "VibroChat",
+          "icon": "viber",
+          "username": "petro.omelko57",
+          "url": "/social/vibrochat/petro.omelko57",
+          "sourceUrl": null,
+          "dateFound": "2026-07-10",
+          "verification": "verified",
+          "status": "active"
+        },
+        {
+          "platform": "NetBook",
+          "icon": "facebook",
+          "username": "petro.ivanovych57",
+          "url": "/social/netbook/petro.ivanovych57",
+          "sourceUrl": null,
+          "dateFound": "2026-07-10",
+          "verification": "verified",
+          "status": "active"
+        }
+      ],
+      "marketplace": [],
+      "business": {
+        "isBusiness": false,
+        "companyName": null,
+        "website": null,
+        "publicAddress": null
+      },
+      "notes": [
+        "Власник дачної ділянки у С/Т «Зелений Гай» (ділянка № 48)."
+      ],
+      "sources": [
+        {
+          "type": "game_database",
+          "name": "Довідник абонентів",
+          "description": "Зведена база номерів та мережевих профілів користувачів",
+          "url": null,
+          "dateAdded": "2026-07-12"
+        }
+      ],
+      "createdAt": "2026-07-12",
+      "updatedAt": "2026-07-12"
+    },
+    {
+      "id": "PHONE-028",
+      "phone": {
+        "number": "+380703829144",
+        "normalized": "380703829144",
+        "country": "UA",
+        "operator": "Астра-Мобіл"
+      },
+      "identity": {
+        "fullName": "Малиш Анатолій Петрович",
+        "aliases": [
+          "Анатолій Малиш",
+          "Толік дача 38",
+          "Малиш А. П."
+        ],
+        "category": "private"
+      },
+      "callerId": [
+        "Анатолій Малиш",
+        "Толік дача 38",
+        "Малиш А. П."
+      ],
+      "socialProfiles": [
+        {
+          "platform": "VibroChat",
+          "icon": "viber",
+          "username": "tolik.malysh69",
+          "url": "/social/vibrochat/tolik.malysh69",
+          "sourceUrl": null,
+          "dateFound": "2026-07-10",
+          "verification": "verified",
+          "status": "active"
+        },
+        {
+          "platform": "TeleChat",
+          "icon": "telegram",
+          "username": "anatolii_m69",
+          "url": "/social/telechat/anatolii_m69",
+          "sourceUrl": null,
+          "dateFound": "2026-07-10",
+          "verification": "verified",
+          "status": "active"
+        }
+      ],
+      "marketplace": [],
+      "business": {
+        "isBusiness": false,
+        "companyName": null,
+        "website": null,
+        "publicAddress": null
+      },
+      "notes": [
+        "Підписаний на рибальські та садівничі канали, тримає невелику пасіку."
+      ],
+      "sources": [
+        {
+          "type": "game_database",
+          "name": "Довідник абонентів",
+          "description": "Зведена база номерів та мережевих профілів користувачів",
+          "url": null,
+          "dateAdded": "2026-07-12"
+        }
+      ],
+      "createdAt": "2026-07-12",
+      "updatedAt": "2026-07-12"
+    },
+    {
+      "id": "PHONE-029",
+      "phone": {
+        "number": "+380903091141",
+        "normalized": "380903091141",
+        "country": "UA",
+        "operator": "Dnicell"
+      },
+      "identity": {
+        "fullName": "Шевчук Тамара Іванівна",
+        "aliases": [
+          "Тамара Іванівна",
+          "Шевчук Т. І. поліклініка",
+          "Бабуся Тамара"
+        ],
+        "category": "private"
+      },
+      "callerId": [
+        "Тамара Іванівна",
+        "Шевчук Т. І. поліклініка",
+        "Бабуся Тамара"
+      ],
+      "socialProfiles": [
+        {
+          "platform": "VibroChat",
+          "icon": "viber",
+          "username": "tamara.shevchuk56",
+          "url": "/social/vibrochat/tamara.shevchuk56",
+          "sourceUrl": null,
+          "dateFound": "2026-07-10",
+          "verification": "verified",
+          "status": "active"
+        }
+      ],
+      "marketplace": [],
+      "business": {
+        "isBusiness": false,
+        "companyName": null,
+        "website": null,
+        "publicAddress": null
+      },
+      "notes": [
+        "Працювала медсестрою в поліклініці; користується месенджером для дзвінків онукам."
+      ],
+      "sources": [
+        {
+          "type": "game_database",
+          "name": "Довідник абонентів",
+          "description": "Зведена база номерів та мережевих профілів користувачів",
+          "url": null,
+          "dateAdded": "2026-07-12"
+        }
+      ],
+      "createdAt": "2026-07-12",
+      "updatedAt": "2026-07-12"
+    },
+    {
+      "id": "PHONE-030",
+      "phone": {
+        "number": "+380691588139",
+        "normalized": "380691588139",
+        "country": "UA",
+        "operator": "Телестар"
+      },
+      "identity": {
+        "fullName": "Мельник Олександр Павлович",
+        "aliases": [
+          "Саша Мельник",
+          "Мельник електрик",
+          "Олександр Павлович"
+        ],
+        "category": "private"
+      },
+      "callerId": [
+        "Саша Мельник",
+        "Мельник електрик",
+        "Олександр Павлович"
+      ],
+      "socialProfiles": [
+        {
+          "platform": "VibroChat",
+          "icon": "viber",
+          "username": "sasha.melnyk80",
+          "url": "/social/vibrochat/sasha.melnyk80",
+          "sourceUrl": null,
+          "dateFound": "2026-07-10",
+          "verification": "verified",
+          "status": "active"
+        },
+        {
+          "platform": "TeleChat",
+          "icon": "telegram",
+          "username": "oleksandr_m80",
+          "url": "/social/telechat/oleksandr_m80",
+          "sourceUrl": null,
+          "dateFound": "2026-07-10",
+          "verification": "verified",
+          "status": "active"
+        },
+        {
+          "platform": "GramNet",
+          "icon": "instagram",
+          "username": "melnyk.sashko",
+          "url": "/social/gramnet/melnyk.sashko",
+          "sourceUrl": null,
+          "dateFound": "2026-07-10",
+          "verification": "verified",
+          "status": "active"
+        }
+      ],
+      "marketplace": [
+        {
+          "platform": "BazarUA",
+          "username": "sasha_melnyk80",
+          "url": "/marketplace/bazarua/sasha_melnyk80",
+          "summary": "Електромонтажні роботи у будинках та на дачах, збірка електрощитків",
+          "dateFound": "2026-07-10",
+          "status": "active"
+        }
+      ],
+      "business": {
+        "isBusiness": false,
+        "companyName": null,
+        "website": null,
+        "publicAddress": null
+      },
+      "notes": [
+        "Приватний майстер-електрик, працює по місту та в дачних кооперативах."
+      ],
+      "sources": [
+        {
+          "type": "game_database",
+          "name": "Довідник абонентів",
+          "description": "Зведена база номерів та мережевих профілів користувачів",
+          "url": null,
+          "dateAdded": "2026-07-12"
+        }
+      ],
+      "createdAt": "2026-07-12",
+      "updatedAt": "2026-07-12"
+    },
+    {
+      "id": "PHONE-031",
+      "phone": {
+        "number": "+380707536455",
+        "normalized": "380707536455",
+        "country": "UA",
+        "operator": "Астра-Мобіл"
+      },
+      "identity": {
+        "fullName": "Хома Галина Степанівна",
+        "aliases": [
+          "Галина Степанівна",
+          "Галя Бужківка",
+          "Хома Г. С."
+        ],
+        "category": "private"
+      },
+      "callerId": [
+        "Галина Степанівна",
+        "Галя Бужківка",
+        "Хома Г. С."
+      ],
+      "socialProfiles": [
+        {
+          "platform": "VibroChat",
+          "icon": "viber",
+          "username": "halyna.khoma67",
+          "url": "/social/vibrochat/halyna.khoma67",
+          "sourceUrl": null,
+          "dateFound": "2026-07-10",
+          "verification": "verified",
+          "status": "active"
+        },
+        {
+          "platform": "NetBook",
+          "icon": "facebook",
+          "username": "halyna.khoma.step",
+          "url": "/social/netbook/halyna.khoma.step",
+          "sourceUrl": null,
+          "dateFound": "2026-07-10",
+          "verification": "verified",
+          "status": "active"
+        }
+      ],
+      "marketplace": [],
+      "business": {
+        "isBusiness": false,
+        "companyName": null,
+        "website": null,
+        "publicAddress": null
+      },
+      "notes": [
+        "Мешканка с. Бужківка; веде домашнє господарство та садівництво."
+      ],
+      "sources": [
+        {
+          "type": "game_database",
+          "name": "Довідник абонентів",
+          "description": "Зведена база номерів та мережевих профілів користувачів",
+          "url": null,
+          "dateAdded": "2026-07-12"
+        }
+      ],
+      "createdAt": "2026-07-12",
+      "updatedAt": "2026-07-12"
+    },
+    {
+      "id": "PHONE-032",
+      "phone": {
+        "number": "+380705873194",
+        "normalized": "380705873194",
+        "country": "UA",
+        "operator": "Астра-Мобіл"
+      },
+      "identity": {
+        "fullName": "Антоненко Сергій Юрійович",
+        "aliases": [
+          "Сергій Антоненко",
+          "Сергій Kia Ceed",
+          "Антоненко С. Ю."
+        ],
+        "category": "private"
+      },
+      "callerId": [
+        "Сергій Антоненко",
+        "Сергій Kia Ceed",
+        "Антоненко С. Ю."
+      ],
+      "socialProfiles": [
+        {
+          "platform": "TeleChat",
+          "icon": "telegram",
+          "username": "serezha_a85",
+          "url": "/social/telechat/serezha_a85",
+          "sourceUrl": null,
+          "dateFound": "2026-07-10",
+          "verification": "verified",
+          "status": "active"
+        },
+        {
+          "platform": "VibroChat",
+          "icon": "viber",
+          "username": "serhii.antonenko85",
+          "url": "/social/vibrochat/serhii.antonenko85",
+          "sourceUrl": null,
+          "dateFound": "2026-07-10",
+          "verification": "verified",
+          "status": "active"
+        },
+        {
+          "platform": "GramNet",
+          "icon": "instagram",
+          "username": "anton_85",
+          "url": "/social/gramnet/anton_85",
+          "sourceUrl": null,
+          "dateFound": "2026-07-10",
+          "verification": "verified",
+          "status": "active"
+        }
+      ],
+      "marketplace": [],
+      "business": {
+        "isBusiness": false,
+        "companyName": null,
+        "website": null,
+        "publicAddress": null
+      },
+      "notes": [
+        "Автолюбитель, власник автомобіля Kia Ceed."
+      ],
+      "sources": [
+        {
+          "type": "game_database",
+          "name": "Довідник абонентів",
+          "description": "Зведена база номерів та мережевих профілів користувачів",
+          "url": null,
+          "dateAdded": "2026-07-12"
+        }
+      ],
+      "createdAt": "2026-07-12",
+      "updatedAt": "2026-07-12"
+    },
+    {
+      "id": "PHONE-033",
+      "phone": {
+        "number": "+380902647351",
+        "normalized": "380902647351",
+        "country": "UA",
+        "operator": "Dnicell"
+      },
+      "identity": {
+        "fullName": "Рудий Олексій Павлович",
+        "aliases": [
+          "Олексій Рудий",
+          "Рудий L200",
+          "Олексій Агро"
+        ],
+        "category": "private"
+      },
+      "callerId": [
+        "Олексій Рудий",
+        "Рудий L200",
+        "Олексій Агро"
+      ],
+      "socialProfiles": [
+        {
+          "platform": "VibroChat",
+          "icon": "viber",
+          "username": "oleksii.rudyi76",
+          "url": "/social/vibrochat/oleksii.rudyi76",
+          "sourceUrl": null,
+          "dateFound": "2026-07-10",
+          "verification": "verified",
+          "status": "active"
+        }
+      ],
+      "marketplace": [],
+      "business": {
+        "isBusiness": false,
+        "companyName": null,
+        "website": null,
+        "publicAddress": null
+      },
+      "notes": [
+        "Займається фермерством та перевезенням сільгосппродукції; власник Mitsubishi L200 (9920 CX BI)."
+      ],
+      "sources": [
+        {
+          "type": "game_database",
+          "name": "Довідник абонентів",
+          "description": "Зведена база номерів та мережевих профілів користувачів",
+          "url": null,
+          "dateAdded": "2026-07-12"
+        }
+      ],
+      "createdAt": "2026-07-12",
+      "updatedAt": "2026-07-12"
+    },
+    {
+      "id": "PHONE-034",
+      "phone": {
+        "number": "+380902722341",
+        "normalized": "380902722341",
+        "country": "UA",
+        "operator": "Dnicell"
+      },
+      "identity": {
+        "fullName": "Руденко Наталія Ігорівна",
+        "aliases": [
+          "Наталя Руденко",
+          "Наталія Ігорівна",
+          "Руденко Н. І."
+        ],
+        "category": "private"
+      },
+      "callerId": [
+        "Наталя Руденко",
+        "Наталія Ігорівна",
+        "Руденко Н. І."
+      ],
+      "socialProfiles": [
+        {
+          "platform": "TeleChat",
+          "icon": "telegram",
+          "username": "natali_r84",
+          "url": "/social/telechat/natali_r84",
+          "sourceUrl": null,
+          "dateFound": "2026-07-10",
+          "verification": "verified",
+          "status": "active"
+        },
+        {
+          "platform": "GramNet",
+          "icon": "instagram",
+          "username": "natalia.rudenko84",
+          "url": "/social/gramnet/natalia.rudenko84",
+          "sourceUrl": null,
+          "dateFound": "2026-07-10",
+          "verification": "verified",
+          "status": "active"
+        },
+        {
+          "platform": "NetBook",
+          "icon": "facebook",
+          "username": "natasha.rudenko",
+          "url": "/social/netbook/natasha.rudenko",
+          "sourceUrl": null,
+          "dateFound": "2026-07-10",
+          "verification": "verified",
+          "status": "active"
+        }
+      ],
+      "marketplace": [],
+      "business": {
+        "isBusiness": false,
+        "companyName": null,
+        "website": null,
+        "publicAddress": null
+      },
+      "notes": [
+        "Публікує фото з подорожей та кав'ярень; власниця Toyota RAV4 (4001 CB BI)."
+      ],
+      "sources": [
+        {
+          "type": "game_database",
+          "name": "Довідник абонентів",
+          "description": "Зведена база номерів та мережевих профілів користувачів",
+          "url": null,
+          "dateAdded": "2026-07-12"
+        }
+      ],
+      "createdAt": "2026-07-12",
+      "updatedAt": "2026-07-12"
+    },
+    {
+      "id": "PHONE-035",
+      "phone": {
+        "number": "+380903741881",
+        "normalized": "380903741881",
+        "country": "UA",
+        "operator": "Dnicell"
+      },
+      "identity": {
+        "fullName": "Василюк Володимир Іванович",
+        "aliases": [
+          "Володимир Василюк",
+          "Вова далекобій",
+          "Василюк В. І."
+        ],
+        "category": "private"
+      },
+      "callerId": [
+        "Володимир Василюк",
+        "Вова далекобій",
+        "Василюк В. І."
+      ],
+      "socialProfiles": [
+        {
+          "platform": "VibroChat",
+          "icon": "viber",
+          "username": "vova.vasylyuk76",
+          "url": "/social/vibrochat/vova.vasylyuk76",
+          "sourceUrl": null,
+          "dateFound": "2026-07-10",
+          "verification": "verified",
+          "status": "active"
+        },
+        {
+          "platform": "GramNet",
+          "icon": "instagram",
+          "username": "volodymyr_v76",
+          "url": "/social/gramnet/volodymyr_v76",
+          "sourceUrl": null,
+          "dateFound": "2026-07-10",
+          "verification": "unverified",
+          "status": "active"
+        }
+      ],
+      "marketplace": [],
+      "business": {
+        "isBusiness": false,
+        "companyName": null,
+        "website": null,
+        "publicAddress": null
+      },
+      "notes": [
+        "Працює водієм вантажних перевезень на міжміських маршрутах."
+      ],
+      "sources": [
+        {
+          "type": "game_database",
+          "name": "Довідник абонентів",
+          "description": "Зведена база номерів та мережевих профілів користувачів",
+          "url": null,
+          "dateAdded": "2026-07-12"
+        }
+      ],
+      "createdAt": "2026-07-12",
+      "updatedAt": "2026-07-12"
+    },
+    {
+      "id": "PHONE-036",
+      "phone": {
+        "number": "+380903791784",
+        "normalized": "380903791784",
+        "country": "UA",
+        "operator": "Dnicell"
+      },
+      "identity": {
+        "fullName": "Демченко Іван Олегович",
+        "aliases": [
+          "Іван Демченко",
+          "Ваня Skoda",
+          "Демченко І. О."
+        ],
+        "category": "private"
+      },
+      "callerId": [
+        "Іван Демченко",
+        "Ваня Skoda",
+        "Демченко І. О."
+      ],
+      "socialProfiles": [
+        {
+          "platform": "TeleChat",
+          "icon": "telegram",
+          "username": "vanya_d93",
+          "url": "/social/telechat/vanya_d93",
+          "sourceUrl": null,
+          "dateFound": "2026-07-10",
+          "verification": "verified",
+          "status": "active"
+        },
+        {
+          "platform": "VibroChat",
+          "icon": "viber",
+          "username": "ivan.demchenko93",
+          "url": "/social/vibrochat/ivan.demchenko93",
+          "sourceUrl": null,
+          "dateFound": "2026-07-10",
+          "verification": "verified",
+          "status": "active"
+        },
+        {
+          "platform": "GramNet",
+          "icon": "instagram",
+          "username": "demchenko_iv",
+          "url": "/social/gramnet/demchenko_iv",
+          "sourceUrl": null,
+          "dateFound": "2026-07-10",
+          "verification": "verified",
+          "status": "active"
+        }
+      ],
+      "marketplace": [],
+      "business": {
+        "isBusiness": false,
+        "companyName": null,
+        "website": null,
+        "publicAddress": null
+      },
+      "notes": [
+        "Користується Skoda Fabia (BI 2290 BC); цікавиться автотюнінгом та риболовлею."
+      ],
+      "sources": [
+        {
+          "type": "game_database",
+          "name": "Довідник абонентів",
+          "description": "Зведена база номерів та мережевих профілів користувачів",
+          "url": null,
+          "dateAdded": "2026-07-12"
+        }
+      ],
+      "createdAt": "2026-07-12",
+      "updatedAt": "2026-07-12"
+    },
+    {
+      "id": "PHONE-037",
+      "phone": {
+        "number": "+380508142930",
+        "normalized": "380508142930",
+        "country": "UA",
+        "operator": "Астра-Мобіл"
+      },
+      "identity": {
+        "fullName": "Марченко Сергій Романович",
+        "aliases": [
+          "Сергій Романович",
+          "Марченко С. Р."
+        ],
+        "category": "private"
+      },
+      "callerId": [
+        "Сергій Романович",
+        "Марченко С. Р."
+      ],
+      "socialProfiles": [
+        {
+          "platform": "VibroChat",
+          "icon": "viber",
+          "username": "serhii.marchenko84",
+          "url": "/social/vibrochat/serhii.marchenko84",
+          "sourceUrl": null,
+          "dateFound": "2026-07-10",
+          "verification": "verified",
+          "status": "private"
+        },
+        {
+          "platform": "NetBook",
+          "icon": "facebook",
+          "username": "s.marchenko84",
+          "url": "/social/netbook/s.marchenko84",
+          "sourceUrl": null,
+          "dateFound": "2026-07-10",
+          "verification": "verified",
+          "status": "private"
+        }
+      ],
+      "marketplace": [],
+      "business": {
+        "isBusiness": false,
+        "companyName": null,
+        "website": null,
+        "publicAddress": null
+      },
+      "notes": [
+        "Державний службовець; профіль із обмеженим доступом для сторонніх."
+      ],
+      "sources": [
+        {
+          "type": "game_database",
+          "name": "Довідник абонентів",
+          "description": "Зведена база номерів та мережевих профілів користувачів",
+          "url": null,
+          "dateAdded": "2026-07-12"
+        }
+      ],
+      "createdAt": "2026-07-12",
+      "updatedAt": "2026-07-12"
+    },
+    {
+      "id": "PHONE-038",
+      "phone": {
+        "number": "+380506291045",
+        "normalized": "380506291045",
+        "country": "UA",
+        "operator": "Астра-Мобіл"
+      },
+      "identity": {
+        "fullName": "Коваленко Олег Вікторович",
+        "aliases": [
+          "Олег Коваленко",
+          "Коваленко О. В."
+        ],
+        "category": "private"
+      },
+      "callerId": [
+        "Олег Коваленко",
+        "Коваленко О. В."
+      ],
+      "socialProfiles": [
+        {
+          "platform": "GramNet",
+          "icon": "instagram",
+          "username": "oleg_kov96",
+          "url": "/social/gramnet/oleg_kov96",
+          "sourceUrl": null,
+          "dateFound": "2026-07-10",
+          "verification": "unverified",
+          "status": "private"
+        },
+        {
+          "platform": "VibroChat",
+          "icon": "viber",
+          "username": "oleh.kovalenko96",
+          "url": "/social/vibrochat/oleh.kovalenko96",
+          "sourceUrl": null,
+          "dateFound": "2026-07-10",
+          "verification": "verified",
+          "status": "private"
+        }
+      ],
+      "marketplace": [],
+      "business": {
+        "isBusiness": false,
+        "companyName": null,
+        "website": null,
+        "publicAddress": null
+      },
+      "notes": [
+        "Захоплюється бігом та тренуваннями у спортзалі."
+      ],
+      "sources": [
+        {
+          "type": "game_database",
+          "name": "Довідник абонентів",
+          "description": "Зведена база номерів та мережевих профілів користувачів",
+          "url": null,
+          "dateAdded": "2026-07-12"
+        }
+      ],
+      "createdAt": "2026-07-12",
+      "updatedAt": "2026-07-12"
+    },
+    {
+      "id": "PHONE-039",
+      "phone": {
+        "number": "+380509317720",
+        "normalized": "380509317720",
+        "country": "UA",
+        "operator": "Астра-Мобіл"
+      },
+      "identity": {
+        "fullName": "Ткачук Олександр Володимирович",
+        "aliases": [
+          "Олександр Ткачук",
+          "Сашко Ткачук"
+        ],
+        "category": "private"
+      },
+      "callerId": [
+        "Олександр Ткачук",
+        "Сашко Ткачук"
+      ],
+      "socialProfiles": [
+        {
+          "platform": "TeleChat",
+          "icon": "telegram",
+          "username": "sashko.tkachuk87",
+          "url": "/social/telechat/sashko.tkachuk87",
+          "sourceUrl": null,
+          "dateFound": "2026-07-10",
+          "verification": "verified",
+          "status": "private"
+        }
+      ],
+      "marketplace": [],
+      "business": {
+        "isBusiness": false,
+        "companyName": null,
+        "website": null,
+        "publicAddress": null
+      },
+      "notes": [
+        "Цікавиться інформаційними технологіями та кібербезпекою."
+      ],
+      "sources": [
+        {
+          "type": "game_database",
+          "name": "Довідник абонентів",
+          "description": "Зведена база номерів та мережевих профілів користувачів",
+          "url": null,
+          "dateAdded": "2026-07-12"
+        }
+      ],
+      "createdAt": "2026-07-12",
+      "updatedAt": "2026-07-12"
+    },
+    {
+      "id": "PHONE-040",
+      "phone": {
+        "number": "+380673109482",
+        "normalized": "380673109482",
+        "country": "UA",
+        "operator": "Телестар"
+      },
+      "identity": {
+        "fullName": "Дмитренко Анатолій Сергійович",
+        "aliases": [
+          "Анатолій Сергійович",
+          "Дмитренко А. С."
+        ],
+        "category": "private"
+      },
+      "callerId": [
+        "Анатолій Сергійович",
+        "Дмитренко А. С."
+      ],
+      "socialProfiles": [
+        {
+          "platform": "VibroChat",
+          "icon": "viber",
+          "username": "anatolii.dmytrenko78",
+          "url": "/social/vibrochat/anatolii.dmytrenko78",
+          "sourceUrl": null,
+          "dateFound": "2026-07-10",
+          "verification": "verified",
+          "status": "active"
+        },
+        {
+          "platform": "NetBook",
+          "icon": "facebook",
+          "username": "dmytrenko.as",
+          "url": "/social/netbook/dmytrenko.as",
+          "sourceUrl": null,
+          "dateFound": "2026-07-10",
+          "verification": "verified",
+          "status": "active"
+        }
+      ],
+      "marketplace": [],
+      "business": {
+        "isBusiness": false,
+        "companyName": null,
+        "website": null,
+        "publicAddress": null
+      },
+      "notes": [
+        "Лікар (судово-медичний експерт Обласного бюро СМЕ, 12.09.1978 р.н.); підписаний на медичні та науково-популярні сторінки."
+      ],
+      "sources": [
+        {
+          "type": "game_database",
+          "name": "Довідник абонентів",
+          "description": "Зведена база номерів та мережевих профілів користувачів",
+          "url": null,
+          "dateAdded": "2026-07-12"
+        }
+      ],
+      "createdAt": "2026-07-12",
+      "updatedAt": "2026-07-12"
+    },
+    {
+      "id": "PHONE-041",
+      "phone": {
+        "number": "+380639201847",
+        "normalized": "380639201847",
+        "country": "UA",
+        "operator": "Астра-Мобіл"
+      },
+      "identity": {
+        "fullName": "Служба таксі «Таксі Економ»",
+        "aliases": [
+          "Таксі Економ",
+          "Диспетчерка Оля Таксі",
+          "Виклик таксі Дністровськ"
+        ],
+        "category": "business"
+      },
+      "callerId": [
+        "Таксі Економ",
+        "Диспетчерка Оля Таксі",
+        "Виклик таксі Дністровськ"
+      ],
+      "socialProfiles": [
+        {
+          "platform": "VibroChat",
+          "icon": "viber",
+          "username": "taxi_ekonom_dnistrovsk",
+          "url": "/social/vibrochat/taxi_ekonom_dnistrovsk",
+          "sourceUrl": null,
+          "dateFound": "2026-07-12",
+          "verification": "verified",
+          "status": "active"
+        }
+      ],
+      "marketplace": [],
+      "business": {
+        "isBusiness": true,
+        "companyName": "Таксі Економ Дністровськ",
+        "website": null,
+        "publicAddress": "м. Дністровськ"
+      },
+      "notes": [
+        "Бізнес-профіль місцевої служби таксі у VibroChat; використовується для виклику автомобілів по місту."
+      ],
+      "sources": [
+        {
+          "type": "game_database",
+          "name": "Довідник абонентів",
+          "description": "Зведена база номерів та мережевих профілів користувачів",
+          "url": null,
+          "dateAdded": "2026-07-12"
+        }
+      ],
+      "createdAt": "2026-07-12",
+      "updatedAt": "2026-07-12"
+    },
+    {
+      "id": "PHONE-042",
+      "phone": {
+        "number": "+380506321478",
+        "normalized": "380506321478",
+        "country": "UA",
+        "operator": "Астра-Мобіл"
+      },
+      "identity": {
+        "fullName": "Мельник Сергій Ігорович",
+        "aliases": [
+          "Сірий Малорічне",
+          "Сергій Рибалка",
+          "Мельник"
+        ],
+        "category": "private"
+      },
+      "callerId": [
+        "Сірий Малорічне",
+        "Сергій Рибалка",
+        "Мельник"
+      ],
+      "socialProfiles": [
+        {
+          "platform": "VibroChat",
+          "icon": "viber",
+          "username": "serhii.melnyk_mal",
+          "url": "/social/vibrochat/serhii.melnyk_mal",
+          "sourceUrl": null,
+          "dateFound": "2026-07-12",
+          "verification": "verified",
+          "status": "active"
+        },
+        {
+          "platform": "TeleChat",
+          "icon": "telegram",
+          "username": "siryi_rybalka",
+          "url": "/social/telechat/siryi_rybalka",
+          "sourceUrl": null,
+          "dateFound": "2026-07-12",
+          "verification": "verified",
+          "status": "active"
+        }
+      ],
+      "marketplace": [],
+      "business": {
+        "isBusiness": false,
+        "companyName": null,
+        "website": null,
+        "publicAddress": null
+      },
+      "notes": [
+        "Мешканець с. Малорічне; часто публікує фото з риболовлі та відпочинку на природі."
+      ],
+      "sources": [
+        {
+          "type": "game_database",
+          "name": "Довідник абонентів",
+          "description": "Зведена база номерів та мережевих профілів користувачів",
+          "url": null,
+          "dateAdded": "2026-07-12"
+        }
+      ],
+      "createdAt": "2026-07-12",
+      "updatedAt": "2026-07-12"
+    },
+    {
+      "id": "PHONE-043",
+      "phone": {
+        "number": "+380674198230",
+        "normalized": "380674198230",
+        "country": "UA",
+        "operator": "Телестар"
+      },
+      "identity": {
+        "fullName": "Сорока Наталія Вікторівна",
+        "aliases": [
+          "Наталія Сорока",
+          "Наталя Обмінник Дністро-Сіті",
+          "Касир Дніпро-Фінанс",
+          "Сорока Н. В."
+        ],
+        "category": "private"
+      },
+      "callerId": [
+        "Наталія Сорока",
+        "Наталя Обмінник Дністро-Сіті",
+        "Сорока Н. В."
+      ],
+      "socialProfiles": [
+        {
+          "platform": "VibroChat",
+          "icon": "viber",
+          "username": "nataliya.soroka87",
+          "url": "/social/vibrochat/nataliya.soroka87",
+          "sourceUrl": null,
+          "dateFound": "2026-07-13",
+          "verification": "verified",
+          "status": "active"
+        }
+      ],
+      "marketplace": [],
+      "business": {
+        "isBusiness": false,
+        "companyName": null,
+        "website": null,
+        "publicAddress": null
+      },
+      "notes": [
+        "Касир пункту обміну валют № 3 ТОВ «ФК \"Дніпро-Фінанс\"» (м. Дністровськ, вул. Центральна, 12, ТРЦ «Дністро-Сіті»).",
+        "Зареєстрована адреса: м. Дністровськ, вул. Соборна, буд. 28, кв. 14; дата народження: 19.04.1987 р."
+      ],
+      "sources": [
+        {
+          "type": "game_database",
+          "name": "Довідник абонентів",
+          "description": "Зведена база номерів та мережевих профілів користувачів",
+          "url": null,
+          "dateAdded": "2026-07-13"
+        }
+      ],
+      "createdAt": "2026-07-13",
+      "updatedAt": "2026-07-13"
+    },
+    {
+      "id": "PHONE-044",
+      "phone": {
+        "number": "+48732244216",
+        "normalized": "48732244216",
+        "country": "PL",
+        "operator": "Play (PL) / Міжнародний"
+      },
+      "identity": {
+        "fullName": "Макаренко Олег Сергійович",
+        "aliases": [
+          "Олег Макаренко",
+          "Олег Макаренко Польща",
+          "Макаренко О. С."
+        ],
+        "category": "private"
+      },
+      "callerId": [
+        "Олег Макаренко",
+        "Олег Макаренко Польща",
+        "Макаренко О. С."
+      ],
+      "socialProfiles": [
+        {
+          "platform": "VibroChat",
+          "icon": "viber",
+          "username": "oleh.makarenko81",
+          "url": "/social/vibrochat/oleh.makarenko81",
+          "sourceUrl": null,
+          "dateFound": "2026-07-10",
+          "verification": "verified",
+          "status": "active"
+        }
+      ],
+      "marketplace": [],
+      "business": {
+        "isBusiness": false,
+        "companyName": null,
+        "website": null,
+        "publicAddress": null
+      },
+      "notes": [
+        "Уродженець м. Дністровськ (зареєстрований за адресою: вул. Залізнична, буд. 18, кв. 34; дата народження: 14.10.1981 р.), проживає та працює у м. Вроцлав (Польща).",
+        "Колишній власник автомобіля Ford Focus (2007 р. в., сірий колір, д.н.з. АХ 4772 ВХ), який продав на авторозборку навесні 2025 року."
+      ],
+      "sources": [
+        {
+          "type": "game_database",
+          "name": "Довідник абонентів",
+          "description": "Зведена база номерів та мережевих профілів користувачів",
+          "url": null,
+          "dateAdded": "2026-07-10"
+        }
+      ],
+      "createdAt": "2026-07-10",
+      "updatedAt": "2026-07-10"
+    }
+  ]
+}
