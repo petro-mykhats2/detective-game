@@ -57,6 +57,12 @@ export default function InstagremApp({ onClose }: Props) {
     `${profile.fullName} ${profile.username}`.toLowerCase().includes(search.toLowerCase().trim())
   ), [search])
 
+  /**
+   * Єдина точка навігації до профілю.
+   * Передавай сюди profile.id з картки, stories, пошуку або коментаря.
+   * activeProfileId визначає профіль у масиві profiles і показує компонент ProfileView.
+   * Також повертає інтерфейс на головну вкладку та закриває відкритий допис.
+   */
   const openProfile = (id: string) => {
     setActiveProfileId(id)
     setActiveView("home")
