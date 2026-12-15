@@ -14,7 +14,7 @@ type PhoneRecord = {
 }
 const records = (phoneDatabase as { records: PhoneRecord[] }).records
 
-// Список семи відкритих профілів. Інші GramNet-акаунти існують, але приватні.
+// Список відкритих профілів. Інші GramNet-акаунти існують, але приватні.
 export const PUBLIC_PROFILE_IDS = ["PHONE-001","PHONE-002","PHONE-003","PHONE-005","PHONE-006","PHONE-008","PHONE-010","PHONE-025"] as const
 
 export type InstagremComment = {
