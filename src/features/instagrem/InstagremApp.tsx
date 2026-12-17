@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react"
+import { useEffect, useMemo, useState } from "react"
 import {
   discoverableProfiles,
   profiles,
@@ -9,7 +9,7 @@ import {
 } from "./data/instagremData"
 import "./instagrem.css"
 
-type Props = { onClose: () => void }
+type Props = { onClose: () => void; initialProfileId?: string | null }
 type RelationshipTab = "followers" | "following"
 type SelectedPost = { profileId: string; postId: string }
 
@@ -39,8 +39,8 @@ function Avatar({ profile, size = "normal" }: { profile: InstagremProfile; size?
   return <img className={`insta-avatar insta-avatar--${size}`} src={profile.avatar} alt="" />
 }
 
-export default function InstagremApp({ onClose }: Props) {
-  const [activeProfileId, setActiveProfileId] = useState<string | null>(null)
+export default function InstagremApp({ onClose, initialProfileId = null }: Props) {
+  const [activeProfileId, setActiveProfileId] = useState<string | null>(initialProfileId)
   const [search, setSearch] = useState("")
   const [relationshipTab, setRelationshipTab] = useState<RelationshipTab | null>(null)
   const [relationshipOwnerId, setRelationshipOwnerId] = useState<string | null>(null)
