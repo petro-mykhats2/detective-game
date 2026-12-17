@@ -192,7 +192,7 @@ export default function PhoneSearchPage({ onClose }: { onClose: () => void }) {
                         <div className="phone-record__actions-controls">
                           {savedContact ? (
                             <button type="button" className="phone-record__action-button phone-record__action-button--saved"
-                              onClick={openNotebook}>У блокноті · Переглянути</button>
+                              onClick={() => { onClose(); openNotebook() }}>У блокноті · Переглянути</button>
                           ) : (
                             <button type="button" className="phone-record__action-button"
                               onClick={() => addPhoneContact(contactInput)}>＋ До блокнота</button>
