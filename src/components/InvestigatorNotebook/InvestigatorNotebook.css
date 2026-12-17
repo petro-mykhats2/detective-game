@@ -566,3 +566,23 @@
 .investigator-notebook__phone-section {
   border-top: 1px solid rgba(61, 62, 57, .28);
 }
+
+
+/* Перехід у внутрішню соціальну мережу Instagrem */
+.investigator-notebook__phone-contact .investigator-notebook__instagrem-link {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #80633b;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.investigator-notebook__phone-contact .investigator-notebook__instagrem-link:hover {
+  color: #49371f;
+  text-decoration: underline;
+}
+.investigator-notebook__phone-contact .investigator-notebook__phone-number {
+  -webkit-user-select: text;
+  user-select: text;
+}
