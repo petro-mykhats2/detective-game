@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react"
 import phoneRecords from "../../baza_danych_telefoniv.json"
+import { useInvestigatorNotebook, type PhoneContactStatus } from "../InvestigatorNotebook/InvestigatorNotebookContext"
 import "./PhoneSearchPage.css"
 
 type PhoneRecord = {
@@ -37,6 +38,7 @@ function formatDate(value: string) {
 }
 
 export default function PhoneSearchPage({ onClose }: { onClose: () => void }) {
+  const { phoneContacts, addPhoneContact, updatePhoneContact, openNotebook } = useInvestigatorNotebook()
   const [query, setQuery] = useState("")
   const [submittedQuery, setSubmittedQuery] = useState("")
   const [isSearching, setIsSearching] = useState(false)
@@ -167,6 +169,54 @@ export default function PhoneSearchPage({ onClose }: { onClose: () => void }) {
                     <div><span>ОПЕРАТОР</span><strong>{record.phone.operator}</strong></div>
                     <div><span>КРАЇНА</span><strong>{record.phone.country}</strong></div>
                   </div>
+
+                  {(() => {
+                    const savedContact = phoneContacts.find((contact) => contact.phoneRecordId === record.id)
+                    const gramnetProfile = record.socialProfiles.find((profile) => profile.platform === "GramNet")
+                    const contactInput = {
+                      phoneRecordId: record.id,
+                      phoneNumber: record.phone.number,
+                      fullName: record.identity.fullName ?? "Невідомий абонент",
+                      operator: record.phone.operator,
+                      country: record.phone.country,
+                      gramnetUrl: gramnetProfile?.url,
+                      status: savedContact?.status ?? "important" as PhoneContactStatus,
+                      note: savedContact?.note ?? "",
+                    }
+                    return (
+                      <section className="phone-record__actions" aria-label="Дії детектива">
+                        <div className="phone-record__actions-heading">
+                          <span>РОБОЧІ ДІЇ</span>
+                          {savedContact && <em>АБОНЕНТ У БЛОКНОТІ</em>}
+                        </div>
+                        <div className="phone-record__actions-controls">
+                          {savedContact ? (
+                            <button type="button" className="phone-record__action-button phone-record__action-button--saved"
+                              onClick={openNotebook}>У блокноті · Переглянути</button>
+                          ) : (
+                            <button type="button" className="phone-record__action-button"
+                              onClick={() => addPhoneContact(contactInput)}>＋ До блокнота</button>
+                          )}
+                          <label>
+                            <span>ПОЗНАЧИТИ АБОНЕНТА</span>
+                            <select value={savedContact?.status ?? "unmarked"}
+                              onChange={(event) => {
+                                const status = event.target.value as PhoneContactStatus
+                                if (savedContact) updatePhoneContact(savedContact.id, { status })
+                                else addPhoneContact({ ...contactInput, status })
+                              }}>
+                              <option value="unmarked" disabled>Без позначки</option>
+                              <option value="important">Важливий контакт</option>
+                              <option value="suspicious">Підозрілий</option>
+                              <option value="related">Пов'язаний зі справою</option>
+                              <option value="cleared">Виключений із підозри</option>
+                            </select>
+                          </label>
+                        </div>
+                        <p>Позначки та нотатки є особистими записами детектива й не змінюють хід справи автоматично.</p>
+                      </section>
+                    )
+                  })()}
 
                   {record.identity.aliases.length > 0 && (
                     <section className="phone-record__section">
