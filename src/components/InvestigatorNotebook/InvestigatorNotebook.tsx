@@ -75,7 +75,7 @@ const PHONE_STATUS_META: Record<PhoneContactStatus, { label: string; tone: strin
   cleared: { label: "Виключений із підозри", tone: "completed" },
 }
 
-function PhoneContactCard({ contact, onUpdate, onRemove }: {
+function PhoneContactCard({ contact, onUpdate, onRemove, onOpenInstagrem }: {
   contact: PhoneContact
   onUpdate: (id: string, patch: Partial<Pick<PhoneContact, "status" | "note">>) => void
   onRemove: (id: string) => void
