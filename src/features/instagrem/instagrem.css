@@ -1,5 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Grand+Hotel&display=swap');
-.insta-shell{position:fixed;z-index:1200;inset:0;overflow:auto;background:#fff;color:#262626;font-family:"DM Sans",Arial,sans-serif}
+.insta-shell{position:fixed;z-index:11000;inset:0;overflow:auto;background:#fff;color:#262626;font-family:"DM Sans",Arial,sans-serif}
 .insta-shell *{box-sizing:border-box}
 .insta-topbar{position:sticky;z-index:5;top:0;height:64px;display:grid;grid-template-columns:230px minmax(180px,1fr) 230px;align-items:center;padding:0 28px;border-bottom:1px solid #dbdbdb;background:#fff}
 .insta-wordmark{justify-self:start;border:0;background:none;color:#171717;font:38px "Grand Hotel",cursive;cursor:pointer}
