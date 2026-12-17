@@ -4,6 +4,8 @@ import {
   type InvestigationNote,
   type NotebookStatus,
   type WitnessContradiction,
+  type PhoneContact,
+  type PhoneContactStatus,
 } from "./InvestigatorNotebookContext"
 import "./InvestigatorNotebook.css"
 
@@ -66,6 +68,53 @@ function NoteCard({ note, onRemove }: { note: InvestigationNote; onRemove: (id: 
   )
 }
 
+const PHONE_STATUS_META: Record<PhoneContactStatus, { label: string; tone: string }> = {
+  important: { label: "Важливий контакт", tone: "waiting" },
+  suspicious: { label: "Підозрілий", tone: "rejected" },
+  related: { label: "Пов'язаний зі справою", tone: "progress" },
+  cleared: { label: "Виключений із підозри", tone: "completed" },
+}
+
+function PhoneContactCard({ contact, onUpdate, onRemove }: {
+  contact: PhoneContact
+  onUpdate: (id: string, patch: Partial<Pick<PhoneContact, "status" | "note">>) => void
+  onRemove: (id: string) => void
+}) {
+  const meta = PHONE_STATUS_META[contact.status]
+  return (
+    <article className="investigator-notebook__note investigator-notebook__phone-contact">
+      <div className="investigator-notebook__note-top">
+        <span className={`investigator-notebook__status investigator-notebook__status--${meta.tone}`}>
+          <span aria-hidden="true" />{meta.label}
+        </span>
+        <button type="button" className="investigator-notebook__delete"
+          onClick={() => onRemove(contact.id)} aria-label={`Видалити ${contact.phoneNumber} з блокнота`}>×</button>
+      </div>
+      <h3>{contact.fullName || "Невідомий абонент"}</h3>
+      <p className="investigator-notebook__phone-number">{contact.phoneNumber}</p>
+      <div className="investigator-notebook__phone-meta">
+        <span>{contact.operator}</span><span>{contact.country}</span><span>ID: {contact.phoneRecordId}</span>
+      </div>
+      <label className="investigator-notebook__phone-label" htmlFor={`phone-status-${contact.id}`}>ПОЗНАЧКА ДЕТЕКТИВА</label>
+      <select id={`phone-status-${contact.id}`} value={contact.status}
+        onChange={(event) => onUpdate(contact.id, { status: event.target.value as PhoneContactStatus })}>
+        <option value="important">Важливий контакт</option>
+        <option value="suspicious">Підозрілий</option>
+        <option value="related">Пов'язаний зі справою</option>
+        <option value="cleared">Виключений із підозри</option>
+      </select>
+      <label className="investigator-notebook__phone-label" htmlFor={`phone-note-${contact.id}`}>ОСОБИСТА НОТАТКА</label>
+      <textarea id={`phone-note-${contact.id}`} value={contact.note}
+        onChange={(event) => onUpdate(contact.id, { note: event.target.value })}
+        placeholder="Запишіть, чому цей абонент привернув увагу…" rows={3} />
+      <div className="investigator-notebook__note-meta">
+        <time dateTime={contact.createdAt}>ДОДАНО {formatDate(contact.createdAt)}</time>
+        {contact.gramnetUrl && <a href={contact.gramnetUrl} target="_blank" rel="noreferrer">Профіль GramNet ↗</a>}
+      </div>
+    </article>
+  )
+}
+
 function ContradictionCard({ item, onRemove }: { item: WitnessContradiction; onRemove: (id: string) => void }) {
   return (
     <article className="investigator-notebook__note investigator-notebook__contradiction">
@@ -94,7 +143,7 @@ function ContradictionCard({ item, onRemove }: { item: WitnessContradiction; onR
 export default function InvestigatorNotebook() {
   const {
     notes, removeNote, clearNotes, contradictions, removeContradiction, clearContradictions,
-    isOpen, closeNotebook,
+    phoneContacts, updatePhoneContact, removePhoneContact, isOpen, closeNotebook,
   } = useInvestigatorNotebook()
   const [filter, setFilter] = useState<"all" | NotebookStatus>("all")
   const visibleNotes = filter === "all" ? notes : notes.filter((note) => note.status === filter)
@@ -118,7 +167,7 @@ export default function InvestigatorNotebook() {
 
             <div className="investigator-notebook__toolbar">
               <div className="investigator-notebook__summary">
-                <strong>{notes.length + contradictions.length}</strong>
+                <strong>{notes.length + contradictions.length + phoneContacts.length}</strong>
                 <span>записів у справі</span>
               </div>
               <div className="investigator-notebook__filters" aria-label="Фільтр нотаток">
@@ -152,16 +201,34 @@ export default function InvestigatorNotebook() {
                   <p className="investigator-notebook__contradictions-empty">Поки що суперечностей не зафіксовано.</p>
                 )}
               </section>
+
+              <section className="investigator-notebook__contradictions-section investigator-notebook__phone-section" aria-label="Абоненти з телефонного реєстру">
+                <div className="investigator-notebook__contradictions-heading">
+                  <span>ТЕЛЕФОННИЙ РЕЄСТР</span>
+                  <h3>Збережені абоненти</h3>
+                </div>
+                {phoneContacts.length > 0 ? (
+                  <div className="investigator-notebook__list">
+                    {phoneContacts.map((contact) => (
+                      <PhoneContactCard key={contact.id} contact={contact}
+                        onUpdate={updatePhoneContact} onRemove={removePhoneContact} />
+                    ))}
+                  </div>
+                ) : (
+                  <p className="investigator-notebook__contradictions-empty">Тут з'являться абоненти, яких ви додасте з пошуку за номером телефону.</p>
+                )}
+              </section>
             </div>
 
             <footer className="investigator-notebook__footer">
               <span><i /> Дані зберігаються локально на цьому пристрої</span>
-              {(notes.length > 0 || contradictions.length > 0) && (
+              {(notes.length > 0 || contradictions.length > 0 || phoneContacts.length > 0) && (
                 <button type="button" className="investigator-notebook__clear"
                   onClick={() => {
                     if (window.confirm("Очистити весь блокнот слідчої групи?")) {
                       clearNotes()
                       clearContradictions()
+                      phoneContacts.forEach((contact) => removePhoneContact(contact.id))
                     }
                   }}>Очистити блокнот</button>
               )}
