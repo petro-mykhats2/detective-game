@@ -79,6 +79,7 @@ function PhoneContactCard({ contact, onUpdate, onRemove }: {
   contact: PhoneContact
   onUpdate: (id: string, patch: Partial<Pick<PhoneContact, "status" | "note">>) => void
   onRemove: (id: string) => void
+  onOpenInstagrem: (profileId: string) => void
 }) {
   const meta = PHONE_STATUS_META[contact.status]
   return (
@@ -109,7 +110,10 @@ function PhoneContactCard({ contact, onUpdate, onRemove }: {
         placeholder="Запишіть, чому цей абонент привернув увагу…" rows={3} />
       <div className="investigator-notebook__note-meta">
         <time dateTime={contact.createdAt}>ДОДАНО {formatDate(contact.createdAt)}</time>
-        {contact.gramnetUrl && <a href={contact.gramnetUrl} target="_blank" rel="noreferrer">Профіль GramNet ↗</a>}
+        <button type="button" className="investigator-notebook__instagrem-link"
+          onClick={() => onOpenInstagrem(contact.phoneRecordId)}>
+          Відкрити профіль Instagrem ↗
+        </button>
       </div>
     </article>
   )
@@ -211,7 +215,11 @@ export default function InvestigatorNotebook() {
                   <div className="investigator-notebook__list">
                     {phoneContacts.map((contact) => (
                       <PhoneContactCard key={contact.id} contact={contact}
-                        onUpdate={updatePhoneContact} onRemove={removePhoneContact} />
+                        onUpdate={updatePhoneContact} onRemove={removePhoneContact}
+                        onOpenInstagrem={(profileId) => {
+                          closeNotebook()
+                          window.dispatchEvent(new CustomEvent("instagrem:open", { detail: { profileId } }))
+                        }} />
                     ))}
                   </div>
                 ) : (
