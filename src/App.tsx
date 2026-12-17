@@ -145,6 +145,7 @@ export default function App() {
     const openInstagrem = (event: Event) => {
       const detail = (event as CustomEvent<{ profileId?: string }>).detail
       setInstagremProfileId(detail?.profileId ?? null)
+      setIsPhoneSearchOpen(false)
       setIsInstagremOpen(true)
     }
     window.addEventListener("instagrem:open", openInstagrem)
