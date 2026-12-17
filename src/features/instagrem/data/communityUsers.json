@@ -1,0 +1,379 @@
+[
+  {
+    "id": "COMM-001",
+    "fullName": "Тарас Мельничук",
+    "username": "taras.melnyk",
+    "avatar": "/instagrem/community/avatar-placeholder.svg",
+    "bio": "Кав'ярні, велосипеди й довгі прогулянки містом ☕🚲",
+    "isPublic": true,
+    "posts": [
+      {
+        "id": "COMM-001-post-01",
+        "image": "/instagrem/community/photo-placeholder.svg",
+        "fileName": "weekend-meetup.svg",
+        "caption": "Несподівано зустрілися старою компанією. Давно так не сміялися 🙂",
+        "date": "18 вересня 2026",
+        "location": "Дністровськ",
+        "likesCount": 18,
+        "likedBy": [
+          "PHONE-001",
+          "COMM-002"
+        ],
+        "peopleInPhoto": [
+          "PHONE-001",
+          "COMM-002"
+        ],
+        "comments": [
+          {
+            "id": "c001-01",
+            "authorId": "COMM-002",
+            "text": "Треба частіше так збиратися!",
+            "date": "18 вересня"
+          },
+          {
+            "id": "c001-02",
+            "authorId": "PHONE-001",
+            "text": "Радий був побачитись. Наступного разу — на риболовлю.",
+            "date": "19 вересня"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "COMM-002",
+    "fullName": "Марта Савчук",
+    "username": "marta.savchuk",
+    "avatar": "/instagrem/community/avatar-placeholder.svg",
+    "bio": "Фото на плівку, подорожі та люди поруч 📷",
+    "isPublic": true,
+    "posts": [
+      {
+        "id": "COMM-002-post-01",
+        "image": "/instagrem/community/photo-placeholder.svg",
+        "fileName": "old-friends.svg",
+        "caption": "Деякі знайомства не губляться, навіть якщо довго не бачились.",
+        "date": "18 вересня 2026",
+        "location": "Дністровськ",
+        "likesCount": 31,
+        "likedBy": [
+          "COMM-001",
+          "PHONE-002"
+        ],
+        "peopleInPhoto": [
+          "PHONE-001",
+          "COMM-001"
+        ],
+        "comments": [
+          {
+            "id": "c002-01",
+            "authorId": "COMM-001",
+            "text": "І фото вийшло майже випадково 😄",
+            "date": "18 вересня"
+          },
+          {
+            "id": "c002-02",
+            "authorId": "PHONE-002",
+            "text": "О, давно вас не бачила разом!",
+            "date": "18 вересня"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "COMM-003",
+    "fullName": "Назар Гриценко",
+    "username": "nazar.hryts",
+    "avatar": "/instagrem/community/avatar-placeholder.svg",
+    "bio": "Авто, майстерня та трохи мандрів 🌲",
+    "isPublic": true,
+    "posts": [
+      {
+        "id": "COMM-003-post-01",
+        "image": "/instagrem/community/photo-placeholder.svg",
+        "fileName": "garage-evening.svg",
+        "caption": "Заїхав на п'ять хвилин — зависли до вечора.",
+        "date": "2 жовтня 2026",
+        "location": "Сервіс «Північ»",
+        "likesCount": 12,
+        "likedBy": [
+          "PHONE-003",
+          "COMM-004"
+        ],
+        "peopleInPhoto": [
+          "PHONE-003",
+          "COMM-004"
+        ],
+        "comments": [
+          {
+            "id": "c003-01",
+            "authorId": "COMM-004",
+            "text": "Зате питання з деталями вирішили.",
+            "date": "2 жовтня"
+          },
+          {
+            "id": "c003-02",
+            "authorId": "PHONE-003",
+            "text": "Дякую за допомогу, виручив.",
+            "date": "3 жовтня"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "COMM-004",
+    "fullName": "Юлія Романюк",
+    "username": "yulia.romanyuk",
+    "avatar": "/instagrem/community/avatar-placeholder.svg",
+    "bio": "Малюю, бігаю й шукаю затишні місця для кави ✨",
+    "isPublic": true,
+    "posts": [
+      {
+        "id": "COMM-004-post-01",
+        "image": "/instagrem/community/photo-placeholder.svg",
+        "fileName": "city-walk.svg",
+        "caption": "Осінній вечір і випадкова компанія.",
+        "date": "2 жовтня 2026",
+        "location": "Дністровськ",
+        "likesCount": 26,
+        "likedBy": [
+          "COMM-003"
+        ],
+        "peopleInPhoto": [
+          "COMM-003"
+        ],
+        "comments": [
+          {
+            "id": "c004-01",
+            "authorId": "COMM-003",
+            "text": "Наступного разу покажу інший маршрут.",
+            "date": "3 жовтня"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "COMM-005",
+    "fullName": "Богдан Кравець",
+    "username": "bohdan.kravets",
+    "avatar": "/instagrem/community/avatar-placeholder.svg",
+    "bio": "Риболовля, кемпінг і ранкова кава біля води 🎣",
+    "isPublic": true,
+    "posts": [
+      {
+        "id": "COMM-005-post-01",
+        "image": "/instagrem/community/photo-placeholder.svg",
+        "fileName": "river-morning.svg",
+        "caption": "На березі сьогодні було тихо. Майже нікого.",
+        "date": "11 серпня 2026",
+        "location": "Старий причал",
+        "likesCount": 43,
+        "likedBy": [
+          "PHONE-006",
+          "PHONE-001"
+        ],
+        "peopleInPhoto": [
+          "PHONE-006"
+        ],
+        "comments": [
+          {
+            "id": "c005-01",
+            "authorId": "PHONE-006",
+            "text": "Місце впізнав. Треба повторити виїзд.",
+            "date": "11 серпня"
+          },
+          {
+            "id": "c005-02",
+            "authorId": "COMM-006",
+            "text": "А я думала, ви вже не їздите туди.",
+            "date": "12 серпня"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "COMM-006",
+    "fullName": "Софія Левченко",
+    "username": "sofia.levchenko",
+    "avatar": "/instagrem/community/avatar-placeholder.svg",
+    "bio": "Сімейні рецепти, квіти й маленькі свята 🌷",
+    "isPublic": true,
+    "posts": [
+      {
+        "id": "COMM-006-post-01",
+        "image": "/instagrem/community/photo-placeholder.svg",
+        "fileName": "family-table.svg",
+        "caption": "Зібралися без приводу — найкращий привід ❤️",
+        "date": "24 серпня 2026",
+        "location": "Дністровськ",
+        "likesCount": 37,
+        "likedBy": [
+          "PHONE-005",
+          "COMM-005"
+        ],
+        "peopleInPhoto": [
+          "PHONE-005",
+          "COMM-005"
+        ],
+        "comments": [
+          {
+            "id": "c006-01",
+            "authorId": "PHONE-005",
+            "text": "Дякую за теплий вечір і гостинність ❤️",
+            "date": "24 серпня"
+          },
+          {
+            "id": "c006-02",
+            "authorId": "COMM-005",
+            "text": "Наступного разу чекаємо вас у нас!",
+            "date": "25 серпня"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "COMM-007",
+    "fullName": "Артем Бондар",
+    "username": "artem.bondar",
+    "avatar": "/instagrem/community/avatar-placeholder.svg",
+    "bio": "Музика, концерти та трохи міського життя 🎸",
+    "isPublic": true,
+    "posts": [
+      {
+        "id": "COMM-007-post-01",
+        "image": "/instagrem/community/photo-placeholder.svg",
+        "fileName": "live-music.svg",
+        "caption": "Той самий концерт, про який ще довго говоритимемо.",
+        "date": "29 вересня 2026",
+        "location": "Клуб «Порт»",
+        "likesCount": 54,
+        "likedBy": [
+          "COMM-008"
+        ],
+        "peopleInPhoto": [
+          "COMM-008"
+        ],
+        "comments": [
+          {
+            "id": "c007-01",
+            "authorId": "COMM-008",
+            "text": "Ти забув згадати, хто дістав квитки 😉",
+            "date": "29 вересня"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "COMM-008",
+    "fullName": "Вікторія Шевчук",
+    "username": "vika.shevchuk",
+    "avatar": "/instagrem/community/avatar-placeholder.svg",
+    "bio": "Місто з різних ракурсів. Іноді — за кермом 🚗",
+    "isPublic": true,
+    "posts": [
+      {
+        "id": "COMM-008-post-01",
+        "image": "/instagrem/community/photo-placeholder.svg",
+        "fileName": "late-night-city.svg",
+        "caption": "Після довгого дня — трохи музики й дороги.",
+        "date": "29 вересня 2026",
+        "location": "Дністровськ",
+        "likesCount": 22,
+        "likedBy": [
+          "PHONE-008",
+          "COMM-007"
+        ],
+        "peopleInPhoto": [
+          "PHONE-008",
+          "COMM-007"
+        ],
+        "comments": [
+          {
+            "id": "c008-01",
+            "authorId": "PHONE-008",
+            "text": "Дякую, що підкинула. Виручила.",
+            "date": "30 вересня"
+          },
+          {
+            "id": "c008-02",
+            "authorId": "COMM-007",
+            "text": "Наступного разу без запізнень 😅",
+            "date": "30 вересня"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "COMM-009",
+    "fullName": "Роман Дяченко",
+    "username": "roman.dyachenko",
+    "avatar": "/instagrem/community/avatar-placeholder.svg",
+    "bio": "Архітектура, старі будинки та міські історії.",
+    "isPublic": true,
+    "posts": [
+      {
+        "id": "COMM-009-post-01",
+        "image": "/instagrem/community/photo-placeholder.svg",
+        "fileName": "old-building.svg",
+        "caption": "Цей дворик пам'ятає більше історій, ніж ми.",
+        "date": "6 жовтня 2026",
+        "location": "Старе місто",
+        "likesCount": 16,
+        "likedBy": [
+          "COMM-010"
+        ],
+        "peopleInPhoto": [
+          "COMM-010"
+        ],
+        "comments": [
+          {
+            "id": "c009-01",
+            "authorId": "COMM-010",
+            "text": "І ти все ще не розповів, звідки маєш той ключ.",
+            "date": "6 жовтня"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "COMM-010",
+    "fullName": "Дарина Поліщук",
+    "username": "daryna.pol",
+    "avatar": "/instagrem/community/avatar-placeholder.svg",
+    "bio": "Книги, вінтаж і неспішні недільні сніданки 📚",
+    "isPublic": true,
+    "posts": [
+      {
+        "id": "COMM-010-post-01",
+        "image": "/instagrem/community/photo-placeholder.svg",
+        "fileName": "sunday-walk.svg",
+        "caption": "Прогулянка без плану іноді приводить у найцікавіші місця.",
+        "date": "6 жовтня 2026",
+        "location": "Старе місто",
+        "likesCount": 29,
+        "likedBy": [
+          "COMM-009"
+        ],
+        "peopleInPhoto": [
+          "COMM-009"
+        ],
+        "comments": [
+          {
+            "id": "c010-01",
+            "authorId": "COMM-009",
+            "text": "Наступного разу покажу той закритий дворик.",
+            "date": "7 жовтня"
+          }
+        ]
+      }
+    ]
+  }
+]

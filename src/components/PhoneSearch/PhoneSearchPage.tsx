@@ -199,7 +199,17 @@ export default function PhoneSearchPage({ onClose }: { onClose: () => void }) {
                       <h3>СОЦІАЛЬНІ МЕРЕЖІ ТА ПРОФІЛІ</h3>
                       <div className="phone-record__socials">
                         {record.socialProfiles.map((profile) => (
-                          <a className="phone-social" href={profile.url} target="_blank" rel="noreferrer" key={profile.platform}>
+                          <a
+                            className="phone-social"
+                            href={profile.url}
+                            target={profile.platform === "GramNet" ? undefined : "_blank"}
+                            rel={profile.platform === "GramNet" ? undefined : "noreferrer"}
+                            onClick={profile.platform === "GramNet" ? (event) => {
+                              event.preventDefault()
+                              window.dispatchEvent(new CustomEvent("instagrem:open", { detail: { profileId: record.id } }))
+                            } : undefined}
+                            key={profile.platform}
+                          >
                             <SocialIcon platform={profile.platform} icon={profile.icon} />
                             <span><strong>{profile.platform}</strong><small>@{profile.username}</small></span>
                             <em>{profile.status === "inactive" ? "Неактивний" : profile.status === "active" ? "Профіль знайдено" : "Не перевірено"}</em>

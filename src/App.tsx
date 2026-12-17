@@ -19,6 +19,7 @@ import { InvestigatorNotebookProvider } from "./components/InvestigatorNotebook/
 import { VehicleSearchProvider } from "./components/VehicleSearch/VehicleSearchContext"
 import VehicleSearchModal from "./components/VehicleSearch/VehicleSearchModal"
 import PhoneSearchPage from "./components/PhoneSearch/PhoneSearchPage"
+import InstagremApp from "./features/instagrem/InstagremApp"
 import { isPhoneSearchUnlocked, PHONE_SEARCH_OPEN_EVENT } from "./components/PhoneSearch/openPhoneSearchWindow"
 import DetectiveMenu from "./components/DetectiveMenu/DetectiveMenu"
 import NotebookTestForm from "./components/InvestigatorNotebook/NotebookTestForm"
@@ -135,8 +136,20 @@ export default function App() {
     hasUnlockedStageFive() ? "stage-five-envelope" : shouldResumeWitnessCrossCheck() ? "witness-cross-check" : hasReviewState() ? "assistant-review" : "start",
   )
   const [isPhoneSearchOpen, setIsPhoneSearchOpen] = useState(false)
+  const [isInstagremOpen, setIsInstagremOpen] = useState(false)
+  const [instagremProfileId, setInstagremProfileId] = useState<string | null>(null)
   const closePhoneSearch = useCallback(() => setIsPhoneSearchOpen(false), [])
   const [openVehicleSearchOnStageFourQuestions, setOpenVehicleSearchOnStageFourQuestions] = useState(false)
+
+  useEffect(() => {
+    const openInstagrem = (event: Event) => {
+      const detail = (event as CustomEvent<{ profileId?: string }>).detail
+      setInstagremProfileId(detail?.profileId ?? null)
+      setIsInstagremOpen(true)
+    }
+    window.addEventListener("instagrem:open", openInstagrem)
+    return () => window.removeEventListener("instagrem:open", openInstagrem)
+  }, [])
 
   useEffect(() => {
     const openPhoneSearch = () => {
@@ -380,6 +393,7 @@ export default function App() {
       <VehicleSearchModal />
 
       {isPhoneSearchOpen && <PhoneSearchPage onClose={closePhoneSearch} />}
+      {isInstagremOpen && <InstagremApp initialProfileId={instagremProfileId} onClose={() => setIsInstagremOpen(false)} />}
 
       {screen === "start" && (
         <section className="intro" aria-label="Початок гри">
