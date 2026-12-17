@@ -137,11 +137,16 @@ export default function App() {
   )
   const [isPhoneSearchOpen, setIsPhoneSearchOpen] = useState(false)
   const [isInstagremOpen, setIsInstagremOpen] = useState(false)
+  const [instagremProfileId, setInstagremProfileId] = useState<string | null>(null)
   const closePhoneSearch = useCallback(() => setIsPhoneSearchOpen(false), [])
   const [openVehicleSearchOnStageFourQuestions, setOpenVehicleSearchOnStageFourQuestions] = useState(false)
 
   useEffect(() => {
-    const openInstagrem = () => setIsInstagremOpen(true)
+    const openInstagrem = (event: Event) => {
+      const detail = (event as CustomEvent<{ profileId?: string }>).detail
+      setInstagremProfileId(detail?.profileId ?? null)
+      setIsInstagremOpen(true)
+    }
     window.addEventListener("instagrem:open", openInstagrem)
     return () => window.removeEventListener("instagrem:open", openInstagrem)
   }, [])
@@ -388,7 +393,7 @@ export default function App() {
       <VehicleSearchModal />
 
       {isPhoneSearchOpen && <PhoneSearchPage onClose={closePhoneSearch} />}
-      {isInstagremOpen && <InstagremApp onClose={() => setIsInstagremOpen(false)} />}
+      {isInstagremOpen && <InstagremApp initialProfileId={instagremProfileId} onClose={() => setIsInstagremOpen(false)} />}
 
       {screen === "start" && (
         <section className="intro" aria-label="Початок гри">
