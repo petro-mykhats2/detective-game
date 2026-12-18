@@ -12,6 +12,7 @@ import FourthEnvelope from "./scenes/FourthEnvelope/FourthEnvelope"
 import StageFourQuestions from "./scenes/StageFourQuestions/StageFourQuestions"
 import StageFourContinuation from "./scenes/StageFourContinuation/StageFourContinuation"
 import StageFiveEnvelope from "./scenes/StageFiveEnvelope/StageFiveEnvelope"
+import StageSix from "./scenes/StageSix/StageSix"
 import AssistantReview from "./scenes/AssistantReview/AssistantReview"
 import WitnessCrossCheckScreen from "./scenes/AssistantReview/WitnessCrossCheck"
 import InvestigatorNotebook from "./components/InvestigatorNotebook/InvestigatorNotebook"
@@ -43,6 +44,7 @@ type Screen =
   | "assistant-review"
   | "witness-cross-check"
   | "stage-five-envelope"
+  | "stage-six"
 
 const BACKGROUND_IMAGE = "/background.jpeg"
 const STAGE_FIVE_BACKGROUND_IMAGE = "/background-2.jpeg"
@@ -382,7 +384,7 @@ export default function App() {
       <main className={`experience is-ready experience--${screen}`}>
       <div
         className="experience__background"
-        style={{ backgroundImage: `url("${screen === "stage-five-envelope" ? STAGE_FIVE_BACKGROUND_IMAGE : BACKGROUND_IMAGE}")` }}
+        style={{ backgroundImage: `url("${screen === "stage-five-envelope" || screen === "stage-six" ? STAGE_FIVE_BACKGROUND_IMAGE : BACKGROUND_IMAGE}")` }}
         aria-hidden="true"
       />
       <div className="experience__shade" aria-hidden="true" />
@@ -574,7 +576,9 @@ export default function App() {
         />
       )}
 
-      {screen === "stage-five-envelope" && <StageFiveEnvelope />}
+      {screen === "stage-five-envelope" && <StageFiveEnvelope onContinue={() => setScreen("stage-six")} />}
+
+      {screen === "stage-six" && <StageSix onBack={() => setScreen("stage-five-envelope")} />}
 
       {screen === "terminal" && (
         <section className="terminal-screen" aria-label="Робочий термінал">
