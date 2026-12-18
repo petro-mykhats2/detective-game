@@ -153,7 +153,7 @@ export default function StageSix({ onBack }: { onBack: () => void }) {
                     <p>Можна обрати кілька напрямків або змінити свій вибір. Конкретні матеріали та результати перевірок будуть надані на наступних етапах.</p>
                   </div>
                 </div>
- : (
+              ) : (
                 <div className="stage-six-task-detail__placeholder">
                   <span className="stage-six-task-detail__placeholder-mark">///</span>
                   <div><strong>Матеріали готуються</strong><span>Інтерактивна частина цього завдання з'явиться тут пізніше.</span></div>
