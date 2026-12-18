@@ -1,4 +1,5 @@
 import { useState } from "react"
+import { useInvestigatorNotebook } from "../../components/InvestigatorNotebook/InvestigatorNotebookContext"
 import "./StageSix.css"
 
 const investigationTasks = [
@@ -34,10 +35,61 @@ const investigationTasks = [
 
 type StageSixView = "envelope" | "board"
 
+const MONEY_PLAN_SOURCE = "Етап 6 · Звідки гроші Ковальчука?"
+const MONEY_DIRECTION_NOTES: Record<string, { title: string; details: string }> = {
+  route: {
+    title: "Відпрацювати маршрут до торгового центру",
+    details: "Визначити камери зовнішнього спостереження на маршруті Ковальчука, ініціювати збереження записів та підготувати запити на їх отримання.",
+  },
+  offences: {
+    title: "Перевірити можливу причетність до іншої протиправної діяльності",
+    details: "Проаналізувати матеріали та перевірити можливі зв'язки Ковальчука з особами, які фігурують в інших епізодах або провадженнях.",
+  },
+  contacts: {
+    title: "Встановити осіб, які могли передавати йому гроші",
+    details: "Встановити та опитати близьке оточення, друзів і колег щодо додаткових заробітків, позик, боргів або незвичних фінансових домовленостей.",
+  },
+  finances: {
+    title: "Перевірити доходи та витрати Ковальчука",
+    details: "Зібрати відомості про місце роботи, офіційні доходи, майно та фінансові зобов'язання; за наявності законних підстав ініціювати отримання фінансових документів.",
+  },
+  debts: {
+    title: "Перевірити можливі борги та фінансові домовленості",
+    details: "Встановити можливих кредиторів і позичальників, перевірити відомі домовленості та з'ясувати, чи звертався Ковальчук до знайомих по фінансову допомогу.",
+  },
+}
+
 export default function StageSix({ onBack }: { onBack: () => void }) {
+  const { notes, addNote, removeNote } = useInvestigatorNotebook()
   const [view, setView] = useState<StageSixView>("envelope")
   const [activeTask, setActiveTask] = useState<number | null>(null)
-  const [selectedMoneyDirections, setSelectedMoneyDirections] = useState<string[]>([])
+  const [selectedMoneyDirections, setSelectedMoneyDirections] = useState<string[]>(() =>
+    Object.entries(MONEY_DIRECTION_NOTES)
+      .filter(([, direction]) => notes.some((note) => note.source === MONEY_PLAN_SOURCE && note.title === direction.title))
+      .map(([id]) => id),
+  )
+
+  const toggleMoneyDirection = (id: string) => {
+    const direction = MONEY_DIRECTION_NOTES[id]
+    if (!direction) return
+    const existingNote = notes.find((note) => note.source === MONEY_PLAN_SOURCE && note.title === direction.title)
+    if (selectedMoneyDirections.includes(id)) {
+      if (existingNote) removeNote(existingNote.id)
+      setSelectedMoneyDirections((current) => current.filter((item) => item !== id))
+      return
+    }
+    if (!existingNote) {
+      addNote({
+        title: direction.title,
+        details: direction.details,
+        status: "pending",
+        source: MONEY_PLAN_SOURCE,
+      })
+    }
+    setSelectedMoneyDirections((current) => current.includes(id) ? current : [...current, id])
+  }
+
+  const hasMoneyPlan = selectedMoneyDirections.length > 0
 
   const selectedTask =
     activeTask === null
@@ -117,35 +169,35 @@ export default function StageSix({ onBack }: { onBack: () => void }) {
                       <h3>Відпрацювати маршрут до торгового центру</h3>
                       <p>Встановити маршрут пересування Ковальчука перед обміном грошей, можливі зупинки та місця, де він міг із кимось зустрічатися.</p>
                       <div className="stage-six-money-direction__action"><strong>Процесуальна / оперативна дія</strong><span>Визначити камери зовнішнього спостереження на маршруті, невідкладно ініціювати збереження записів та підготувати запити на їх отримання.</span></div>
-                      <button type="button" className={selectedMoneyDirections.includes("route") ? "is-selected" : ""} onClick={() => setSelectedMoneyDirections(ids => ids.includes("route") ? ids.filter(id => id !== "route") : [...ids, "route"])}>{selectedMoneyDirections.includes("route") ? "Додано до плану ✓" : "Обрати напрямок →"}</button>
+                      <button type="button" className={selectedMoneyDirections.includes("route") ? "is-selected" : ""} onClick={() => toggleMoneyDirection("route")}>{selectedMoneyDirections.includes("route") ? "Додано до плану ✓" : "Обрати напрямок →"}</button>
                     </article>
                     <article className="stage-six-money-direction">
                       <div className="stage-six-money-direction__top"><span>02 / ІНШІ ПРАВОПОРУШЕННЯ</span><span>РОБОЧА ВЕРСІЯ</span></div>
                       <h3>Перевірити можливу причетність до іншої протиправної діяльності</h3>
                       <p>З'ясувати, чи могли кошти бути пов'язані з діяльністю, не пов'язаною безпосередньо з основним провадженням.</p>
                       <div className="stage-six-money-direction__action"><strong>Процесуальна / оперативна дія</strong><span>Проаналізувати наявні матеріали та перевірити можливі зв'язки Ковальчука з особами, які фігурують в інших епізодах або провадженнях.</span></div>
-                      <button type="button" className={selectedMoneyDirections.includes("offences") ? "is-selected" : ""} onClick={() => setSelectedMoneyDirections(ids => ids.includes("offences") ? ids.filter(id => id !== "offences") : [...ids, "offences"])}>{selectedMoneyDirections.includes("offences") ? "Додано до плану ✓" : "Обрати напрямок →"}</button>
+                      <button type="button" className={selectedMoneyDirections.includes("offences") ? "is-selected" : ""} onClick={() => toggleMoneyDirection("offences")}>{selectedMoneyDirections.includes("offences") ? "Додано до плану ✓" : "Обрати напрямок →"}</button>
                     </article>
                     <article className="stage-six-money-direction">
                       <div className="stage-six-money-direction__top"><span>03 / КОЛО СПІЛКУВАННЯ</span><span>ОПИТУВАННЯ</span></div>
                       <h3>Встановити осіб, які могли передавати йому гроші</h3>
                       <p>Перевірити, чи мав Ковальчук фінансові домовленості з друзями, знайомими або іншими особами.</p>
                       <div className="stage-six-money-direction__action"><strong>Процесуальна / оперативна дія</strong><span>Встановити та опитати близьке оточення, друзів і колег щодо додаткових заробітків, позик, боргів або незвичних фінансових домовленостей.</span></div>
-                      <button type="button" className={selectedMoneyDirections.includes("contacts") ? "is-selected" : ""} onClick={() => setSelectedMoneyDirections(ids => ids.includes("contacts") ? ids.filter(id => id !== "contacts") : [...ids, "contacts"])}>{selectedMoneyDirections.includes("contacts") ? "Додано до плану ✓" : "Обрати напрямок →"}</button>
+                      <button type="button" className={selectedMoneyDirections.includes("contacts") ? "is-selected" : ""} onClick={() => toggleMoneyDirection("contacts")}>{selectedMoneyDirections.includes("contacts") ? "Додано до плану ✓" : "Обрати напрямок →"}</button>
                     </article>
                     <article className="stage-six-money-direction">
                       <div className="stage-six-money-direction__top"><span>04 / ФІНАНСОВИЙ СТАН</span><span>АНАЛІЗ ДАНИХ</span></div>
                       <h3>Перевірити доходи та витрати Ковальчука</h3>
                       <p>Зіставити його офіційні доходи з майном, витратами та сумами, якими він оперував.</p>
                       <div className="stage-six-money-direction__action"><strong>Процесуальна / оперативна дія</strong><span>Зібрати доступні відомості про місце роботи, офіційні доходи, майно та фінансові зобов'язання; за наявності законних підстав — ініціювати отримання фінансових документів.</span></div>
-                      <button type="button" className={selectedMoneyDirections.includes("finances") ? "is-selected" : ""} onClick={() => setSelectedMoneyDirections(ids => ids.includes("finances") ? ids.filter(id => id !== "finances") : [...ids, "finances"])}>{selectedMoneyDirections.includes("finances") ? "Додано до плану ✓" : "Обрати напрямок →"}</button>
+                      <button type="button" className={selectedMoneyDirections.includes("finances") ? "is-selected" : ""} onClick={() => toggleMoneyDirection("finances")}>{selectedMoneyDirections.includes("finances") ? "Додано до плану ✓" : "Обрати напрямок →"}</button>
                     </article>
                     <article className="stage-six-money-direction">
                       <div className="stage-six-money-direction__top"><span>05 / БОРГИ ТА ЗОБОВ'ЯЗАННЯ</span><span>ДОДАТКОВА ВЕРСІЯ</span></div>
                       <h3>Перевірити можливі борги та фінансові домовленості</h3>
                       <p>Не виключено, що гроші були поверненням боргу, позикою або оплатою послуги, про яку близькі Ковальчука не знали.</p>
                       <div className="stage-six-money-direction__action"><strong>Процесуальна / оперативна дія</strong><span>Встановити можливих кредиторів і позичальників, перевірити відомі домовленості та з'ясувати, чи звертався Ковальчук до знайомих по фінансову допомогу.</span></div>
-                      <button type="button" className={selectedMoneyDirections.includes("debts") ? "is-selected" : ""} onClick={() => setSelectedMoneyDirections(ids => ids.includes("debts") ? ids.filter(id => id !== "debts") : [...ids, "debts"])}>{selectedMoneyDirections.includes("debts") ? "Додано до плану ✓" : "Обрати напрямок →"}</button>
+                      <button type="button" className={selectedMoneyDirections.includes("debts") ? "is-selected" : ""} onClick={() => toggleMoneyDirection("debts")}>{selectedMoneyDirections.includes("debts") ? "Додано до плану ✓" : "Обрати напрямок →"}</button>
                     </article>
                   </div>
                   <div className="stage-six-money-plan" aria-live="polite">
@@ -172,7 +224,7 @@ export default function StageSix({ onBack }: { onBack: () => void }) {
               <div className="stage-six-task-grid">
                 {investigationTasks.map((task) => (
                   <button
-                    className="stage-six-task"
+                    className={`stage-six-task ${task.number === "01" && hasMoneyPlan ? "is-completed" : ""}`}
                     key={task.number}
                     type="button"
                     onClick={() => setActiveTask(Number(task.number))}
@@ -180,7 +232,11 @@ export default function StageSix({ onBack }: { onBack: () => void }) {
                   >
                     <span className="stage-six-task__topline">
                       <span>НАПРЯМОК {task.number}</span>
-                      <span aria-hidden="true">↗</span>
+                      {task.number === "01" && hasMoneyPlan ? (
+                        <span className="stage-six-task__completed">ПЛАН СФОРМОВАН ✓</span>
+                      ) : (
+                        <span aria-hidden="true">↗</span>
+                      )}
                     </span>
                     <span className="stage-six-task__category">{task.category}</span>
                     <span className="stage-six-task__title">{task.title}</span>
