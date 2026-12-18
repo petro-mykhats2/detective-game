@@ -1,16 +1,19 @@
 .stage-six-screen {
-  position: relative;
+  position: absolute;
   z-index: 2;
+  inset: 0;
   display: flex;
-  height: 100%;
+  height: auto;
   min-height: 0;
   flex-direction: column;
   justify-content: flex-start;
+  overflow-x: hidden;
   overflow-y: auto;
   overscroll-behavior-y: contain;
   -webkit-overflow-scrolling: touch;
-  padding: clamp(78px, 9vh, 112px) clamp(24px, 5vw, 72px) max(32px, env(safe-area-inset-bottom));
-  scrollbar-color: #675238 #0b0e11;
+  padding: clamp(88px, 11vh, 124px) clamp(24px, 5vw, 72px) max(40px, env(safe-area-inset-bottom));
+  scrollbar-width: thin;
+  scrollbar-color: #9a7948 #0b0e11;
   color: #e8e5de;
 }
 
@@ -45,7 +48,8 @@
 .stage-six-card {
   position: relative;
   width: min(100%, 680px);
-  margin: 0 auto;
+  flex: 0 0 auto;
+  margin: 0 auto 24px;
   padding: clamp(28px, 5vw, 54px);
   overflow: hidden;
   border: 1px solid rgba(198, 164, 112, .34);
@@ -132,13 +136,31 @@
 }
 
 .stage-six-card__footer button {
-  padding: 10px 0;
-  border: 0;
-  background: transparent;
-  color: #d6b77f;
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  max-width: 100%;
+  padding: 11px 15px;
+  border: 1px solid rgba(198, 164, 112, .62);
+  border-radius: 3px;
+  background: rgba(198, 164, 112, .1);
+  color: #f0d8b3;
   cursor: pointer;
-  font: 10px "DM Mono", monospace;
-  letter-spacing: .04em;
+  font: 600 10px/1.5 Manrope, sans-serif;
+  letter-spacing: .045em;
+  text-align: center;
+  overflow-wrap: anywhere;
+  transition: background .2s ease, border-color .2s ease;
+}
+.stage-six-card__footer button:hover {
+  border-color: #d6b77f;
+  background: rgba(198, 164, 112, .2);
+}
+.stage-six-card__footer button:focus-visible {
+  outline: 2px solid #dfbd88;
+  outline-offset: 3px;
 }
 
 .stage-six-card__footer button span {
@@ -158,8 +180,16 @@
   .stage-six-topline span:last-child {
     text-align: right;
   }
+  .stage-six-screen {
+    padding: 76px 16px max(28px, env(safe-area-inset-bottom));
+  }
   .stage-six-card {
-    margin-top: 0;
+    width: 100%;
+    margin: 0 auto 18px;
+    padding: 25px 20px;
+  }
+  .stage-six-card__footer button {
+    width: 100%;
   }
   .stage-six-card__footer {
     align-items: flex-start;
