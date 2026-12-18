@@ -2,10 +2,15 @@
   position: relative;
   z-index: 2;
   display: flex;
-  min-height: 100vh;
+  height: 100%;
+  min-height: 0;
   flex-direction: column;
-  justify-content: center;
-  padding: clamp(24px, 5vw, 72px);
+  justify-content: flex-start;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
+  padding: clamp(78px, 9vh, 112px) clamp(24px, 5vw, 72px) max(32px, env(safe-area-inset-bottom));
+  scrollbar-color: #675238 #0b0e11;
   color: #e8e5de;
 }
 
@@ -40,7 +45,7 @@
 .stage-six-card {
   position: relative;
   width: min(100%, 680px);
-  margin: 40px auto 0;
+  margin: 0 auto;
   padding: clamp(28px, 5vw, 54px);
   overflow: hidden;
   border: 1px solid rgba(198, 164, 112, .34);
@@ -154,7 +159,7 @@
     text-align: right;
   }
   .stage-six-card {
-    margin-top: 55px;
+    margin-top: 0;
   }
   .stage-six-card__footer {
     align-items: flex-start;
