@@ -302,7 +302,7 @@ export default function StageSix({ onBack }: { onBack: () => void }) {
                   >
                     <span className="stage-six-task__topline">
                       <span>НАПРЯМОК {task.number}</span>
-                      {task.number === "01" && hasMoneyPlan ? (
+                      {((task.number === "01" && hasMoneyPlan) || (task.number === "02" && hasAlibiPlan)) ? (
                         <span className="stage-six-task__completed">ПЛАН СФОРМОВАН ✓</span>
                       ) : (
                         <span aria-hidden="true">↗</span>
