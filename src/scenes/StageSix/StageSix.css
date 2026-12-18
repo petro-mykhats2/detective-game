@@ -712,3 +712,121 @@
     padding: 16px;
   }
 }
+
+
+/* Stage six — money investigation directions */
+.stage-six-money-directions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px;
+}
+.stage-six-money-direction {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  padding: 19px;
+  border: 1px solid rgba(198, 164, 112, .25);
+  background: linear-gradient(145deg, rgba(34, 40, 43, .68), rgba(16, 21, 25, .78));
+}
+.stage-six-money-direction__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  color: #b9a17c;
+  font: 8px "DM Mono", monospace;
+  letter-spacing: .1em;
+}
+.stage-six-money-direction__top span:last-child {
+  color: #849197;
+  text-align: right;
+}
+.stage-six-money-direction h3 {
+  margin: 18px 0 9px;
+  color: #eeeae1;
+  font: 400 20px/1.25 Georgia, "Times New Roman", serif;
+}
+.stage-six-money-direction > p {
+  margin: 0 0 16px;
+  color: #aeb7bd;
+  font-size: 11px;
+  line-height: 1.75;
+}
+.stage-six-money-direction__action {
+  margin-top: auto;
+  padding: 13px;
+  border-left: 2px solid rgba(185, 148, 93, .65);
+  background: rgba(198, 164, 112, .055);
+}
+.stage-six-money-direction__action strong,
+.stage-six-money-direction__action span {
+  display: block;
+}
+.stage-six-money-direction__action strong {
+  margin-bottom: 6px;
+  color: #d3b27e;
+  font: 8px "DM Mono", monospace;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.stage-six-money-direction__action span {
+  color: #b9c0c2;
+  font-size: 10px;
+  line-height: 1.7;
+}
+.stage-six-money-direction > button {
+  min-height: 39px;
+  margin-top: 13px;
+  padding: 9px 12px;
+  border: 1px solid rgba(198, 164, 112, .48);
+  border-radius: 2px;
+  background: rgba(198, 164, 112, .07);
+  color: #e2c697;
+  cursor: pointer;
+  font: 600 9px Manrope, sans-serif;
+  text-align: left;
+  transition: background .2s ease, border-color .2s ease;
+}
+.stage-six-money-direction > button:hover,
+.stage-six-money-direction > button.is-selected {
+  border-color: rgba(169, 197, 169, .6);
+  background: rgba(75, 111, 85, .14);
+  color: #c2d4bf;
+}
+.stage-six-money-direction > button:focus-visible {
+  outline: 2px solid #dfbd88;
+  outline-offset: 3px;
+}
+.stage-six-money-plan {
+  margin-top: 16px;
+  padding: 17px 19px;
+  border: 1px solid rgba(198, 164, 112, .28);
+  background: rgba(198, 164, 112, .045);
+}
+.stage-six-money-plan > div {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+.stage-six-money-plan strong {
+  color: #d3b27e;
+  font: 8px "DM Mono", monospace;
+  letter-spacing: .12em;
+}
+.stage-six-money-plan span {
+  color: #aeb7bd;
+  font-size: 10px;
+}
+.stage-six-money-plan p {
+  margin: 9px 0 0;
+  color: #9da8ad;
+  font-size: 10px;
+  line-height: 1.7;
+}
+@media (max-width: 700px) {
+  .stage-six-money-directions {
+    grid-template-columns: 1fr;
+  }
+}
