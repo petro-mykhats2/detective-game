@@ -104,6 +104,23 @@ export default function StageSix({ onBack }: { onBack: () => void }) {
     setSelectedMoneyDirections((current) => current.includes(id) ? current : [...current, id])
   }
 
+
+  const [alibiClassifications, setAlibiClassifications] = useState<Record<string, string>>({})
+  const [selectedAlibiActions, setSelectedAlibiActions] = useState<string[]>(() => Object.entries(ALIBI_ACTIONS).filter(([, action]) => notes.some((note) => note.source === ALIBI_PLAN_SOURCE && note.title === action.title)).map(([id]) => id))
+  const toggleAlibiAction = (id: string) => {
+    const action = ALIBI_ACTIONS[id]
+    if (!action) return
+    const existing = notes.find((note) => note.source === ALIBI_PLAN_SOURCE && note.title === action.title)
+    if (selectedAlibiActions.includes(id)) {
+      if (existing) removeNote(existing.id)
+      setSelectedAlibiActions((current) => current.filter((item) => item !== id))
+    } else {
+      if (!existing) addNote({ title: action.title, details: action.details, status: "pending", source: ALIBI_PLAN_SOURCE })
+      setSelectedAlibiActions((current) => current.includes(id) ? current : [...current, id])
+    }
+  }
+  const hasAlibiPlan = selectedAlibiActions.length > 0 && ALIBI_EVIDENCE.every((item) => Boolean(alibiClassifications[item.id]))
+
   const hasMoneyPlan = selectedMoneyDirections.length > 0
 
   const selectedTask =
