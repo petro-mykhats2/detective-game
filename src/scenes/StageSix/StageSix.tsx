@@ -1,0 +1,202 @@
+import { useState } from "react"
+import "./StageSix.css"
+
+const investigationTasks = [
+  {
+    number: "01",
+    category: "ФІНАНСОВА ЗАЧІПКА",
+    title: "Звідки гроші Ковальчука?",
+    description:
+      "Ковальчук міняв значні суми грошей, хоча його дружина стверджувала, що родина не має таких заощаджень. Звідки взялися ці кошти? Необхідно з'ясувати їхнє походження та перевірити можливі джерела доходу.",
+  },
+  {
+    number: "02",
+    category: "АНАЛІЗ СВІДЧЕНЬ",
+    title: "Допити Бурого та Малишева",
+    description:
+      "Поверніться до показань Бурого та Малишева. Зіставте їхні слова, зверніть увагу на суперечності й визначте, наскільки свідчення узгоджуються з іншими матеріалами справи.",
+  },
+  {
+    number: "03",
+    category: "СЛІДЧІ ДІЇ",
+    title: "Обшук у Світличних",
+    description:
+      "Потрібно провести обшук у Світличних. Уважно перевірте знайдені речі та документи й визначте, які з них можуть мати значення для розслідування.",
+  },
+  {
+    number: "04",
+    category: "ПЕРЕВІРКА ЗАЧІПОК",
+    title: "Два сервіси технічного обслуговування",
+    description:
+      "У матеріалах справи фігурують два сервіси технічного обслуговування. Необхідно відпрацювати обидва заклади, встановити їхніх власників та перевірити можливий зв'язок із подіями справи.",
+  },
+]
+
+type StageSixView = "envelope" | "board"
+
+export default function StageSix({ onBack }: { onBack: () => void }) {
+  const [view, setView] = useState<StageSixView>("envelope")
+  const [activeTask, setActiveTask] = useState<number | null>(null)
+  const [selectedMoneyDirections, setSelectedMoneyDirections] = useState<string[]>([])
+
+  const selectedTask =
+    activeTask === null
+      ? null
+      : investigationTasks.find((task) => task.number === String(activeTask).padStart(2, "0"))
+
+  return (
+    <section className="stage-six-screen" aria-label="Шостий етап розслідування">
+      <div className="stage-six-topline">
+        <span><i /> ПРОДОВЖЕННЯ РОЗСЛІДУВАННЯ</span>
+        <span>ЕТАП 06 · НОВІ МАТЕРІАЛИ</span>
+      </div>
+
+      {view === "envelope" && (
+        <div className="stage-six-card" role="dialog" aria-modal="true" aria-labelledby="stage-six-title">
+          <div className="stage-six-card__classification">СЛУЖБОВЕ ПОВІДОМЛЕННЯ <span>///</span> CASE FILE 001</div>
+          <div className="stage-six-card__seal" aria-hidden="true">06</div>
+          <div className="stage-six-card__kicker">НАПАРНИК · АНДРІЙ</div>
+          <h1 id="stage-six-title">Капітане, відкрийте конверт № 6</h1>
+          <p>
+            Ми переходимо до наступної частини розслідування. Візьміть шостий
+            конверт і уважно ознайомтеся з усіма матеріалами, які в ньому містяться.
+          </p>
+          <p className="stage-six-card__note">
+            Коли будете готові продовжити, поверніться до вебпомічника.
+            На вас чекають чотири нові напрямки розслідування.
+          </p>
+          <div className="stage-six-card__footer">
+            <span><i /> МАТЕРІАЛИ КОНВЕРТА № 6</span>
+            <div className="stage-six-card__actions">
+              <button type="button" className="stage-six-card__back" onClick={onBack}>
+                Попередній етап
+              </button>
+              <button type="button" onClick={() => setView("board")}>
+                Продовжити <span>→</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {view === "board" && (
+        <div className="stage-six-board">
+          <div className="stage-six-board__heading">
+            <div className="stage-six-card__classification">РОБОЧА ПАНЕЛЬ СЛІДЧОГО <span>///</span> CASE FILE 001</div>
+            <div className="stage-six-card__kicker">НАПАРНИК · АНДРІЙ</div>
+            <h1>Оберіть напрямок розслідування</h1>
+            <p>
+              У матеріалах шостого конверта з'явилися нові зачіпки. Кожна з них
+              відкриває окремий напрямок роботи. Обирайте будь-яке завдання та
+              переходьте між ними у довільному порядку.
+            </p>
+          </div>
+
+          {selectedTask ? (
+            <article className="stage-six-task-detail" aria-labelledby="stage-six-task-title">
+              <div className="stage-six-task-detail__topline">
+                <span>ЗАВДАННЯ {selectedTask.number} / 04</span>
+                <span>НОВИЙ НАПРЯМОК</span>
+              </div>
+              <div className="stage-six-task-detail__category">{selectedTask.category}</div>
+              <h2 id="stage-six-task-title">{selectedTask.title}</h2>
+              <p>{selectedTask.description}</p>
+              {activeTask === 1 ? (
+                <div className="stage-six-money-investigation">
+                  <div className="stage-six-money-investigation__brief">
+                    <div className="stage-six-money-investigation__brief-label">ОПЕРАТИВНЕ ПОВІДОМЛЕННЯ · АНДРІЙ</div>
+                    <p>Капітане, Ковальчук обмінював значні суми, хоча його дружина стверджувала, що таких заощаджень у родини немає. Нам потрібно встановити можливе походження цих коштів.</p>
+                    <p>Поки що маємо кілька робочих версій. Визначте, які напрямки слід відпрацювати. На цьому етапі ми лише плануємо слідчі та оперативні дії — результати перевірок надійдуть окремо.</p>
+                  </div>
+                  <div className="stage-six-money-investigation__section-heading">
+                    <span>ПЛАН ВІДПРАЦЮВАННЯ</span><span>ОБЕРІТЬ НАПРЯМКИ ПЕРЕВІРКИ</span>
+                  </div>
+                  <div className="stage-six-money-directions">
+                    <article className="stage-six-money-direction">
+                      <div className="stage-six-money-direction__top"><span>01 / МАРШРУТ</span><span>ПЕРШОЧЕРГОВО</span></div>
+                      <h3>Відпрацювати маршрут до торгового центру</h3>
+                      <p>Встановити маршрут пересування Ковальчука перед обміном грошей, можливі зупинки та місця, де він міг із кимось зустрічатися.</p>
+                      <div className="stage-six-money-direction__action"><strong>Процесуальна / оперативна дія</strong><span>Визначити камери зовнішнього спостереження на маршруті, невідкладно ініціювати збереження записів та підготувати запити на їх отримання.</span></div>
+                      <button type="button" className={selectedMoneyDirections.includes("route") ? "is-selected" : ""} onClick={() => setSelectedMoneyDirections(ids => ids.includes("route") ? ids.filter(id => id !== "route") : [...ids, "route"])}>{selectedMoneyDirections.includes("route") ? "Додано до плану ✓" : "Обрати напрямок →"}</button>
+                    </article>
+                    <article className="stage-six-money-direction">
+                      <div className="stage-six-money-direction__top"><span>02 / ІНШІ ПРАВОПОРУШЕННЯ</span><span>РОБОЧА ВЕРСІЯ</span></div>
+                      <h3>Перевірити можливу причетність до іншої протиправної діяльності</h3>
+                      <p>З'ясувати, чи могли кошти бути пов'язані з діяльністю, не пов'язаною безпосередньо з основним провадженням.</p>
+                      <div className="stage-six-money-direction__action"><strong>Процесуальна / оперативна дія</strong><span>Проаналізувати наявні матеріали та перевірити можливі зв'язки Ковальчука з особами, які фігурують в інших епізодах або провадженнях.</span></div>
+                      <button type="button" className={selectedMoneyDirections.includes("offences") ? "is-selected" : ""} onClick={() => setSelectedMoneyDirections(ids => ids.includes("offences") ? ids.filter(id => id !== "offences") : [...ids, "offences"])}>{selectedMoneyDirections.includes("offences") ? "Додано до плану ✓" : "Обрати напрямок →"}</button>
+                    </article>
+                    <article className="stage-six-money-direction">
+                      <div className="stage-six-money-direction__top"><span>03 / КОЛО СПІЛКУВАННЯ</span><span>ОПИТУВАННЯ</span></div>
+                      <h3>Встановити осіб, які могли передавати йому гроші</h3>
+                      <p>Перевірити, чи мав Ковальчук фінансові домовленості з друзями, знайомими або іншими особами.</p>
+                      <div className="stage-six-money-direction__action"><strong>Процесуальна / оперативна дія</strong><span>Встановити та опитати близьке оточення, друзів і колег щодо додаткових заробітків, позик, боргів або незвичних фінансових домовленостей.</span></div>
+                      <button type="button" className={selectedMoneyDirections.includes("contacts") ? "is-selected" : ""} onClick={() => setSelectedMoneyDirections(ids => ids.includes("contacts") ? ids.filter(id => id !== "contacts") : [...ids, "contacts"])}>{selectedMoneyDirections.includes("contacts") ? "Додано до плану ✓" : "Обрати напрямок →"}</button>
+                    </article>
+                    <article className="stage-six-money-direction">
+                      <div className="stage-six-money-direction__top"><span>04 / ФІНАНСОВИЙ СТАН</span><span>АНАЛІЗ ДАНИХ</span></div>
+                      <h3>Перевірити доходи та витрати Ковальчука</h3>
+                      <p>Зіставити його офіційні доходи з майном, витратами та сумами, якими він оперував.</p>
+                      <div className="stage-six-money-direction__action"><strong>Процесуальна / оперативна дія</strong><span>Зібрати доступні відомості про місце роботи, офіційні доходи, майно та фінансові зобов'язання; за наявності законних підстав — ініціювати отримання фінансових документів.</span></div>
+                      <button type="button" className={selectedMoneyDirections.includes("finances") ? "is-selected" : ""} onClick={() => setSelectedMoneyDirections(ids => ids.includes("finances") ? ids.filter(id => id !== "finances") : [...ids, "finances"])}>{selectedMoneyDirections.includes("finances") ? "Додано до плану ✓" : "Обрати напрямок →"}</button>
+                    </article>
+                    <article className="stage-six-money-direction">
+                      <div className="stage-six-money-direction__top"><span>05 / БОРГИ ТА ЗОБОВ'ЯЗАННЯ</span><span>ДОДАТКОВА ВЕРСІЯ</span></div>
+                      <h3>Перевірити можливі борги та фінансові домовленості</h3>
+                      <p>Не виключено, що гроші були поверненням боргу, позикою або оплатою послуги, про яку близькі Ковальчука не знали.</p>
+                      <div className="stage-six-money-direction__action"><strong>Процесуальна / оперативна дія</strong><span>Встановити можливих кредиторів і позичальників, перевірити відомі домовленості та з'ясувати, чи звертався Ковальчук до знайомих по фінансову допомогу.</span></div>
+                      <button type="button" className={selectedMoneyDirections.includes("debts") ? "is-selected" : ""} onClick={() => setSelectedMoneyDirections(ids => ids.includes("debts") ? ids.filter(id => id !== "debts") : [...ids, "debts"])}>{selectedMoneyDirections.includes("debts") ? "Додано до плану ✓" : "Обрати напрямок →"}</button>
+                    </article>
+                  </div>
+                  <div className="stage-six-money-plan" aria-live="polite">
+                    <div><strong>ПЛАН СЛІДЧОЇ ГРУПИ</strong><span>{selectedMoneyDirections.length ? `Обрано напрямків: ${selectedMoneyDirections.length} із 5` : "Поки що не обрано жодного напрямку"}</span></div>
+                    <p>Можна обрати кілька напрямків або змінити свій вибір. Конкретні матеріали та результати перевірок будуть надані на наступних етапах.</p>
+                  </div>
+                </div>
+              ) : (
+                <div className="stage-six-task-detail__placeholder">
+                  <span className="stage-six-task-detail__placeholder-mark">///</span>
+                  <div><strong>Матеріали готуються</strong><span>Інтерактивна частина цього завдання з'явиться тут пізніше.</span></div>
+                </div>
+              )}
+              <button
+                type="button"
+                className="stage-six-board__back"
+                onClick={() => setActiveTask(null)}
+              >
+                <span aria-hidden="true">←</span> Повернутися до всіх напрямків
+              </button>
+            </article>
+          ) : (
+            <>
+              <div className="stage-six-task-grid">
+                {investigationTasks.map((task) => (
+                  <button
+                    className="stage-six-task"
+                    key={task.number}
+                    type="button"
+                    onClick={() => setActiveTask(Number(task.number))}
+                    aria-label={`Відкрити завдання ${task.number}: ${task.title}`}
+                  >
+                    <span className="stage-six-task__topline">
+                      <span>НАПРЯМОК {task.number}</span>
+                      <span aria-hidden="true">↗</span>
+                    </span>
+                    <span className="stage-six-task__category">{task.category}</span>
+                    <span className="stage-six-task__title">{task.title}</span>
+                    <span className="stage-six-task__description">{task.description}</span>
+                    <span className="stage-six-task__open">ВІДКРИТИ ЗАВДАННЯ <span>→</span></span>
+                  </button>
+                ))}
+              </div>
+              <div className="stage-six-board__footer">
+                <span><i /> ДОСТУПНІ ВСІ 4 НАПРЯМКИ · ПОРЯДОК ВИКОНАННЯ ВІЛЬНИЙ</span>
+                <button type="button" onClick={() => setView("envelope")}>← До повідомлення Андрія</button>
+              </div>
+            </>
+          )}
+        </div>
+      )}
+    </section>
+  )
+}

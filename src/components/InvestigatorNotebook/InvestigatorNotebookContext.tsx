@@ -25,6 +25,24 @@ export type InvestigationNote = {
   updatedAt: string
 }
 
+export type PhoneContactStatus = "important" | "suspicious" | "related" | "cleared"
+
+export type PhoneContact = {
+  id: string
+  phoneRecordId: string
+  phoneNumber: string
+  fullName: string
+  operator: string
+  country: string
+  gramnetUrl?: string
+  status: PhoneContactStatus
+  note: string
+  createdAt: string
+  updatedAt: string
+}
+
+export type AddPhoneContactInput = Omit<PhoneContact, "id" | "createdAt" | "updatedAt">
+
 export type WitnessContradictionStatus = "pending" | "розв'язано"
 
 export type WitnessContradiction = {
@@ -60,6 +78,11 @@ type InvestigatorNotebookContextValue = {
   updateNote: (id: string, patch: Partial<Omit<InvestigationNote, "id" | "createdAt">>) => void
   removeNote: (id: string) => void
   clearNotes: () => void
+  phoneContacts: PhoneContact[]
+  addPhoneContact: (input: AddPhoneContactInput) => void
+  updatePhoneContact: (id: string, patch: Partial<Pick<PhoneContact, "status" | "note">>) => void
+  removePhoneContact: (id: string) => void
+  isPhoneContactSaved: (phoneRecordId: string) => boolean
   contradictions: WitnessContradiction[]
   upsertContradiction: (input: AddWitnessContradictionInput) => string
   updateContradiction: (id: string, patch: Partial<Omit<WitnessContradiction, "id" | "createdAt">>) => void
@@ -72,6 +95,7 @@ type InvestigatorNotebookContextValue = {
 
 const STORAGE_KEY = "detective-investigation-notebook-v1"
 const CONTRADICTIONS_STORAGE_KEY = "detective-witness-contradictions-v1"
+const PHONE_CONTACTS_STORAGE_KEY = "detective-phone-contacts-v1"
 
 const NotebookContext = createContext<InvestigatorNotebookContextValue | null>(null)
 
@@ -89,6 +113,27 @@ function readNotes(): InvestigationNote[] {
         typeof note.status === "string" &&
         typeof note.createdAt === "string" &&
         typeof note.updatedAt === "string"
+    })
+  } catch {
+    return []
+  }
+}
+
+function readPhoneContacts(): PhoneContact[] {
+  try {
+    const stored = localStorage.getItem(PHONE_CONTACTS_STORAGE_KEY)
+    if (!stored) return []
+    const parsed: unknown = JSON.parse(stored)
+    if (!Array.isArray(parsed)) return []
+    return parsed.filter((item): item is PhoneContact => {
+      if (!item || typeof item !== "object") return false
+      const record = item as Record<string, unknown>
+      return typeof record.id === "string" &&
+        typeof record.phoneRecordId === "string" &&
+        typeof record.phoneNumber === "string" &&
+        typeof record.status === "string" &&
+        typeof record.createdAt === "string" &&
+        typeof record.updatedAt === "string"
     })
   } catch {
     return []
@@ -120,6 +165,7 @@ function readContradictions(): WitnessContradiction[] {
 export function InvestigatorNotebookProvider({ children }: { children: ReactNode }) {
   const [notes, setNotes] = useState<InvestigationNote[]>(readNotes)
   const [contradictions, setContradictions] = useState<WitnessContradiction[]>(readContradictions)
+  const [phoneContacts, setPhoneContacts] = useState<PhoneContact[]>(readPhoneContacts)
   const [isOpen, setIsOpen] = useState(false)
 
   useEffect(() => {
@@ -137,6 +183,14 @@ export function InvestigatorNotebookProvider({ children }: { children: ReactNode
       // Окреме сховище дає змогу відновити доручення після перезавантаження.
     }
   }, [contradictions])
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(PHONE_CONTACTS_STORAGE_KEY, JSON.stringify(phoneContacts))
+    } catch {
+      // Дані абонентів зберігаються окремо від тимчасового прогресу проходження.
+    }
+  }, [phoneContacts])
 
   const value = useMemo<InvestigatorNotebookContextValue>(
     () => ({
@@ -166,6 +220,26 @@ export function InvestigatorNotebookProvider({ children }: { children: ReactNode
       ),
       removeNote: (id) => setNotes((current) => current.filter((note) => note.id !== id)),
       clearNotes: () => setNotes([]),
+
+      phoneContacts,
+      addPhoneContact: (input) => {
+        setPhoneContacts((current) => {
+          const existing = current.find((item) => item.phoneRecordId === input.phoneRecordId)
+          const now = new Date().toISOString()
+          if (existing) {
+            return current.map((item) => item.id === existing.id
+              ? { ...item, ...input, updatedAt: now }
+              : item)
+          }
+          const id = `phone-contact-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`
+          return [{ ...input, id, note: input.note ?? "", createdAt: now, updatedAt: now }, ...current]
+        })
+      },
+      updatePhoneContact: (id, patch) => setPhoneContacts((current) => current.map((item) =>
+        item.id === id ? { ...item, ...patch, updatedAt: new Date().toISOString() } : item,
+      )),
+      removePhoneContact: (id) => setPhoneContacts((current) => current.filter((item) => item.id !== id)),
+      isPhoneContactSaved: (phoneRecordId) => phoneContacts.some((item) => item.phoneRecordId === phoneRecordId),
 
       contradictions,
       upsertContradiction: (input) => {
@@ -200,7 +274,7 @@ export function InvestigatorNotebookProvider({ children }: { children: ReactNode
       openNotebook: () => setIsOpen(true),
       closeNotebook: () => setIsOpen(false),
     }),
-    [notes, contradictions, isOpen],
+    [notes, contradictions, phoneContacts, isOpen],
   )
 
   return <NotebookContext.Provider value={value}>{children}</NotebookContext.Provider>

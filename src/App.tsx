@@ -12,6 +12,7 @@ import FourthEnvelope from "./scenes/FourthEnvelope/FourthEnvelope"
 import StageFourQuestions from "./scenes/StageFourQuestions/StageFourQuestions"
 import StageFourContinuation from "./scenes/StageFourContinuation/StageFourContinuation"
 import StageFiveEnvelope from "./scenes/StageFiveEnvelope/StageFiveEnvelope"
+import StageSix from "./scenes/StageSix/StageSix"
 import AssistantReview from "./scenes/AssistantReview/AssistantReview"
 import WitnessCrossCheckScreen from "./scenes/AssistantReview/WitnessCrossCheck"
 import InvestigatorNotebook from "./components/InvestigatorNotebook/InvestigatorNotebook"
@@ -19,6 +20,7 @@ import { InvestigatorNotebookProvider } from "./components/InvestigatorNotebook/
 import { VehicleSearchProvider } from "./components/VehicleSearch/VehicleSearchContext"
 import VehicleSearchModal from "./components/VehicleSearch/VehicleSearchModal"
 import PhoneSearchPage from "./components/PhoneSearch/PhoneSearchPage"
+import InstagremApp from "./features/instagrem/InstagremApp"
 import { isPhoneSearchUnlocked, PHONE_SEARCH_OPEN_EVENT } from "./components/PhoneSearch/openPhoneSearchWindow"
 import DetectiveMenu from "./components/DetectiveMenu/DetectiveMenu"
 import NotebookTestForm from "./components/InvestigatorNotebook/NotebookTestForm"
@@ -42,6 +44,7 @@ type Screen =
   | "assistant-review"
   | "witness-cross-check"
   | "stage-five-envelope"
+  | "stage-six"
 
 const BACKGROUND_IMAGE = "/background.jpeg"
 const STAGE_FIVE_BACKGROUND_IMAGE = "/background-2.jpeg"
@@ -135,8 +138,20 @@ export default function App() {
     hasUnlockedStageFive() ? "stage-five-envelope" : shouldResumeWitnessCrossCheck() ? "witness-cross-check" : hasReviewState() ? "assistant-review" : "start",
   )
   const [isPhoneSearchOpen, setIsPhoneSearchOpen] = useState(false)
+  const [isInstagremOpen, setIsInstagremOpen] = useState(false)
+  const [instagremProfileId, setInstagremProfileId] = useState<string | null>(null)
   const closePhoneSearch = useCallback(() => setIsPhoneSearchOpen(false), [])
   const [openVehicleSearchOnStageFourQuestions, setOpenVehicleSearchOnStageFourQuestions] = useState(false)
+
+  useEffect(() => {
+    const openInstagrem = (event: Event) => {
+      const detail = (event as CustomEvent<{ profileId?: string }>).detail
+      setInstagremProfileId(detail?.profileId ?? null)
+      setIsInstagremOpen(true)
+    }
+    window.addEventListener("instagrem:open", openInstagrem)
+    return () => window.removeEventListener("instagrem:open", openInstagrem)
+  }, [])
 
   useEffect(() => {
     const openPhoneSearch = () => {
@@ -369,7 +384,7 @@ export default function App() {
       <main className={`experience is-ready experience--${screen}`}>
       <div
         className="experience__background"
-        style={{ backgroundImage: `url("${screen === "stage-five-envelope" ? STAGE_FIVE_BACKGROUND_IMAGE : BACKGROUND_IMAGE}")` }}
+        style={{ backgroundImage: `url("${screen === "stage-five-envelope" || screen === "stage-six" ? STAGE_FIVE_BACKGROUND_IMAGE : BACKGROUND_IMAGE}")` }}
         aria-hidden="true"
       />
       <div className="experience__shade" aria-hidden="true" />
@@ -380,6 +395,7 @@ export default function App() {
       <VehicleSearchModal />
 
       {isPhoneSearchOpen && <PhoneSearchPage onClose={closePhoneSearch} />}
+      {isInstagremOpen && <InstagremApp initialProfileId={instagremProfileId} onClose={() => setIsInstagremOpen(false)} />}
 
       {screen === "start" && (
         <section className="intro" aria-label="Початок гри">
@@ -401,18 +417,23 @@ export default function App() {
               </svg>
             </button>
             {/* Тимчасова кнопка для тестування прямого переходу до службового брифінгу. Видаліть після тестів. */}
-            <button className="briefing-test-button" onClick={() => setScreen("stage-three-briefing")}>
-              ТЕСТ · ВІДКРИТИ СЛУЖБОВИЙ БРИФІНГ
-            </button>
-            <button className="briefing-test-button" onClick={() => setScreen("stage-four")}>
-              ТЕСТ · ВІДКРИТИ ЕТАП 04
-            </button>
-            <button className="briefing-test-button" onClick={() => setScreen("witness-cross-check")}>
-              ТЕСТ · ПЕРЕХРЕСНА ПЕРЕВІРКА ПОКАЗАНЬ
-            </button>
-            <button className="briefing-test-button" onClick={() => setScreen("stage-five-envelope")}>
-              ТЕСТ · ВІДКРИТИ 5 КОНВЕРТ
-            </button>
+            <div className="intro__quick-links" aria-label="Швидкий доступ до етапів для тестування">
+              <button className="briefing-test-button" onClick={() => setScreen("stage-three-briefing")}>
+                ТЕСТ · СЛУЖБОВИЙ БРИФІНГ
+              </button>
+              <button className="briefing-test-button" onClick={() => setScreen("stage-four")}>
+                ТЕСТ · ЕТАП 04
+              </button>
+              <button className="briefing-test-button" onClick={() => setScreen("witness-cross-check")}>
+                ТЕСТ · ПЕРЕХРЕСНА ПЕРЕВІРКА
+              </button>
+              <button className="briefing-test-button" onClick={() => setScreen("stage-five-envelope")}>
+                ТЕСТ · ЕТАП 05
+              </button>
+              <button className="briefing-test-button briefing-test-button--stage-six" onClick={() => setScreen("stage-six")}>
+                ШВИДКИЙ ПЕРЕХІД · ЕТАП 06
+              </button>
+            </div>
             <NotebookTestForm />
           </div>
           <div className="intro__footer">
@@ -560,7 +581,9 @@ export default function App() {
         />
       )}
 
-      {screen === "stage-five-envelope" && <StageFiveEnvelope />}
+      {screen === "stage-five-envelope" && <StageFiveEnvelope onContinue={() => setScreen("stage-six")} />}
+
+      {screen === "stage-six" && <StageSix onBack={() => setScreen("stage-five-envelope")} />}
 
       {screen === "terminal" && (
         <section className="terminal-screen" aria-label="Робочий термінал">

@@ -32,7 +32,7 @@ const RECEIVED_MATERIAL_TITLES = [
   "Повторний допит Олени Ковальчук",
 ]
 
-export default function StageFiveEnvelope() {
+export default function StageFiveEnvelope({ onContinue }: { onContinue: () => void }) {
   const scrollRef = useRef<HTMLElement>(null)
   const { notes, updateNote, addNote } = useInvestigatorNotebook()
   const [selectedSuspect, setSelectedSuspect] = useState<
@@ -1169,13 +1169,12 @@ export default function StageFiveEnvelope() {
                       <button
                         type="button"
                         className="phone-assistant__skip"
-                        disabled
+                        onClick={onContinue}
                       >
                         Перейти до наступного етапу <span>→</span>
                       </button>
                       <small>
-                        Продовжити розслідування без додаткової перевірки.
-                        Наступний етап буде доступний після його розробки.
+                        Продовжити розслідування та перейти до матеріалів шостого конверта.
                       </small>
                     </div>
                   </div>

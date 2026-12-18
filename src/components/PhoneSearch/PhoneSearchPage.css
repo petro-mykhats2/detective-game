@@ -171,3 +171,79 @@
   .phone-search-page,.phone-search-page__heading,.phone-search-panel,.phone-search-results,.phone-record { animation:none; }
   .phone-search-state__scanner i,.phone-search-state__track i { animation:none; }
 }
+
+
+/* Дії детектива в картці абонента */
+.phone-record__actions {
+  margin-top: 18px;
+  padding: 15px;
+  border: 1px solid rgba(190,149,91,.25);
+  border-radius: 4px;
+  background: rgba(3,7,9,.48);
+}
+.phone-record__actions-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+  color: #c39a5d;
+  font: 8px "DM Mono", monospace;
+  letter-spacing: .12em;
+}
+.phone-record__actions-heading em {
+  color: #8db69e;
+  font-style: normal;
+}
+.phone-record__actions-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 10px;
+}
+.phone-record__action-button,
+.phone-record__actions-controls label select {
+  min-height: 39px;
+  padding: 9px 12px;
+  border: 1px solid rgba(190,149,91,.42);
+  border-radius: 3px;
+  background: rgba(20,25,28,.9);
+  color: #e8dfd1;
+  font: 10px "DM Mono", monospace;
+}
+.phone-record__action-button { cursor: pointer; }
+.phone-record__action-button:hover {
+  border-color: rgba(195,154,93,.85);
+  background: rgba(190,149,91,.12);
+}
+.phone-record__action-button--saved {
+  border-color: rgba(128,183,155,.45);
+  color: #a7cbb4;
+}
+.phone-record__actions-controls label {
+  display: grid;
+  gap: 6px;
+}
+.phone-record__actions-controls label span {
+  color: #84909a;
+  font: 8px "DM Mono", monospace;
+  letter-spacing: .08em;
+}
+.phone-record__actions-controls label select {
+  min-width: 190px;
+  cursor: pointer;
+}
+.phone-record__actions > p {
+  margin: 10px 0 0;
+  color: #77838c;
+  font-size: 9px;
+  line-height: 1.6;
+}
+@media (max-width: 620px) {
+  .phone-record__actions-controls {
+    align-items: stretch;
+    flex-direction: column;
+  }
+  .phone-record__actions-controls > button,
+  .phone-record__actions-controls label select { width: 100%; }
+}

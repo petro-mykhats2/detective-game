@@ -55,6 +55,11 @@ export default function DetectiveMenu() {
     openPhoneSearchWindow()
   }
 
+  function openInstagremFromMenu() {
+    closeMenu()
+    window.dispatchEvent(new Event("instagrem:open"))
+  }
+
   return (
     <>
       <button
@@ -144,6 +149,25 @@ export default function DetectiveMenu() {
                 <span className="detective-menu__item-copy">
                   <strong>Пошук транспортного засобу</strong>
                   <small>Перевірка номерного знака та даних НАІС МВС</small>
+                </span>
+                <span className="detective-menu__item-arrow" aria-hidden="true">→</span>
+              </button>
+
+              <button
+                type="button"
+                className="detective-menu__item"
+                onClick={openInstagremFromMenu}
+              >
+                <span className="detective-menu__item-icon detective-menu__item-icon--instagrem" aria-hidden="true">
+                  <svg viewBox="0 0 32 32">
+                    <rect x="5.5" y="5.5" width="21" height="21" rx="6" />
+                    <circle cx="16" cy="16" r="5" />
+                    <circle cx="23" cy="9.5" r="1.2" />
+                  </svg>
+                </span>
+                <span className="detective-menu__item-copy">
+                  <strong>Instagrem</strong>
+                  <small>Соціальна мережа та профілі фігурантів</small>
                 </span>
                 <span className="detective-menu__item-arrow" aria-hidden="true">→</span>
               </button>

@@ -193,6 +193,16 @@
           "dateFound": "2026-07-10",
           "verification": "unverified",
           "status": "private"
+        },
+        {
+          "platform": "GramNet",
+          "icon": "instagram",
+          "username": "den_krav",
+          "url": "/social/gramnet/den_krav",
+          "sourceUrl": null,
+          "dateFound": "2026-12-14",
+          "verification": "unverified",
+          "status": "private"
         }
       ],
       "marketplace": [],
@@ -216,7 +226,7 @@
         }
       ],
       "createdAt": "2026-07-12",
-      "updatedAt": "2026-07-12"
+      "updatedAt": "2026-12-14"
     },
     {
       "id": "PHONE-004",
@@ -386,6 +396,16 @@
           "dateFound": "2026-07-10",
           "verification": "verified",
           "status": "active"
+        },
+        {
+          "platform": "GramNet",
+          "icon": "instagram",
+          "username": "svitlych_404",
+          "url": "/social/gramnet/svitlych_404",
+          "sourceUrl": null,
+          "dateFound": "2026-12-14",
+          "verification": "unverified",
+          "status": "private"
         }
       ],
       "marketplace": [
@@ -418,7 +438,7 @@
         }
       ],
       "createdAt": "2026-07-12",
-      "updatedAt": "2026-07-12"
+      "updatedAt": "2026-12-14"
     },
     {
       "id": "PHONE-007",
@@ -642,13 +662,18 @@
         "fullName": "Малишев Дмитро Олегович",
         "aliases": [
           "Дмитро Малишев",
-          "Діма Городище"
+          "Діма Городище",
+          "Малишев Д. О.",
+          "Дмитро ФОП",
+          "Діма Прадо"
         ],
         "category": "private"
       },
       "callerId": [
         "Дмитро Малишев",
-        "Діма Городище"
+        "Діма Городище",
+        "Малишев Д. О.",
+        "Дмитро ФОП"
       ],
       "socialProfiles": [
         {
@@ -670,6 +695,26 @@
           "dateFound": "2026-07-10",
           "verification": "verified",
           "status": "active"
+        },
+        {
+          "platform": "TeleChat",
+          "icon": "telegram",
+          "username": "dmytro_malyshev79",
+          "url": "/social/telechat/dmytro_malyshev79",
+          "sourceUrl": null,
+          "dateFound": "2026-07-10",
+          "verification": "verified",
+          "status": "active"
+        },
+        {
+          "platform": "GramNet",
+          "icon": "instagram",
+          "username": "dima.malyshev_79",
+          "url": "/social/instagram/dima.malyshev_79",
+          "sourceUrl": null,
+          "dateFound": "2026-07-10",
+          "verification": "verified",
+          "status": "active"
         }
       ],
       "marketplace": [],
@@ -680,7 +725,9 @@
         "publicAddress": null
       },
       "notes": [
-        "Мешканець с. Городище; нейтральний абонент із вигрузки базової станції."
+        "Уродженець м. Дністровськ (дата народження: 05.08.1979 р., РНОКПП: 6735963199). Зареєстрований за адресою: с. Городище, вул. Лісова, буд. 7; фактично проживає: м. Дністровськ, вул. Коновальця, буд. 7, кв. 6.",
+        "Приватний підприємець (ФОП Малишев Д. О.). Власник чорного позашляховика Toyota Land Cruiser Prado (д.н.з. РЕ 2399 EH).",
+        "Нейтральний свідок (допитаний 09.07.2026 р.): абонент із вигрузки базової станції, чий автомобіль зафіксовано камерою № 3 системи «Відеоконтроль» 06.07.2026 о 22:20:42 у напрямку с. Рясне та о 23:15:46 при поверненні до м. Дністровськ."
       ],
       "sources": [
         {
@@ -688,11 +735,11 @@
           "name": "Довідник абонентів",
           "description": "Зведена база номерів та мережевих профілів користувачів",
           "url": null,
-          "dateAdded": "2026-07-12"
+          "dateAdded": "2026-07-10"
         }
       ],
-      "createdAt": "2026-07-12",
-      "updatedAt": "2026-07-12"
+      "createdAt": "2026-07-10",
+      "updatedAt": "2026-07-10"
     },
     {
       "id": "PHONE-011",
@@ -1651,7 +1698,7 @@
         "publicAddress": null
       },
       "notes": [
-        "Сестра Кравченка Д. Д.; заміжня, змінила прізвище з Кравченко на Лисенко. Публікує багато особистих і сімейних фото."
+        "Цивільна дружина Кравченка Дениса Дмитровича. Публікує багато особистих і сімейних фото."
       ],
       "sources": [
         {
@@ -1663,7 +1710,7 @@
         }
       ],
       "createdAt": "2026-07-12",
-      "updatedAt": "2026-07-12"
+      "updatedAt": "2026-12-14"
     },
     {
       "id": "PHONE-026",
@@ -2890,6 +2937,74 @@
       "notes": [
         "Уродженець м. Дністровськ (зареєстрований за адресою: вул. Залізнична, буд. 18, кв. 34; дата народження: 14.10.1981 р.), проживає та працює у м. Вроцлав (Польща).",
         "Колишній власник автомобіля Ford Focus (2007 р. в., сірий колір, д.н.з. АХ 4772 ВХ), який продав на авторозборку навесні 2025 року."
+      ],
+      "sources": [
+        {
+          "type": "game_database",
+          "name": "Довідник абонентів",
+          "description": "Зведена база номерів та мережевих профілів користувачів",
+          "url": null,
+          "dateAdded": "2026-07-10"
+        }
+      ],
+      "createdAt": "2026-07-10",
+      "updatedAt": "2026-07-10"
+    },
+    {
+      "id": "PHONE-045",
+      "phone": {
+        "number": "+380904826153",
+        "normalized": "380904826153",
+        "country": "UA",
+        "operator": "Dnicell"
+      },
+      "identity": {
+        "fullName": "Бойко Роман Михайлович",
+        "aliases": [
+          "Роман Бойко",
+          "Бойко Р. М.",
+          "Роман Михайлович",
+          "Рома Бойко"
+        ],
+        "category": "private"
+      },
+      "callerId": [
+        "Роман Бойко",
+        "Бойко Р. М.",
+        "Роман Михайлович"
+      ],
+      "socialProfiles": [
+        {
+          "platform": "TeleChat",
+          "icon": "telegram",
+          "username": "roman.boyko86",
+          "url": "/social/telechat/roman.boyko86",
+          "sourceUrl": null,
+          "dateFound": "2026-07-10",
+          "verification": "verified",
+          "status": "active"
+        },
+        {
+          "platform": "VibroChat",
+          "icon": "viber",
+          "username": "r.boyko86",
+          "url": "/social/vibrochat/r.boyko86",
+          "sourceUrl": null,
+          "dateFound": "2026-07-10",
+          "verification": "verified",
+          "status": "active"
+        }
+      ],
+      "marketplace": [],
+      "business": {
+        "isBusiness": false,
+        "companyName": null,
+        "website": null,
+        "publicAddress": null
+      },
+      "notes": [
+        "Свідок у справі — власник автомобіля, чиї номерні знаки використовувалися як номери-двійники на іншому авто під час подій біля С/Т «Зелений Гай».",
+        "Номер телефону (+380904826153) та нікнейми в соцмережах згенеровано — за потреби підстав точний номер, адресу та марку/д.н.з. авто з протоколу його допиту."
       ],
       "sources": [
         {
