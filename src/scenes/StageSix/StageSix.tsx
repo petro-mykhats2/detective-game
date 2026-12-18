@@ -37,8 +37,7 @@ type StageSixView = "envelope" | "board"
 export default function StageSix({ onBack }: { onBack: () => void }) {
   const [view, setView] = useState<StageSixView>("envelope")
   const [activeTask, setActiveTask] = useState<number | null>(null)
-  const [viewedCameraIds, setViewedCameraIds] = useState<string[]>([])
-  const [routeReconstructed, setRouteReconstructed] = useState(false)
+  const [selectedMoneyDirections, setSelectedMoneyDirections] = useState<string[]>([])
 
   const selectedTask =
     activeTask === null
@@ -106,48 +105,55 @@ export default function StageSix({ onBack }: { onBack: () => void }) {
                 <div className="stage-six-money-investigation">
                   <div className="stage-six-money-investigation__brief">
                     <div className="stage-six-money-investigation__brief-label">ОПЕРАТИВНЕ ПОВІДОМЛЕННЯ · АНДРІЙ</div>
-                    <p>Капітане, Ковальчук обмінював значні суми, хоча його дружина говорила, що таких заощаджень у родини немає. Треба з'ясувати, звідки в нього ці гроші.</p>
-                    <p>За наявними даними, перед обміном Ковальчук приїжджав до торгового центру. Відновімо його маршрут за камерами спостереження. Запросіть записи з потрібних точок і зіставте їх.</p>
+                    <p>Капітане, Ковальчук обмінював значні суми, хоча його дружина стверджувала, що таких заощаджень у родини немає. Нам потрібно встановити можливе походження цих коштів.</p>
+                    <p>Поки що маємо кілька робочих версій. Визначте, які напрямки слід відпрацювати. На цьому етапі ми лише плануємо слідчі та оперативні дії — результати перевірок надійдуть окремо.</p>
                   </div>
                   <div className="stage-six-money-investigation__section-heading">
-                    <span>01 / ВІДЕОСПОСТЕРЕЖЕННЯ</span><span>ОБЕРІТЬ КАМЕРИ ДЛЯ ПЕРЕВІРКИ</span>
+                    <span>ПЛАН ВІДПРАЦЮВАННЯ</span><span>ОБЕРІТЬ НАПРЯМКИ ПЕРЕВІРКИ</span>
                   </div>
-                  <div className="stage-six-camera-grid">
-                    <article className="stage-six-camera">
-                      <div className="stage-six-camera__number">CAM 01</div>
-                      <div className="stage-six-camera__visual stage-six-camera__visual--street" aria-hidden="true"><span className="stage-six-camera__rec">● REC</span><span className="stage-six-camera__visual-code">STREET / 04</span></div>
-                      <h3>Перехрестя біля центральної вулиці</h3>
-                      <p>Міська камера. Перевіряємо, чи їхав автомобіль Ковальчука в напрямку торгового центру.</p>
-                      {viewedCameraIds.includes("street") ? <div className="stage-six-camera__result"><strong>✓ ЗАПИС ПЕРЕГЛЯНУТО</strong><p>Зафіксовано автомобіль, схожий на автомобіль Ковальчука. Він рухається в бік торгового центру.</p></div> : <button type="button" onClick={() => setViewedCameraIds((ids) => [...ids, "street"])}>Запросити запис <span>→</span></button>}
+                  <div className="stage-six-money-directions">
+                    <article className="stage-six-money-direction">
+                      <div className="stage-six-money-direction__top"><span>01 / МАРШРУТ</span><span>ПЕРШОЧЕРГОВО</span></div>
+                      <h3>Відпрацювати маршрут до торгового центру</h3>
+                      <p>Встановити маршрут пересування Ковальчука перед обміном грошей, можливі зупинки та місця, де він міг із кимось зустрічатися.</p>
+                      <div className="stage-six-money-direction__action"><strong>Процесуальна / оперативна дія</strong><span>Визначити камери зовнішнього спостереження на маршруті, невідкладно ініціювати збереження записів та підготувати запити на їх отримання.</span></div>
+                      <button type="button" className={selectedMoneyDirections.includes("route") ? "is-selected" : ""} onClick={() => setSelectedMoneyDirections(ids => ids.includes("route") ? ids.filter(id => id !== "route") : [...ids, "route"])}>{selectedMoneyDirections.includes("route") ? "Додано до плану ✓" : "Обрати напрямок →"}</button>
                     </article>
-                    <article className="stage-six-camera">
-                      <div className="stage-six-camera__number">CAM 02</div>
-                      <div className="stage-six-camera__visual stage-six-camera__visual--parking" aria-hidden="true"><span className="stage-six-camera__rec">● REC</span><span className="stage-six-camera__visual-code">PARKING / 02</span></div>
-                      <h3>В'їзд на парковку торгового центру</h3>
-                      <p>Камера на в'їзді до паркінгу. Встановлюємо, чи прибув Ковальчук на своєму автомобілі.</p>
-                      {viewedCameraIds.includes("parking") ? <div className="stage-six-camera__result"><strong>✓ ЗАПИС ПЕРЕГЛЯНУТО</strong><p>Схожий автомобіль заїжджає на парковку. Час збігається з рухом на попередній камері.</p></div> : <button type="button" onClick={() => setViewedCameraIds((ids) => [...ids, "parking"])}>Запросити запис <span>→</span></button>}
+                    <article className="stage-six-money-direction">
+                      <div className="stage-six-money-direction__top"><span>02 / ІНШІ ПРАВОПОРУШЕННЯ</span><span>РОБОЧА ВЕРСІЯ</span></div>
+                      <h3>Перевірити можливу причетність до іншої протиправної діяльності</h3>
+                      <p>З'ясувати, чи могли кошти бути пов'язані з діяльністю, не пов'язаною безпосередньо з основним провадженням.</p>
+                      <div className="stage-six-money-direction__action"><strong>Процесуальна / оперативна дія</strong><span>Проаналізувати наявні матеріали та перевірити можливі зв'язки Ковальчука з особами, які фігурують в інших епізодах або провадженнях.</span></div>
+                      <button type="button" className={selectedMoneyDirections.includes("offences") ? "is-selected" : ""} onClick={() => setSelectedMoneyDirections(ids => ids.includes("offences") ? ids.filter(id => id !== "offences") : [...ids, "offences"])}>{selectedMoneyDirections.includes("offences") ? "Додано до плану ✓" : "Обрати напрямок →"}</button>
                     </article>
-                    <article className="stage-six-camera">
-                      <div className="stage-six-camera__number">CAM 03</div>
-                      <div className="stage-six-camera__visual stage-six-camera__visual--entrance" aria-hidden="true"><span className="stage-six-camera__rec">● REC</span><span className="stage-six-camera__visual-code">ENTRANCE / 01</span></div>
-                      <h3>Головний вхід до торгового центру</h3>
-                      <p>Камера біля входу. Перевіряємо, чи зустрічався Ковальчук із кимось після відвідування ТЦ.</p>
-                      {viewedCameraIds.includes("entrance") ? <div className="stage-six-camera__result"><strong>✓ ЗАПИС ПЕРЕГЛЯНУТО</strong><p>Ковальчук виходить із торгового центру та зустрічається з невідомим чоловіком. Деталей розмови не розібрати.</p></div> : <button type="button" onClick={() => setViewedCameraIds((ids) => [...ids, "entrance"])}>Запросити запис <span>→</span></button>}
+                    <article className="stage-six-money-direction">
+                      <div className="stage-six-money-direction__top"><span>03 / КОЛО СПІЛКУВАННЯ</span><span>ОПИТУВАННЯ</span></div>
+                      <h3>Встановити осіб, які могли передавати йому гроші</h3>
+                      <p>Перевірити, чи мав Ковальчук фінансові домовленості з друзями, знайомими або іншими особами.</p>
+                      <div className="stage-six-money-direction__action"><strong>Процесуальна / оперативна дія</strong><span>Встановити та опитати близьке оточення, друзів і колег щодо додаткових заробітків, позик, боргів або незвичних фінансових домовленостей.</span></div>
+                      <button type="button" className={selectedMoneyDirections.includes("contacts") ? "is-selected" : ""} onClick={() => setSelectedMoneyDirections(ids => ids.includes("contacts") ? ids.filter(id => id !== "contacts") : [...ids, "contacts"])}>{selectedMoneyDirections.includes("contacts") ? "Додано до плану ✓" : "Обрати напрямок →"}</button>
+                    </article>
+                    <article className="stage-six-money-direction">
+                      <div className="stage-six-money-direction__top"><span>04 / ФІНАНСОВИЙ СТАН</span><span>АНАЛІЗ ДАНИХ</span></div>
+                      <h3>Перевірити доходи та витрати Ковальчука</h3>
+                      <p>Зіставити його офіційні доходи з майном, витратами та сумами, якими він оперував.</p>
+                      <div className="stage-six-money-direction__action"><strong>Процесуальна / оперативна дія</strong><span>Зібрати доступні відомості про місце роботи, офіційні доходи, майно та фінансові зобов'язання; за наявності законних підстав — ініціювати отримання фінансових документів.</span></div>
+                      <button type="button" className={selectedMoneyDirections.includes("finances") ? "is-selected" : ""} onClick={() => setSelectedMoneyDirections(ids => ids.includes("finances") ? ids.filter(id => id !== "finances") : [...ids, "finances"])}>{selectedMoneyDirections.includes("finances") ? "Додано до плану ✓" : "Обрати напрямок →"}</button>
+                    </article>
+                    <article className="stage-six-money-direction">
+                      <div className="stage-six-money-direction__top"><span>05 / БОРГИ ТА ЗОБОВ'ЯЗАННЯ</span><span>ДОДАТКОВА ВЕРСІЯ</span></div>
+                      <h3>Перевірити можливі борги та фінансові домовленості</h3>
+                      <p>Не виключено, що гроші були поверненням боргу, позикою або оплатою послуги, про яку близькі Ковальчука не знали.</p>
+                      <div className="stage-six-money-direction__action"><strong>Процесуальна / оперативна дія</strong><span>Встановити можливих кредиторів і позичальників, перевірити відомі домовленості та з'ясувати, чи звертався Ковальчук до знайомих по фінансову допомогу.</span></div>
+                      <button type="button" className={selectedMoneyDirections.includes("debts") ? "is-selected" : ""} onClick={() => setSelectedMoneyDirections(ids => ids.includes("debts") ? ids.filter(id => id !== "debts") : [...ids, "debts"])}>{selectedMoneyDirections.includes("debts") ? "Додано до плану ✓" : "Обрати напрямок →"}</button>
                     </article>
                   </div>
-                  {viewedCameraIds.length === 3 && !routeReconstructed && <div className="stage-six-route-action"><div><strong>Усі три записи отримано</strong><span>Зіставте час і напрямок руху автомобіля.</span></div><button type="button" onClick={() => setRouteReconstructed(true)}>Зіставити записи <span>→</span></button></div>}
-                  {routeReconstructed && <div className="stage-six-route-result" aria-live="polite">
-                    <div className="stage-six-route-result__label">02 / РЕЗУЛЬТАТ ВІДПРАЦЮВАННЯ</div>
-                    <h3>Маршрут Ковальчука підтверджено</h3>
-                    <ol>
-                      <li><span>01</span><div><strong>Міська вулиця</strong><small>Автомобіль рухається в напрямку торгового центру.</small></div></li>
-                      <li><span>02</span><div><strong>Парковка торгового центру</strong><small>Автомобіль заїжджає на територію паркінгу.</small></div></li>
-                      <li><span>03</span><div><strong>Головний вхід</strong><small>Після відвідування ТЦ Ковальчук зустрічається з невідомим чоловіком.</small></div></li>
-                    </ol>
-                    <div className="stage-six-route-result__conclusion"><strong>НОВА ЗАЧІПКА</strong><p>Запис підтверджує зустріч, але не дає змоги встановити особу чоловіка або побачити, що саме відбувалося між ними. Потрібен додатковий доказ. Матеріали наступного конверта можуть допомогти встановити особу незнайомця.</p></div>
-                  </div>}
+                  <div className="stage-six-money-plan" aria-live="polite">
+                    <div><strong>ПЛАН СЛІДЧОЇ ГРУПИ</strong><span>{selectedMoneyDirections.length ? `Обрано напрямків: ${selectedMoneyDirections.length} із 5` : "Поки що не обрано жодного напрямку"}</span></div>
+                    <p>Можна обрати кілька напрямків або змінити свій вибір. Конкретні матеріали та результати перевірок будуть надані на наступних етапах.</p>
+                  </div>
                 </div>
-              ) : (
+ : (
                 <div className="stage-six-task-detail__placeholder">
                   <span className="stage-six-task-detail__placeholder-mark">///</span>
                   <div><strong>Матеріали готуються</strong><span>Інтерактивна частина цього завдання з'явиться тут пізніше.</span></div>
