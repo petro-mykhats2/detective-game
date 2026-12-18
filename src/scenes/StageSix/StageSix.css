@@ -852,3 +852,130 @@
 .stage-six-task.is-completed .stage-six-task__open {
   color: #a9c49d;
 }
+
+
+/* Stage six — alibi review */
+.stage-six-alibi-investigation { margin-top: 28px; }
+.stage-six-alibi-brief {
+  padding: 21px 23px;
+  border-left: 2px solid #b9945d;
+  background: rgba(198, 164, 112, .065);
+}
+.stage-six-alibi-brief p {
+  margin: 12px 0 0;
+  color: #c1c6c8;
+  font-size: 12px;
+  line-height: 1.85;
+}
+.stage-six-alibi-section-title {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin: 28px 0 13px;
+  color: #b9a17c;
+  font: 9px "DM Mono", monospace;
+  letter-spacing: .12em;
+}
+.stage-six-alibi-section-title span:last-child { color: #89969b; text-align: right; }
+.stage-six-alibi-evidence, .stage-six-alibi-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.stage-six-alibi-evidence__card, .stage-six-alibi-action {
+  min-width: 0;
+  padding: 18px;
+  border: 1px solid rgba(198, 164, 112, .25);
+  background: linear-gradient(145deg, rgba(34, 40, 43, .68), rgba(16, 21, 25, .78));
+}
+.stage-six-alibi-evidence__eyebrow, .stage-six-alibi-action__number {
+  color: #b9a17c;
+  font: 8px "DM Mono", monospace;
+  letter-spacing: .12em;
+}
+.stage-six-alibi-evidence__card h3, .stage-six-alibi-action h3 {
+  margin: 12px 0 8px;
+  color: #eeeae1;
+  font: 400 19px/1.25 Georgia, "Times New Roman", serif;
+}
+.stage-six-alibi-evidence__card p, .stage-six-alibi-action p {
+  margin: 0 0 15px;
+  color: #aeb7bd;
+  font-size: 10px;
+  line-height: 1.75;
+}
+.stage-six-alibi-evidence__choices { display: grid; gap: 7px; }
+.stage-six-alibi-evidence__choices button {
+  min-height: 35px;
+  padding: 8px 10px;
+  border: 1px solid rgba(198, 164, 112, .25);
+  background: rgba(5, 9, 12, .28);
+  color: #aeb7bd;
+  cursor: pointer;
+  font: 500 9px Manrope, sans-serif;
+  text-align: left;
+}
+.stage-six-alibi-evidence__choices button:hover, .stage-six-alibi-evidence__choices button.is-active {
+  border-color: rgba(198, 164, 112, .72);
+  background: rgba(198, 164, 112, .13);
+  color: #e2c697;
+}
+.stage-six-alibi-evidence__choices button:focus-visible, .stage-six-alibi-action button:focus-visible {
+  outline: 2px solid #dfbd88;
+  outline-offset: 3px;
+}
+.stage-six-alibi-progress, .stage-six-alibi-summary {
+  margin-top: 13px;
+  padding: 15px 17px;
+  border: 1px solid rgba(198, 164, 112, .25);
+  background: rgba(198, 164, 112, .045);
+}
+.stage-six-alibi-progress { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+.stage-six-alibi-progress strong, .stage-six-alibi-summary strong {
+  color: #d3b27e;
+  font: 8px "DM Mono", monospace;
+  letter-spacing: .12em;
+}
+.stage-six-alibi-progress span, .stage-six-alibi-summary span {
+  color: #aeb7bd;
+  font-size: 10px;
+}
+.stage-six-alibi-action { display: flex; flex-direction: column; }
+.stage-six-alibi-action p { flex: 1; }
+.stage-six-alibi-action button {
+  min-height: 38px;
+  margin-top: auto;
+  padding: 9px 11px;
+  border: 1px solid rgba(198, 164, 112, .48);
+  background: rgba(198, 164, 112, .07);
+  color: #e2c697;
+  cursor: pointer;
+  font: 600 9px Manrope, sans-serif;
+  text-align: left;
+}
+.stage-six-alibi-action button.is-selected {
+  border-color: rgba(169, 197, 169, .6);
+  background: rgba(75, 111, 85, .14);
+  color: #c2d4bf;
+}
+.stage-six-alibi-summary > div { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+.stage-six-alibi-summary p {
+  margin: 11px 0 0;
+  color: #aeb7bd;
+  font-size: 10px;
+  line-height: 1.75;
+}
+.stage-six-alibi-summary .stage-six-alibi-summary__status {
+  padding-top: 11px;
+  border-top: 1px solid rgba(230, 224, 214, .1);
+  color: #d3b27e;
+  font: 8px "DM Mono", monospace;
+  letter-spacing: .08em;
+}
+@media (max-width: 700px) {
+  .stage-six-alibi-evidence, .stage-six-alibi-actions { grid-template-columns: 1fr; }
+  .stage-six-alibi-brief { padding: 17px; }
+  .stage-six-alibi-section-title { flex-direction: column; }
+  .stage-six-alibi-section-title span:last-child { text-align: left; }
+}
