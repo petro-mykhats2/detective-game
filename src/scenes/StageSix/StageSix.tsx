@@ -59,6 +59,21 @@ const MONEY_DIRECTION_NOTES: Record<string, { title: string; details: string }> 
   },
 }
 
+const ALIBI_PLAN_SOURCE = "Етап 6 · Перевірка алібі Бурого та Малишева"
+const ALIBI_ACTIONS: Record<string, { title: string; details: string }> = {
+  buriyFriend: { title: "Повторно допитати товариша Бурого", details: "Уточнити час зустрічі, її тривалість і деталі, які можна перевірити незалежно." },
+  buriyVerify: { title: "Незалежно перевірити алібі Бурого", details: "Перевірити незалежні джерела, які можуть підтвердити маршрут і перебування Бурого." },
+  malyshevOriginal: { title: "Отримати оригінали відеозаписів щодо Малишева", details: "Забезпечити збереження та офіційне отримання оригінальних файлів із камер." },
+  malyshevExpert: { title: "Перевірити цілісність і часові дані відео", details: "Перевірити метадані, часові мітки, безперервність запису та можливі ознаки редагування." },
+  compare: { title: "Зіставити обидва алібі з матеріалами справи", details: "Порівняти часові проміжки та маршрути з іншими відомостями у справі." },
+}
+const ALIBI_EVIDENCE = [
+  { id: "buriy", person: "Бурий", title: "Підтвердження товариша", detail: "Товариш підтверджує перебування Бурого в нього лише усно." },
+  { id: "malyshev", person: "Малишев", title: "Відео від товариша", detail: "Товариш Малишева надав відеозапис, який має підтвердити його перебування в гостях." },
+  { id: "blindspot", person: "Обидва маршрути", title: "Сліпа зона камер", detail: "Обидва автомобілі були поза оглядом камер у критичний проміжок. Це саме по собі нічого не доводить." },
+] as const
+
+
 export default function StageSix({ onBack }: { onBack: () => void }) {
   const { notes, addNote, removeNote } = useInvestigatorNotebook()
   const [view, setView] = useState<StageSixView>("envelope")
