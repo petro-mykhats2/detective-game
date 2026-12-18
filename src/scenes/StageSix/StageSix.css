@@ -454,3 +454,261 @@
     flex-direction: column;
   }
 }
+
+
+/* Stage six — financial investigation */
+.stage-six-money-investigation {
+  margin-top: 28px;
+}
+.stage-six-money-investigation__brief {
+  padding: 22px 24px;
+  border-left: 2px solid #b9945d;
+  background: rgba(198, 164, 112, .065);
+}
+.stage-six-money-investigation__brief-label,
+.stage-six-money-investigation__section-heading,
+.stage-six-camera__number,
+.stage-six-camera__visual-code,
+.stage-six-camera__rec,
+.stage-six-route-result__label {
+  color: #b9a17c;
+  font: 9px "DM Mono", monospace;
+  letter-spacing: .13em;
+}
+.stage-six-money-investigation__brief p {
+  margin: 13px 0 0;
+  color: #c1c6c8;
+  font-size: 12px;
+  line-height: 1.85;
+}
+.stage-six-money-investigation__section-heading {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 30px 0 14px;
+  color: #aeb7bd;
+}
+.stage-six-money-investigation__section-heading span:first-child {
+  color: #d3b27e;
+}
+.stage-six-camera-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.stage-six-camera {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  padding: 15px;
+  border: 1px solid rgba(198, 164, 112, .25);
+  background: rgba(7, 11, 14, .42);
+}
+.stage-six-camera__number {
+  margin-bottom: 12px;
+}
+.stage-six-camera__visual {
+  position: relative;
+  display: flex;
+  height: 112px;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 10px;
+  overflow: hidden;
+  border: 1px solid rgba(159, 173, 174, .18);
+  background-color: #20292b;
+  background-image: linear-gradient(rgba(7, 12, 14, .3), rgba(7, 12, 14, .68)), repeating-linear-gradient(0deg, transparent 0 19px, rgba(220, 230, 220, .07) 20px), repeating-linear-gradient(90deg, transparent 0 27px, rgba(220, 230, 220, .06) 28px);
+}
+.stage-six-camera__visual--street {
+  background-image: linear-gradient(145deg, transparent 35%, rgba(5, 9, 12, .65) 36% 61%, transparent 62%), linear-gradient(rgba(7, 12, 14, .24), rgba(7, 12, 14, .7)), repeating-linear-gradient(0deg, transparent 0 19px, rgba(220, 230, 220, .07) 20px);
+}
+.stage-six-camera__visual--parking {
+  background-image: linear-gradient(90deg, transparent 20%, rgba(5, 9, 12, .65) 21% 23%, transparent 24% 72%, rgba(5, 9, 12, .65) 73% 75%, transparent 76%), linear-gradient(rgba(7, 12, 14, .2), rgba(7, 12, 14, .72));
+}
+.stage-six-camera__visual--entrance {
+  background-image: linear-gradient(90deg, rgba(5, 9, 12, .65) 0 18%, transparent 19% 81%, rgba(5, 9, 12, .65) 82%), linear-gradient(rgba(7, 12, 14, .2), rgba(7, 12, 14, .72)), repeating-linear-gradient(90deg, transparent 0 26px, rgba(220, 230, 220, .07) 27px);
+}
+.stage-six-camera__rec {
+  align-self: flex-start;
+  color: #d58c78;
+  font-size: 8px;
+}
+.stage-six-camera__visual-code {
+  align-self: flex-end;
+  color: rgba(226, 230, 222, .58);
+  font-size: 8px;
+}
+.stage-six-camera h3 {
+  margin: 16px 0 8px;
+  color: #eeeae1;
+  font: 400 17px/1.25 Georgia, "Times New Roman", serif;
+}
+.stage-six-camera > p {
+  margin: 0 0 17px;
+  color: #aeb7bd;
+  font-size: 10px;
+  line-height: 1.7;
+}
+.stage-six-camera > button,
+.stage-six-route-action button {
+  display: flex;
+  min-height: 40px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: auto;
+  padding: 10px 12px;
+  border: 1px solid rgba(198, 164, 112, .5);
+  border-radius: 2px;
+  background: rgba(198, 164, 112, .09);
+  color: #e2c697;
+  cursor: pointer;
+  font: 600 10px Manrope, sans-serif;
+  text-align: left;
+}
+.stage-six-camera > button:hover,
+.stage-six-route-action button:hover {
+  background: rgba(198, 164, 112, .18);
+  border-color: #d6b77f;
+}
+.stage-six-camera__result {
+  margin-top: auto;
+  padding: 12px;
+  border: 1px solid rgba(115, 151, 127, .3);
+  background: rgba(75, 111, 85, .09);
+}
+.stage-six-camera__result strong {
+  color: #a9c5a9;
+  font: 8px "DM Mono", monospace;
+  letter-spacing: .08em;
+}
+.stage-six-camera__result p {
+  margin: 8px 0 0;
+  color: #bdc9c0;
+  font-size: 10px;
+  line-height: 1.65;
+}
+.stage-six-route-action {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 18px;
+  padding: 18px;
+  border: 1px solid rgba(198, 164, 112, .4);
+  background: rgba(198, 164, 112, .07);
+}
+.stage-six-route-action strong,
+.stage-six-route-action span {
+  display: block;
+}
+.stage-six-route-action strong {
+  color: #e2c697;
+  font: 13px Georgia, "Times New Roman", serif;
+}
+.stage-six-route-action div > span {
+  margin-top: 5px;
+  color: #aeb7bd;
+  font-size: 10px;
+}
+.stage-six-route-action button {
+  min-width: 180px;
+  margin-top: 0;
+}
+.stage-six-route-result {
+  margin-top: 20px;
+  padding: 22px;
+  border: 1px solid rgba(115, 151, 127, .35);
+  background: rgba(9, 17, 15, .55);
+  animation: stage-six-card-appear 500ms ease both;
+}
+.stage-six-route-result__label {
+  color: #a9c5a9;
+}
+.stage-six-route-result h3 {
+  margin: 10px 0 18px;
+  color: #f0eee8;
+  font: 400 clamp(22px, 3vw, 29px) Georgia, "Times New Roman", serif;
+}
+.stage-six-route-result ol {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.stage-six-route-result li {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 13px 0;
+  border-top: 1px solid rgba(230, 224, 214, .1);
+}
+.stage-six-route-result li > span {
+  color: #b9945d;
+  font: 10px "DM Mono", monospace;
+}
+.stage-six-route-result li strong,
+.stage-six-route-result li small {
+  display: block;
+}
+.stage-six-route-result li strong {
+  color: #e4e0d7;
+  font-size: 11px;
+}
+.stage-six-route-result li small {
+  margin-top: 4px;
+  color: #9da8ad;
+  font-size: 10px;
+  line-height: 1.6;
+}
+.stage-six-route-result__conclusion {
+  margin-top: 14px;
+  padding: 15px;
+  border-left: 2px solid #b9945d;
+  background: rgba(198, 164, 112, .07);
+}
+.stage-six-route-result__conclusion strong {
+  color: #d3b27e;
+  font: 8px "DM Mono", monospace;
+  letter-spacing: .12em;
+}
+.stage-six-route-result__conclusion p {
+  margin: 8px 0 0;
+  color: #c1c6c8;
+  font-size: 11px;
+  line-height: 1.75;
+}
+.stage-six-camera button:focus-visible,
+.stage-six-route-action button:focus-visible {
+  outline: 2px solid #dfbd88;
+  outline-offset: 3px;
+}
+@media (max-width: 900px) {
+  .stage-six-camera-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  .stage-six-camera-grid {
+    grid-template-columns: 1fr;
+  }
+  .stage-six-money-investigation__brief {
+    padding: 17px;
+  }
+  .stage-six-money-investigation__section-heading {
+    flex-direction: column;
+  }
+  .stage-six-route-action {
+    align-items: stretch;
+    flex-direction: column;
+  }
+  .stage-six-route-action button {
+    width: 100%;
+  }
+  .stage-six-route-result {
+    padding: 16px;
+  }
+}
