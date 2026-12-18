@@ -1169,7 +1169,7 @@ export default function StageFiveEnvelope({ onContinue }: { onContinue: () => vo
                       <button
                         type="button"
                         className="phone-assistant__skip"
-                        disabled
+                        onClick={onContinue}
                       >
                         Перейти до наступного етапу <span>→</span>
                       </button>
