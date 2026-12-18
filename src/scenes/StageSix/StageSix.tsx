@@ -237,10 +237,48 @@ export default function StageSix({ onBack }: { onBack: () => void }) {
                     <p>Можна обрати кілька напрямків або змінити свій вибір. Конкретні матеріали та результати перевірок будуть надані на наступних етапах.</p>
                   </div>
                 </div>
+              ) : activeTask === 2 ? (
+                <div className="stage-six-alibi-investigation">
+                  <div className="stage-six-alibi-brief">
+                    <div className="stage-six-money-investigation__brief-label">АНАЛІТИЧНА ЗАПИСКА · АНДРІЙ</div>
+                    <p>Капітане, маємо два алібі, але рівень їхнього підтвердження різний. Бурого підтверджує товариш лише на словах. Малишев посилається на відео, надане його другом.</p>
+                    <p>Обидва автомобілі були поза оглядом камер у критичний проміжок. Це не доводить причетності жодного з них — наше завдання оцінити, що саме підтверджено, а що ще потрібно перевірити.</p>
+                  </div>
+                  <div className="stage-six-alibi-section-title"><span>01 / АНАЛІЗ МАТЕРІАЛІВ</span><span>ВИЗНАЧТЕ СТАН КОЖНОГО ФАКТУ</span></div>
+                  <div className="stage-six-alibi-evidence">
+                    {ALIBI_EVIDENCE.map((item) => (
+                      <article className="stage-six-alibi-evidence__card" key={item.id}>
+                        <div className="stage-six-alibi-evidence__eyebrow">{item.person}</div>
+                        <h3>{item.title}</h3><p>{item.detail}</p>
+                        <div className="stage-six-alibi-evidence__choices" role="group" aria-label={item.title}>
+                          <button type="button" className={alibiClassifications[item.id] === "verbal" ? "is-active" : ""} onClick={() => setAlibiClassifications((v) => ({ ...v, [item.id]: "verbal" }))}>Лише зі слів</button>
+                          <button type="button" className={alibiClassifications[item.id] === "material" ? "is-active" : ""} onClick={() => setAlibiClassifications((v) => ({ ...v, [item.id]: "material" }))}>Є матеріальне підтвердження</button>
+                          <button type="button" className={alibiClassifications[item.id] === "verify" ? "is-active" : ""} onClick={() => setAlibiClassifications((v) => ({ ...v, [item.id]: "verify" }))}>Потребує перевірки</button>
+                        </div>
+                      </article>
+                    ))}
+                  </div>
+                  <div className="stage-six-alibi-progress"><strong>АНАЛІЗ МАТЕРІАЛІВ</strong><span>{ALIBI_EVIDENCE.filter((item) => alibiClassifications[item.id]).length} із 3 позицій оцінено</span></div>
+                  <div className="stage-six-alibi-section-title"><span>02 / ПЛАН ПЕРЕВІРКИ</span><span>ОБЕРІТЬ ДІЇ СЛІДЧОЇ ГРУПИ</span></div>
+                  <div className="stage-six-alibi-actions">
+                    {Object.entries(ALIBI_ACTIONS).map(([id, action], index) => (
+                      <article className="stage-six-alibi-action" key={id}>
+                        <div className="stage-six-alibi-action__number">{String(index + 1).padStart(2, "0")} / СЛІДЧА ДІЯ</div>
+                        <h3>{action.title}</h3><p>{action.details}</p>
+                        <button type="button" className={selectedAlibiActions.includes(id) ? "is-selected" : ""} onClick={() => toggleAlibiAction(id)}>{selectedAlibiActions.includes(id) ? "Додано до блокнота ✓" : "Додати до плану →"}</button>
+                      </article>
+                    ))}
+                  </div>
+                  <div className="stage-six-alibi-summary" aria-live="polite">
+                    <div><strong>ПРОМІЖНИЙ ВИСНОВОК</strong><span>{selectedAlibiActions.length} слідчих дій додано до блокнота</span></div>
+                    <p>Усне підтвердження Бурого не рівнозначне відеоматеріалам щодо Малишева. Водночас наявність відео ще не означає, що воно охоплює весь потрібний проміжок або є достатнім без перевірки оригіналу.</p>
+                    <p className="stage-six-alibi-summary__status">{hasAlibiPlan ? "АНАЛІЗ ЗАВЕРШЕНО · ПЛАН СФОРМОВАНО ✓" : "Щоб завершити завдання, оцініть усі три позиції та додайте хоча б одну слідчу дію."}</p>
+                  </div>
+                </div>
               ) : (
                 <div className="stage-six-task-detail__placeholder">
                   <span className="stage-six-task-detail__placeholder-mark">///</span>
-                  <div><strong>Матеріали готуються</strong><span>Інтерактивна частина цього завдання з'явиться тут пізніше.</span></div>
+                  <div><strong>Матеріали готуються</strong><span>Інтерактивна частина цього завдання з’явиться тут пізніше.</span></div>
                 </div>
               )}
               <button
@@ -256,7 +294,7 @@ export default function StageSix({ onBack }: { onBack: () => void }) {
               <div className="stage-six-task-grid">
                 {investigationTasks.map((task) => (
                   <button
-                    className={`stage-six-task ${task.number === "01" && hasMoneyPlan ? "is-completed" : ""}`}
+                    className={`stage-six-task ${((task.number === "01" && hasMoneyPlan) || (task.number === "02" && hasAlibiPlan)) ? "is-completed" : ""}`}
                     key={task.number}
                     type="button"
                     onClick={() => setActiveTask(Number(task.number))}
