@@ -417,18 +417,23 @@ export default function App() {
               </svg>
             </button>
             {/* Тимчасова кнопка для тестування прямого переходу до службового брифінгу. Видаліть після тестів. */}
-            <button className="briefing-test-button" onClick={() => setScreen("stage-three-briefing")}>
-              ТЕСТ · ВІДКРИТИ СЛУЖБОВИЙ БРИФІНГ
-            </button>
-            <button className="briefing-test-button" onClick={() => setScreen("stage-four")}>
-              ТЕСТ · ВІДКРИТИ ЕТАП 04
-            </button>
-            <button className="briefing-test-button" onClick={() => setScreen("witness-cross-check")}>
-              ТЕСТ · ПЕРЕХРЕСНА ПЕРЕВІРКА ПОКАЗАНЬ
-            </button>
-            <button className="briefing-test-button" onClick={() => setScreen("stage-five-envelope")}>
-              ТЕСТ · ВІДКРИТИ 5 КОНВЕРТ
-            </button>
+            <div className="intro__quick-links" aria-label="Швидкий доступ до етапів для тестування">
+              <button className="briefing-test-button" onClick={() => setScreen("stage-three-briefing")}>
+                ТЕСТ · СЛУЖБОВИЙ БРИФІНГ
+              </button>
+              <button className="briefing-test-button" onClick={() => setScreen("stage-four")}>
+                ТЕСТ · ЕТАП 04
+              </button>
+              <button className="briefing-test-button" onClick={() => setScreen("witness-cross-check")}>
+                ТЕСТ · ПЕРЕХРЕСНА ПЕРЕВІРКА
+              </button>
+              <button className="briefing-test-button" onClick={() => setScreen("stage-five-envelope")}>
+                ТЕСТ · ЕТАП 05
+              </button>
+              <button className="briefing-test-button briefing-test-button--stage-six" onClick={() => setScreen("stage-six")}>
+                ШВИДКИЙ ПЕРЕХІД · ЕТАП 06
+              </button>
+            </div>
             <NotebookTestForm />
           </div>
           <div className="intro__footer">
