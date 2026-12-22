@@ -1,6 +1,7 @@
 import { useState } from "react"
 import { useInvestigatorNotebook } from "../../components/InvestigatorNotebook/InvestigatorNotebookContext"
 import "./StageSix.css"
+import RouteMapInvestigation from "./RouteMapInvestigation"
 
 const investigationTasks = [
   {
@@ -236,6 +237,7 @@ export default function StageSix({ onBack }: { onBack: () => void }) {
                     <div><strong>ПЛАН СЛІДЧОЇ ГРУПИ</strong><span>{selectedMoneyDirections.length ? `Обрано напрямків: ${selectedMoneyDirections.length} із 5` : "Поки що не обрано жодного напрямку"}</span></div>
                     <p>Можна обрати кілька напрямків або змінити свій вибір. Конкретні матеріали та результати перевірок будуть надані на наступних етапах.</p>
                   </div>
+                  <RouteMapInvestigation />
                 </div>
               ) : activeTask === 2 ? (
                 <div className="stage-six-alibi-investigation">
