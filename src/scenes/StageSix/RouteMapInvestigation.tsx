@@ -1,4 +1,4 @@
-import { useRef, useState } from "react"
+import { useRef, useState, type PointerEvent } from "react"
 import "./RouteMapInvestigation.css"
 
 type House = { x: number; y: number; w: number; h: number; number: string }
@@ -43,12 +43,13 @@ export default function RouteMapInvestigation() {
   const [selectedHouse, setSelectedHouse] = useState<string | null>(null)
   const drag = useRef<{ x: number; y: number; originX: number; originY: number } | null>(null)
 
-  const startDrag = (event: React.PointerEvent<HTMLDivElement>) => {
+  const startDrag = (event: PointerEvent<HTMLDivElement>) => {
     if (!expanded || event.button !== 0) return
+    if ((event.target as Element).closest("[data-house]")) return
     drag.current = { x: event.clientX, y: event.clientY, originX: offset.x, originY: offset.y }
     event.currentTarget.setPointerCapture(event.pointerId)
   }
-  const moveDrag = (event: React.PointerEvent<HTMLDivElement>) => {
+  const moveDrag = (event: PointerEvent<HTMLDivElement>) => {
     if (!drag.current) return
     setOffset({
       x: drag.current.originX + event.clientX - drag.current.x,
@@ -122,9 +123,9 @@ export default function RouteMapInvestigation() {
               </g>
               <g>
                 <rect x="486" y="232" width="78" height="56" rx="5" fill="#b9945d" opacity=".18" stroke="#a56d43" strokeWidth="2" />
-                <rect x="500" y="245" width="48" height="29" rx="3" fill="#d5b987" stroke="#8f6c43" strokeWidth="3" onClick={() => setSelectedHouse("254")} style={{ cursor: "pointer" }} />
+                <rect data-house="254" x="500" y="245" width="48" height="29" rx="3" fill="#d5b987" stroke="#8f6c43" strokeWidth="3" onClick={() => setSelectedHouse("254")} style={{ cursor: "pointer" }} />
                 <text x="524" y="264" textAnchor="middle" fontSize="12" fill="#59452f" pointerEvents="none">254</text>
-                <rect x="485" y="230" width="82" height="62" fill="transparent" onClick={() => setSelectedHouse("254")} style={{ cursor: "pointer" }} />
+                <rect data-house="254" x="485" y="230" width="82" height="62" fill="transparent" onClick={() => setSelectedHouse("254")} style={{ cursor: "pointer" }} />
               </g>
             </svg>
           </div>
