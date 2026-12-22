@@ -1,0 +1,38 @@
+.route-map-investigation {
+  margin-top: 30px;
+  padding: 20px;
+  border: 1px solid rgba(198, 164, 112, .3);
+  background: rgba(5, 9, 12, .28);
+}
+.route-map-investigation__heading { display:flex; justify-content:space-between; align-items:flex-start; gap:18px; margin-bottom:16px; }
+.route-map-investigation__eyebrow, .route-map-investigation__status, .route-map-detail__toolbar > span, .route-map-house-card > span {
+  color:#b9a17c; font:8px "DM Mono",monospace; letter-spacing:.12em;
+}
+.route-map-investigation__heading h3 { margin:9px 0 7px; color:#eeeae1; font:400 23px/1.2 Georgia,"Times New Roman",serif; }
+.route-map-investigation__heading p { max-width:620px; margin:0; color:#aeb7bd; font-size:11px; line-height:1.7; }
+.route-map-investigation__status { padding:8px 10px; border:1px solid rgba(198,164,112,.25); white-space:nowrap; }
+.route-map-overview { display:block; width:100%; padding:0; overflow:hidden; border:1px solid rgba(198,164,112,.25); background:#e9e6d8; cursor:zoom-in; text-align:left; }
+.route-map-overview svg { display:block; width:100%; max-height:430px; }
+.route-map-overview__zoom { display:flex; justify-content:space-between; align-items:center; padding:12px 15px; background:#182126; color:#d9c19b; font:8px "DM Mono",monospace; letter-spacing:.1em; }
+.route-map-overview__zoom b { font-size:16px; }
+.route-map-detail { border:1px solid rgba(198,164,112,.25); background:#eeeade; }
+.route-map-detail__toolbar { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; padding:11px 13px; background:#182126; }
+.route-map-detail__controls { display:flex; align-items:center; gap:6px; }
+.route-map-detail__controls button { min-width:30px; min-height:30px; padding:5px 9px; border:1px solid rgba(198,164,112,.35); background:rgba(198,164,112,.08); color:#e2c697; cursor:pointer; font:10px Manrope,sans-serif; }
+.route-map-detail__controls span { min-width:40px; color:#c1c6c8; font:9px "DM Mono",monospace; text-align:center; }
+.route-map-detail__viewport { height:min(62vw,560px); min-height:330px; overflow:hidden; cursor:grab; touch-action:none; background:#eeeade; }
+.route-map-detail__viewport:active { cursor:grabbing; }
+.route-map-detail__viewport svg { display:block; width:100%; height:100%; transform-origin:center; transition:transform .12s ease-out; }
+.route-map-detail__hint { margin:0; padding:10px 13px; background:#182126; color:#9da8ad; font-size:9px; line-height:1.6; }
+.route-map-house-card { position:relative; margin:12px; padding:15px 40px 15px 15px; border:1px solid rgba(185,148,93,.4); background:#20292b; }
+.route-map-house-card > button { position:absolute; top:8px; right:9px; border:0; background:transparent; color:#c1c6c8; font-size:20px; cursor:pointer; }
+.route-map-house-card strong { display:block; margin-top:8px; color:#eeeae1; font:18px Georgia,serif; }
+.route-map-house-card p { margin:6px 0; color:#d3b27e; font-size:11px; }
+.route-map-house-card small { color:#9da8ad; font-size:9px; line-height:1.6; }
+@media (max-width:600px) {
+  .route-map-investigation { padding:13px; }
+  .route-map-investigation__heading { flex-direction:column; }
+  .route-map-detail__toolbar { align-items:flex-start; flex-direction:column; }
+  .route-map-detail__controls { flex-wrap:wrap; }
+  .route-map-detail__viewport { height:420px; }
+}
