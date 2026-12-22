@@ -23,6 +23,7 @@ import PhoneSearchPage from "./components/PhoneSearch/PhoneSearchPage"
 import InstagremApp from "./features/instagrem/InstagremApp"
 import { isPhoneSearchUnlocked, PHONE_SEARCH_OPEN_EVENT } from "./components/PhoneSearch/openPhoneSearchWindow"
 import DetectiveMenu from "./components/DetectiveMenu/DetectiveMenu"
+import RouteMapModal from "./components/RouteMap/RouteMapModal"
 import NotebookTestForm from "./components/InvestigatorNotebook/NotebookTestForm"
 import { AudioManagerProvider, type AudioManagerValue } from "./audio/AudioManagerContext"
 
@@ -139,6 +140,7 @@ export default function App() {
   )
   const [isPhoneSearchOpen, setIsPhoneSearchOpen] = useState(false)
   const [isInstagremOpen, setIsInstagremOpen] = useState(false)
+  const [isRouteMapOpen, setIsRouteMapOpen] = useState(false)
   const [instagremProfileId, setInstagremProfileId] = useState<string | null>(null)
   const closePhoneSearch = useCallback(() => setIsPhoneSearchOpen(false), [])
   const [openVehicleSearchOnStageFourQuestions, setOpenVehicleSearchOnStageFourQuestions] = useState(false)
@@ -151,6 +153,12 @@ export default function App() {
     }
     window.addEventListener("instagrem:open", openInstagrem)
     return () => window.removeEventListener("instagrem:open", openInstagrem)
+  }, [])
+
+  useEffect(() => {
+    const openRouteMap = () => setIsRouteMapOpen(true)
+    window.addEventListener("route-map:open", openRouteMap)
+    return () => window.removeEventListener("route-map:open", openRouteMap)
   }, [])
 
   useEffect(() => {
@@ -396,6 +404,7 @@ export default function App() {
 
       {isPhoneSearchOpen && <PhoneSearchPage onClose={closePhoneSearch} />}
       {isInstagremOpen && <InstagremApp initialProfileId={instagremProfileId} onClose={() => setIsInstagremOpen(false)} />}
+      {isRouteMapOpen && <RouteMapModal onClose={() => setIsRouteMapOpen(false)} />}
 
       {screen === "start" && (
         <section className="intro" aria-label="Початок гри">
