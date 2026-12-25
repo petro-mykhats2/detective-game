@@ -1,0 +1,70 @@
+.route-map-modal-backdrop {
+  position: fixed;
+  z-index: 1200;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: max(18px, env(safe-area-inset-top)) 18px max(18px, env(safe-area-inset-bottom));
+  background: rgba(2, 5, 7, .82);
+  backdrop-filter: blur(7px);
+  -webkit-backdrop-filter: blur(7px);
+  animation: route-map-modal-fade .18s ease both;
+}
+.route-map-modal {
+  display: flex;
+  flex-direction: column;
+  width: min(1120px, 100%);
+  max-height: 100%;
+  overflow: hidden;
+  border: 1px solid rgba(190, 149, 91, .48);
+  background: #101619;
+  box-shadow: 0 28px 100px rgba(0,0,0,.62);
+}
+.route-map-modal__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 16px 20px;
+  border-bottom: 1px solid rgba(226,220,209,.13);
+  background: #0b1013;
+}
+.route-map-modal__header span {
+  color: #b99158;
+  font: 8px "DM Mono", monospace;
+  letter-spacing: .14em;
+}
+.route-map-modal__header h2 {
+  margin: 6px 0 0;
+  color: #f1eee8;
+  font: 500 23px/1.2 Georgia, "Times New Roman", serif;
+}
+.route-map-modal__header button {
+  width: 38px;
+  height: 38px;
+  border: 1px solid rgba(226,220,209,.2);
+  background: rgba(5,8,10,.62);
+  color: #d4cec5;
+  font-size: 26px;
+  cursor: pointer;
+}
+.route-map-modal__content {
+  overflow: auto;
+  padding: 0 18px 18px;
+}
+.route-map-modal .route-map-investigation {
+  margin-top: 0;
+  border: 0;
+  padding: 18px 0 0;
+  background: transparent;
+}
+.route-map-modal .route-map-investigation__heading { display: none; }
+@keyframes route-map-modal-fade { from { opacity: 0; } to { opacity: 1; } }
+@media (max-width: 600px) {
+  .route-map-modal-backdrop { padding: 0; }
+  .route-map-modal { width: 100%; height: 100%; max-height: none; border-left: 0; border-right: 0; }
+  .route-map-modal__header { padding: max(13px, env(safe-area-inset-top)) 14px 13px; }
+  .route-map-modal__header h2 { font-size: 19px; }
+  .route-map-modal__content { padding: 0 10px max(12px, env(safe-area-inset-bottom)); }
+}
+@media (prefers-reduced-motion: reduce) { .route-map-modal-backdrop { animation: none; } }

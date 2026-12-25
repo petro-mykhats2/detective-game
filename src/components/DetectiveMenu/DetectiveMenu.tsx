@@ -55,6 +55,16 @@ export default function DetectiveMenu() {
     openPhoneSearchWindow()
   }
 
+  function openInstagremFromMenu() {
+    closeMenu()
+    window.dispatchEvent(new Event("instagrem:open"))
+  }
+
+  function openRouteMapFromMenu() {
+    closeMenu()
+    window.dispatchEvent(new Event("route-map:open"))
+  }
+
   return (
     <>
       <button
@@ -148,7 +158,45 @@ export default function DetectiveMenu() {
                 <span className="detective-menu__item-arrow" aria-hidden="true">→</span>
               </button>
 
-{phoneSearchUnlocked && (
+              <button
+                type="button"
+                className="detective-menu__item"
+                onClick={openInstagremFromMenu}
+              >
+                <span className="detective-menu__item-icon detective-menu__item-icon--instagrem" aria-hidden="true">
+                  <svg viewBox="0 0 32 32">
+                    <rect x="5.5" y="5.5" width="21" height="21" rx="6" />
+                    <circle cx="16" cy="16" r="5" />
+                    <circle cx="23" cy="9.5" r="1.2" />
+                  </svg>
+                </span>
+                <span className="detective-menu__item-copy">
+                  <strong>Instagrem</strong>
+                  <small>Соціальна мережа та профілі фігурантів</small>
+                </span>
+                <span className="detective-menu__item-arrow" aria-hidden="true">→</span>
+              </button>
+
+<button
+                type="button"
+                className="detective-menu__item"
+                onClick={openRouteMapFromMenu}
+              >
+                <span className="detective-menu__item-icon detective-menu__item-icon--map" aria-hidden="true">
+                  <svg viewBox="0 0 32 32">
+                    <path d="m3.5 8.5 8-4 9 4 8-4v19l-8 4-9-4-8 4v-19Z" />
+                    <path d="m11.5 4.5v19m9-15v19" />
+                    <path d="m7 13 2-1m7 5 2 1m7-7 2-1" />
+                  </svg>
+                </span>
+                <span className="detective-menu__item-copy">
+                  <strong>Картографічна система</strong>
+                  <small>Огляд маршруту та адресної забудови</small>
+                </span>
+                <span className="detective-menu__item-arrow" aria-hidden="true">→</span>
+              </button>
+
+              {phoneSearchUnlocked && (
                 <button
                   type="button"
                   className="detective-menu__item"

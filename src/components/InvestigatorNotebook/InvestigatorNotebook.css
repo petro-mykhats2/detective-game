@@ -512,3 +512,77 @@
 
 .investigator-notebook__status--received { color: #527d91; }
 .investigator-notebook__status--received > span { background: #527d91; }
+
+
+/* Збережені абоненти з телефонного реєстру */
+.investigator-notebook__phone-contact .investigator-notebook__phone-number {
+  margin: -2px 0 7px;
+  color: #303b3d;
+  font: 12px "DM Mono", monospace;
+}
+.investigator-notebook__phone-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px 14px;
+  margin: 8px 0 14px;
+  color: #777a76;
+  font: 8px "DM Mono", monospace;
+}
+.investigator-notebook__phone-label {
+  display: block;
+  margin: 12px 0 6px;
+  color: #81765f;
+  font: 8px "DM Mono", monospace;
+  letter-spacing: .1em;
+}
+.investigator-notebook__phone-contact select,
+.investigator-notebook__phone-contact textarea {
+  display: block;
+  width: 100%;
+  max-width: 520px;
+  padding: 9px 10px;
+  border: 1px solid rgba(61, 62, 57, .25);
+  border-radius: 2px;
+  background: rgba(255,255,255,.55);
+  color: #303536;
+  font: 11px Manrope, sans-serif;
+}
+.investigator-notebook__phone-contact textarea {
+  resize: vertical;
+  line-height: 1.6;
+}
+.investigator-notebook__phone-contact select:focus,
+.investigator-notebook__phone-contact textarea:focus {
+  outline: 2px solid rgba(156, 116, 62, .35);
+  outline-offset: 1px;
+}
+.investigator-notebook__phone-contact .investigator-notebook__note-meta a {
+  color: #80633b;
+  text-decoration: none;
+}
+.investigator-notebook__phone-contact .investigator-notebook__note-meta a:hover {
+  text-decoration: underline;
+}
+.investigator-notebook__phone-section {
+  border-top: 1px solid rgba(61, 62, 57, .28);
+}
+
+
+/* Перехід у внутрішню соціальну мережу Instagrem */
+.investigator-notebook__phone-contact .investigator-notebook__instagrem-link {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #80633b;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.investigator-notebook__phone-contact .investigator-notebook__instagrem-link:hover {
+  color: #49371f;
+  text-decoration: underline;
+}
+.investigator-notebook__phone-contact .investigator-notebook__phone-number {
+  -webkit-user-select: text;
+  user-select: text;
+}
